@@ -47,7 +47,7 @@ describe("frameStyles defaults", () => {
     const s = frameStyles({ variant: "brutal", elevation: "lg" });
     expect(s.boxShadow).toBe(SHADOW_STACK);
     expect(String(s["--fk-variant-shadow"])).toContain("4px 4px 0 0");
-    expect(String(s["--fk-elevation-shadow"])).toContain("15px");
+    expect(String(s["--fk-elevation-shadow"])).toContain("22px");
   });
 
   it("honors borderWidth override on dashed", () => {

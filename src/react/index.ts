@@ -11,9 +11,9 @@ export {
   Card,
   Chip,
   Divider,
-  PuzzlePiece,
   type DividerProps,
 } from "./components.js";
+export { PuzzlePiece, PuzzleBoard, type PuzzlePieceProps, type PuzzleBoardProps } from "./puzzle.js";
 export * from "./widgets.js";
 export { widgetCatalog } from "../widgets/index.js";
 export {

@@ -18,7 +18,7 @@ Central hub for **users** (app teams adopting framekit), **frontend engineers** 
 5. [User guide · New applications](user-guide/03-new-applications.md) — `create-app` and greenfield Vite/React  
 6. [User guide · Existing applications](user-guide/04-existing-applications.md) — drop-in without a rewrite  
 7. [Running / package surface](running.md) — exports and peer deps  
-8. Walkthroughs: [vanilla](examples/vanilla.md) · [React](examples/react.md) · [Vue](examples/vue.md) · [Solid](examples/solid.md) · [Chakra](examples/chakra.md) · [widgets](examples/widgets.md)  
+8. Walkthroughs: [vanilla](examples/vanilla.md) · [React](examples/react.md) · [Vue](examples/vue.md) · [Solid](examples/solid.md) · [Chakra](examples/chakra.md) · [widgets](examples/widgets.md) · [puzzle](examples/puzzle.md)  
 
 ### Building and extending the kit
 

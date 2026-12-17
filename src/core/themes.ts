@@ -553,7 +553,16 @@ export function themeCssVars(theme: FramekitTheme): StyleObject {
     ? theme.tones["primary"]!.solid
     : theme.ink;
   const card = theme.radii.card;
+  const dark = theme.colorScheme === "dark";
+  const glowy = ["neon", "terminal", "volt"].includes(theme.name);
   const vars: StyleObject = {
+    "--fk-shadow-rgb": safe("shadow.rgb", dark ? "0 0 0" : "15 23 42"),
+    "--fk-shadow-k": safe("shadow.k", dark ? "2.5" : "1"),
+    "--fk-shadow-hl": safe("shadow.hl", dark ? "1" : "0"),
+    "--fk-shadow-glow": safe(
+      "shadow.glow",
+      glowy ? `color-mix(in srgb, ${primary} 40%, transparent)` : "transparent",
+    ),
     "--fk-theme-canvas": safe("canvas", theme.canvas),
     "--fk-theme-panel": safe("panel", theme.panel),
     "--fk-theme-ink": safe("ink", theme.ink),

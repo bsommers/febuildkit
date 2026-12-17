@@ -49,6 +49,9 @@ export {
 } from "./frame.js";
 export {
   puzzleMask,
+  puzzlePiecePath,
+  puzzleBoardEdges,
+  PUZZLE_INSET,
   normalisePuzzleEdges,
   puzzleEdgeKinds,
   type PuzzleEdgeKind,

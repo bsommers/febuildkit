@@ -47,10 +47,14 @@ export function StyleSelector<T extends string>({
             type="button"
             className={on ? "style-tab active" : "style-tab"}
             aria-pressed={on}
+            data-skin-id={opt.id}
             title={opt.hint ?? opt.label}
             onClick={() => onChange(opt.id)}
           >
-            {opt.label}
+            <span className="style-swatch" aria-hidden="true">
+              <i />
+            </span>
+            <span>{opt.label}</span>
           </button>
         );
       })}

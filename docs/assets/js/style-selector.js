@@ -84,7 +84,13 @@ export function mountStyleSelector(host, opts = {}) {
     btn.className = "style-tab";
     btn.setAttribute("data-skin-id", skin.id);
     btn.title = skin.hint ?? skin.label;
-    btn.textContent = skin.label;
+    const sw = document.createElement("span");
+    sw.className = "style-swatch";
+    sw.setAttribute("aria-hidden", "true");
+    sw.appendChild(document.createElement("i"));
+    const txt = document.createElement("span");
+    txt.textContent = skin.label;
+    btn.append(sw, txt);
     btn.addEventListener("click", () => applySkin(skin.id));
     host.appendChild(btn);
   }

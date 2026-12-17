@@ -561,22 +561,20 @@ create-app.sh <dir>
 
 ## 14. Puzzle pieces (shipped)
 
-**mask**-kind shape + `edges` option. Implemented in `src/core/puzzle.ts`.
+Real jigsaw outlines, implemented in `src/core/puzzle.ts` (path generator) and `src/react/puzzle.tsx` (components).
 
-**Option:** `edges?: [top, right, bottom, left]`, each `"tab" | "blank" | "flat"` (default all `"flat"`).  
-Knob size `k = var(--fk-cut, 12px)`.
+**Edges:** `[top, right, bottom, left]`, each `"tab" | "blank" | "flat"`; unknown values (including inherited names) normalise to `"flat"`.
 
-**Geometry**
+**Core API**
 
-- Element reserves `k` on every side for outward tabs. Body = inset rectangle `k .. 100% - k`.
-- Mask = `linear-gradient(#000 0 0)` sized to body, plus  
-  `radial-gradient(circle k at <edge midpoint>, #000 99%, transparent)` for each **tab**, minus the same circle inside the body for each **blank**.  
-  Add with `mask-composite: add`; subtract with `exclude` / `subtract` (and `-webkit-mask-composite: source-over` / `xor`).
-- Interlocking: complementary edges (`tab` ↔ `blank`); grid + negative margin `-k`.
-- Because `edges` changes the mask, it cannot be a static `shapes` entry. Add `puzzleMask(edges)` helper; `frameStyles` calls it when `shape === "puzzle"`; Chakra gets `PuzzlePiece` that sets the mask inline. Edge values allow-listed (no injection surface).
-- Mask cuts border/outer shadow → use fill variants; `filter: drop-shadow(...)` on a wrapper for depth.
+- `puzzlePiecePath(edges)`: closed SVG path `d` in normalised 0..1 element coordinates. Body = `PUZZLE_INSET .. 1 - PUZZLE_INSET` (`PUZZLE_INSET = 0.19`), so tabs (depth about 0.18) stay inside the element box. Flat edge = straight `L`; tab/blank = classic jigsaw curve (straight run, narrow neck flaring to a rounded head, cubic beziers, slightly asymmetric). Built from numbers only.
+- `puzzleBoardEdges(rows, cols, seed?)`: `[row][col]` edge tuples; outer borders flat, every seam tab on one side and blank on the other (checkerboard, or seeded pseudo-random).
+- Complementary edges trace the identical physical curve (bottom/left edges are the reversed chain), so neighbours interlock with no gaps.
+- `puzzleMask(edges)` and `shape: "puzzle"` remain as the legacy CSS-mask fallback (circle knobs); prefer the path API.
 
-**Tests to add:** all 81 edge combos (`3^4`) → valid `StyleObject`; unknown edges → `flat`; `toCssText` round-trip OK; 3×3 complementary board renders in React and Chakra.
+**React:** `PuzzlePiece` (props `edges`, `tone`, `variant: "solid" | "subtle"`, `size`) clips content with an inline `<clipPath clipPathUnits="objectBoundingBox">` (id from `useId`), draws the border via an overlaid `vector-effect: non-scaling-stroke` path in the tone colour, and uses `filter: drop-shadow` on the wrapper. `PuzzleBoard` (`rows`, `cols`, `pieceSize`, `tone`, `seed`, `renderPiece`) positions pieces with pitch `pieceSize * (1 - 2 * PUZZLE_INSET)` so tabs nest into blanks.
+
+**Tests:** all 81 edge combos give closed, finite, in-range paths; flat piece is straight segments only; 3x3 board seams complementary (checkerboard and seeded) with flat borders; PuzzleBoard renders one clip path per piece.
 
 ---
 

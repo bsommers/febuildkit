@@ -15,8 +15,10 @@ import {
   type ShapeName,
   type ThemeName,
   type VariantName,
+  PuzzlePiece,
   type PuzzleEdges,
 } from "framekit/react";
+import { PuzzleBoard } from "../../puzzle/puzzle-board";
 import {
   SITE_SKINS,
   StyleSelector,
@@ -222,7 +224,7 @@ export function App() {
 
         <section className="pg-section">
           <h2>Puzzle pieces</h2>
-          <p>Mask-kind interlocking edges (tab / blank / flat).</p>
+          <p>Real jigsaw outlines: each edge is flat, a tab or a blank (bezier knob).</p>
           <div className="pg-row">
             {(
               [
@@ -231,21 +233,17 @@ export function App() {
                 ["flat", "flat", "tab", "blank"],
               ] as PuzzleEdges[]
             ).map((edges, i) => (
-              <Frame
-                key={i}
-                className="pg-sample"
-                shape="puzzle"
-                edges={edges}
-                variant="solid"
-                tone={tone}
-                cut={16}
-                padding="lg"
-                style={{ width: 120, height: 96 }}
-              >
-                puzzle
-              </Frame>
+              <PuzzlePiece key={i} edges={edges} tone={tone} size={120}>
+                {["Tab", "Blank", "Mix"][i]}
+              </PuzzlePiece>
             ))}
           </div>
+        </section>
+
+        <section className="pg-section">
+          <h2>Puzzle board</h2>
+          <p>Neighbouring tabs nest into blanks; the tone follows the selected tone.</p>
+          <PuzzleBoard tone={tone} />
         </section>
 
         <section className="pg-section">

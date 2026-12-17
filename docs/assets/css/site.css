@@ -637,11 +637,11 @@ section h2 {
 html[data-skin="gis"] {
   --code-bg: #f3efe9;
   --code-fg: #201e20;
-  --code-border: #d9d2c9;
-  --code-comment: #766d66;
-  --code-keyword: #a15e3d;
-  --code-string: #4a7c59;
-  --code-number: #916700;
+  --code-border: #9e8c75;
+  --code-comment: #716861;
+  --code-keyword: #9a5a3a;
+  --code-string: #457453;
+  --code-number: #8c6300;
   --code-title: #7a4a9a;
   --code-builtin: #8a4a2a;
 }
@@ -649,7 +649,7 @@ html[data-skin="gis"] {
 html[data-skin="grid"] {
   --code-bg: #03060f;
   --code-fg: #e2f1f8;
-  --code-border: #12546a;
+  --code-border: #166782;
   --code-comment: #6f86a3;
   --code-keyword: #ff007f;
   --code-string: #00ff9d;
@@ -661,7 +661,7 @@ html[data-skin="grid"] {
 html[data-skin="neon"] {
   --code-bg: #03060d;
   --code-fg: #f0f6fc;
-  --code-border: #0f5668;
+  --code-border: #12677c;
   --code-comment: #7488a5;
   --code-keyword: #ff2a85;
   --code-string: #00ff9d;
@@ -673,7 +673,7 @@ html[data-skin="neon"] {
 html[data-skin="terminal"] {
   --code-bg: #070905;
   --code-fg: #ffe9a8;
-  --code-border: #6b4a00;
+  --code-border: #825a00;
   --code-comment: #a88b3d;
   --code-keyword: #ff6a00;
   --code-string: #c8ff00;
@@ -685,7 +685,7 @@ html[data-skin="terminal"] {
 html[data-skin="harbor"] {
   --code-bg: #04100f;
   --code-fg: #d7f0ea;
-  --code-border: #1c5a55;
+  --code-border: #236f69;
   --code-comment: #7aa8a0;
   --code-keyword: #e76f51;
   --code-string: #3ddc97;
@@ -697,7 +697,7 @@ html[data-skin="harbor"] {
 html[data-skin="ember"] {
   --code-bg: #0e0908;
   --code-fg: #f3e6d8;
-  --code-border: #5e3a22;
+  --code-border: #895532;
   --code-comment: #b08968;
   --code-keyword: #d9773a;
   --code-string: #8fbf6a;
@@ -709,11 +709,11 @@ html[data-skin="ember"] {
 html[data-skin="glacier"] {
   --code-bg: #e6eef6;
   --code-fg: #1a2b3c;
-  --code-border: #bfd0e0;
-  --code-comment: #5a7188;
-  --code-keyword: #2b6cb0;
+  --code-border: #668eb5;
+  --code-comment: #556b80;
+  --code-keyword: #2a6bae;
   --code-string: #2f6f5e;
-  --code-number: #9a6b16;
+  --code-number: #8a6014;
   --code-title: #6b46c1;
   --code-builtin: #b03a3a;
 }
@@ -721,13 +721,13 @@ html[data-skin="glacier"] {
 html[data-skin="meadow"] {
   --code-bg: #e9f0e5;
   --code-fg: #1e2a1e;
-  --code-border: #c3d1bd;
+  --code-border: #759568;
   --code-comment: #5c6b5a;
-  --code-keyword: #3d7a4a;
-  --code-string: #8a6b20;
+  --code-keyword: #3a7547;
+  --code-string: #82651e;
   --code-number: #a3443a;
   --code-title: #2f5f8f;
-  --code-builtin: #4f7a4e;
+  --code-builtin: #4a7249;
 }
 
 html[data-skin="volt"] {
@@ -786,6 +786,25 @@ html .hljs-selector-class, html .hljs-selector-id { color: var(--code-title); }
 html .hljs-built_in, html .hljs-symbol, html .hljs-bullet { color: var(--code-builtin); }
 html .hljs-subst, html .hljs-emphasis, html .hljs-strong { color: var(--code-fg); }
 
+/* hljs.css uses compound selectors (e.g. .hljs-title.class_, specificity 0,2,0);
+   these out-rank them so theme tokens always win, and pre owns the background. */
+html pre code.hljs { background: transparent; color: var(--code-fg); }
+html .hljs .hljs-title.class_, html .hljs .hljs-title.class_.inherited__,
+html .hljs .hljs-title.function_, html .hljs .hljs-section,
+html .hljs .hljs-selector-tag, html .hljs .hljs-selector-pseudo,
+html .hljs .hljs-name { color: var(--code-title); }
+html .hljs .hljs-variable.language_, html .hljs .hljs-template-variable,
+html .hljs .hljs-selector-attr, html .hljs .hljs-attr,
+html .hljs .hljs-attribute { color: var(--code-number); }
+html .hljs .hljs-template-tag, html .hljs .hljs-type,
+html .hljs .hljs-meta .hljs-keyword { color: var(--code-keyword); }
+html .hljs .hljs-meta .hljs-string { color: var(--code-string); }
+html .hljs .hljs-quote { color: var(--code-comment); }
+html .hljs .hljs-bullet { color: var(--code-builtin); }
+html .hljs .hljs-addition { color: var(--code-string); background: transparent; }
+html .hljs .hljs-deletion { color: var(--code-keyword); background: transparent; }
+html .hljs .hljs-emphasis, html .hljs .hljs-strong { color: var(--code-fg); }
+
 /* Live example previews and cards follow the skin */
 html .card,
 html .gallery-item,
@@ -794,4 +813,88 @@ html .preview {
   background: var(--bg-panel);
   color: var(--text-bright);
   border-color: var(--border);
+}
+
+/* Style tabs: mini theme swatch (canvas, panel, ink, primary, radius); vars in skins.generated.css */
+.style-tab { display: inline-flex; align-items: center; gap: 0.5rem; }
+.style-swatch {
+  position: relative;
+  flex: none;
+  width: 2.1rem;
+  height: 1.3rem;
+  background: var(--sw-canvas, #000);
+  border: 1px solid var(--sw-line, currentColor);
+  border-radius: var(--sw-radius, 4px);
+  overflow: hidden;
+}
+.style-swatch::before {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  background: var(--sw-panel, #222);
+  border-radius: calc(var(--sw-radius, 4px) * 0.5);
+}
+.style-swatch::after {
+  content: "";
+  position: absolute;
+  left: 6px;
+  right: 15px;
+  top: 6px;
+  height: 2px;
+  background: var(--sw-ink, #fff);
+  box-shadow: 0 4px 0 var(--sw-ink, #fff);
+}
+.style-swatch > i {
+  position: absolute;
+  right: 5px;
+  bottom: 5px;
+  width: 8px;
+  height: 5px;
+  background: var(--sw-primary, #0cf);
+  border-radius: calc(var(--sw-radius, 4px) * 0.4);
+  z-index: 1;
+}
+
+.style-tab:focus-visible,
+.style-selector button:focus-visible,
+.style-selector select:focus-visible,
+.style-selector input:focus-visible {
+  outline: 2px solid var(--neon-cyan);
+  outline-offset: 2px;
+}
+
+@media (prefers-contrast: more) {
+  body::after { display: none; }
+  .style-tab, .style-tab:hover, .style-tab.active, .style-tab[aria-pressed="true"] {
+    box-shadow: none;
+    text-shadow: none;
+    border-color: currentColor;
+  }
+  .style-tab.active, .style-tab[aria-pressed="true"] { border-width: 2px; }
+  html pre, html pre code { text-shadow: none; }
+}
+
+@media (forced-colors: active) {
+  body::after { display: none; }
+  .style-tab, .style-tab:hover {
+    background: ButtonFace;
+    color: ButtonText;
+    border-color: ButtonText;
+    box-shadow: none;
+    text-shadow: none;
+  }
+  .style-tab.active, .style-tab[aria-pressed="true"] {
+    background: Highlight;
+    color: HighlightText;
+    border-color: HighlightText;
+    box-shadow: none;
+  }
+  .style-tab:focus-visible { outline: 3px solid Highlight; outline-offset: 2px; }
+  .style-swatch { forced-color-adjust: none; border-color: CanvasText; }
+  html pre, html pre code, html .hljs, html :not(pre) > code {
+    background: Canvas;
+    color: CanvasText;
+    border-color: CanvasText;
+  }
+  html .hljs [class*="hljs-"] { color: CanvasText; }
 }

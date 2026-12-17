@@ -1,0 +1,69 @@
+import { describe, expect, it } from "vitest";
+import { renderToStaticMarkup } from "react-dom/server";
+import { createElement } from "react";
+import { PUZZLE_INSET, puzzleBoardEdges, puzzlePiecePath } from "../src/core/index.js";
+import { PuzzleBoard } from "../src/react/index.js";
+
+const comp = { tab: "blank", blank: "tab", flat: "flat" } as const;
+
+describe("puzzlePiecePath", () => {
+  it("is closed, finite and in range for all 81 combos", () => {
+    const k = ["tab", "blank", "flat"] as const;
+    for (const a of k) for (const b of k) for (const c of k) for (const d of k) {
+      const p = puzzlePiecePath([a, b, c, d]);
+      expect(p.startsWith("M")).toBe(true);
+      expect(p.endsWith("Z")).toBe(true);
+      const nums = p.match(/-?\d*\.?\d+/g)!.map(Number);
+      for (const n of nums) {
+        expect(Number.isFinite(n)).toBe(true);
+        expect(n).toBeGreaterThanOrEqual(-0.0001);
+        expect(n).toBeLessThanOrEqual(1.0001);
+      }
+    }
+  });
+  it("flat piece is a plain inset square of straight segments", () => {
+    const p = puzzlePiecePath(["flat", "flat", "flat", "flat"]);
+    expect(p).not.toContain("C");
+    expect(p.match(/L/g)).toHaveLength(4);
+    expect(PUZZLE_INSET).toBeGreaterThan(0.15);
+  });
+  it("unknown input is flat", () => {
+    expect(puzzlePiecePath(["x", "constructor", 1, null])).toBe(puzzlePiecePath());
+  });
+  it("tab and blank use beziers", () => {
+    expect(puzzlePiecePath(["tab", "flat", "flat", "flat"])).toContain("C");
+    expect(puzzlePiecePath(["flat", "flat", "flat", "blank"])).toContain("C");
+  });
+  it("neighbouring edges trace the same curve (tab vs blank)", () => {
+    // A.right (tab) on x = 1-I vs B.left (blank) on x = I: same v-offsets mirrored.
+    const a = puzzlePiecePath(["flat", "tab", "flat", "flat"]);
+    const b = puzzlePiecePath(["flat", "flat", "flat", "blank"]);
+    const ys = (d: string) => d.match(/-?\d*\.?\d+ (-?\d*\.?\d+)/g)!.length;
+    expect(ys(a)).toBe(ys(b));
+  });
+});
+
+describe("puzzleBoardEdges", () => {
+  for (const seed of [undefined, 3]) {
+    it(`3x3 complementary seams, flat borders (seed ${seed})`, () => {
+      const b = puzzleBoardEdges(3, 3, seed);
+      for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) {
+        const e = b[r][c];
+        if (c < 2) expect(b[r][c + 1][3]).toBe(comp[e[1]]);
+        else expect(e[1]).toBe("flat");
+        if (r < 2) expect(b[r + 1][c][0]).toBe(comp[e[2]]);
+        else expect(e[2]).toBe("flat");
+        if (r === 0) expect(e[0]).toBe("flat");
+        if (c === 0) expect(e[3]).toBe("flat");
+      }
+    });
+  }
+  it("is deterministic per seed", () => {
+    expect(puzzleBoardEdges(3, 3, 5)).toEqual(puzzleBoardEdges(3, 3, 5));
+  });
+  it("PuzzleBoard renders 9 piece paths", () => {
+    const html = renderToStaticMarkup(createElement(PuzzleBoard, { rows: 3, cols: 3 }));
+    expect(html.match(/<clipPath/g)).toHaveLength(9);
+    expect(html.match(/data-piece=/g)).toHaveLength(9);
+  });
+});

@@ -12,6 +12,7 @@ Snippets follow the shipped APIs and [STACK.md](../architecture/STACK.md).
 | [Solid](solid.md) | `framekit/solid` |
 | [Chakra UI v3](chakra.md) | `framekit/chakra` |
 | [Widgets](widgets.md) | Catalog + kitchen sink |
+| [Puzzle](puzzle.md) | Composable interlocking pieces |
 
 Runnable apps: [examples/](../../examples/README.md) · Gallery: [gallery/index.html](../gallery/index.html).
 

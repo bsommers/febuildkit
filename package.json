@@ -109,7 +109,7 @@
     "github-markdown-css": "^5.9.0",
     "highlight.js": "^11.13.0",
     "jsdom": "^26.0.0",
-    "katex": "^0.19.1",
+    "katex": "^0.18.10",
     "marked": "^15.0.12",
     "marked-alert": "^2.1.2",
     "marked-footnote": "^1.4.0",

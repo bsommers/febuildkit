@@ -7,6 +7,9 @@ import {
   isSafeCssValue,
   puzzleEdgeKinds,
   puzzleMask,
+  puzzlePiecePath,
+  puzzleBoardEdges,
+  PUZZLE_INSET,
   shapeNames,
   shapes,
   toCssText,
@@ -185,13 +188,14 @@ describe("frameStyles with shape puzzle", () => {
 });
 
 describe("PuzzlePiece components", () => {
-  it("React PuzzlePiece emits the puzzle mask inline", () => {
+  it("React PuzzlePiece clips children with an objectBoundingBox clipPath", () => {
     const html = renderToStaticMarkup(
-      createElement(PuzzlePiece, { edges: ["tab", "blank", "flat", "flat"] }),
+      createElement(PuzzlePiece, { edges: ["tab", "blank", "flat", "flat"] }, "x"),
     );
-    expect(html).toContain("fk-shape-puzzle");
-    expect(html).toContain("mask-image:");
-    expect(html).toContain("subtract");
+    expect(html).toContain('clipPathUnits="objectBoundingBox"');
+    expect(html).toContain("clip-path:url(#fk-pz-");
+    expect(html).toContain("non-scaling-stroke");
+    expect(html).toContain("drop-shadow");
   });
 
   it("Chakra PuzzlePiece emits the puzzle mask inline and no edges attribute", () => {
