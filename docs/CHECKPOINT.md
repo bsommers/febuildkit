@@ -1,15 +1,18 @@
-# Checkpoint — framekit
+# Checkpoint — febuildkit / framekit
 
-**Updated:** 2026-12-16
+**Updated:** 2026-12-16 (autonomous run)
 
-## State
+## Done
+- Public repo: https://github.com/bsommers/febuildkit
+- Core + React + Chakra adapters implemented; `npm run check` green (30 tests)
+- Clarifications logged with assumptions: `docs/OPEN-QUESTIONS.md`
+- Proprietary brand scrubbed; `raw/` gitignored
 
-- `docs/BUILD-SPEC.md` — rebuild contract (proprietary brand theme scrubbed; `gis` sample remains).
-- `raw/` gitignored.
-- GSD onboarding + public docs + git/remote in progress via parallel agents.
+## Not done
+- Phase 5 starter pack / create-app / playground Vite apps
+- Phase 8 puzzle pieces
+- Human review of OPEN-QUESTIONS assumptions
 
 ## Next
-
-1. Answer interactive BUILD-SPEC gap Q1 (§4 tokens A/B/C).
-2. After docs agent finishes: commit + push to `github.com/bsommers/febuildkit`.
-3. Then `/gsd-plan-phase 1` (or discuss-phase 1 for token maps).
+1. Review `docs/OPEN-QUESTIONS.md`
+2. `/gsd-plan-phase 5` or implement starter pack

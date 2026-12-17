@@ -1,0 +1,31 @@
+.fk-interactive {
+  cursor: pointer;
+}
+
+.fk-interactive:hover {
+  transform: translateY(-2px);
+  --fk-elevation-shadow: var(--fk-hover-shadow) !important;
+}
+
+.fk-interactive:active {
+  transform: translateY(0);
+}
+
+.fk-interactive:focus-visible {
+  outline: 2px solid var(--fk-focus-ring, #4f46e5);
+  outline-offset: 2px;
+}
+
+.fk-interactive.fk-variant-brutal:hover {
+  transform: translate(-2px, -2px);
+  --fk-elevation-shadow: 2px 2px 0 0 currentColor;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fk-interactive,
+  .fk-interactive:hover,
+  .fk-interactive:active {
+    transition: none;
+    transform: none;
+  }
+}
