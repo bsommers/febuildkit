@@ -1,0 +1,48 @@
+# Source scans / photos (local only)
+raw/
+raw/**
+
+# Dependencies & build
+node_modules/
+dist/
+*.tgz
+.npm/
+.yarn/
+.pnp.*
+
+# Test / verify output
+target/
+coverage/
+*.lcov
+
+# Env & secrets
+.env
+.env.*
+!.env.example
+
+# Editor / OS
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.idea/
+.vscode/
+*.code-workspace
+
+# Logs & caches
+*.log
+.turbo/
+.cache/
+.eslintcache
+.tsbuildinfo
+
+# Python / tooling scratch
+.venv/
+__pycache__/
+.pytest_cache/
+
+# Keep empty-ish trees
+!docs/
+!src/
+!tests/
+!spec/
