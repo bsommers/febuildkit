@@ -19,6 +19,9 @@
     "forceConsistentCasingInFileNames": true,
     "isolatedModules": true,
     "resolveJsonModule": true,
+    "paths": {
+      "framekit/react": ["./src/react/index.ts"]
+    },
     "types": [
       "vitest/globals",
       "node"
