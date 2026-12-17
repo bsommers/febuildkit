@@ -1,14 +1,24 @@
 # Getting started
 
-> **Honest status:** the library is being rebuilt from [BUILD-SPEC.md](BUILD-SPEC.md). Commands below follow the spec's release gate; exact `package.json` scripts are **TBD** (spec §12–13.1). Treat this page as the intended workflow.
+[← Docs hub](README.md)
 
 ## Prerequisites
 
-- Node: `.nvmrc = 24`; engines `^22.22.2 || ^24.15.0 || >=26.0.0` (warn only).
-- npm.
-- Optional peers for adapters: `react >= 18`, `react-dom >= 18`, `@chakra-ui/react >= 3`, `@emotion/react >= 11`. See [running.md](running.md).
+| Tool | Version | Check |
+| --- | --- | --- |
+| Node | `.nvmrc` = **24**; engines `^22.22.2 \|\| ^24.15.0 \|\| >=26.0.0` | `node -v` |
+| npm | ships with Node | `npm -v` |
 
-## Setup
+Optional peers (install only what you use):
+
+| Peer | When |
+| --- | --- |
+| `react` / `react-dom` ≥ 18 | `framekit/react` |
+| `@chakra-ui/react` ≥ 3, `@emotion/react` ≥ 11 | `framekit/chakra` |
+
+Vue / Solid adapters import **no** Vue/Solid runtime — only StyleObject + headless helpers. Use them from your app’s bundler.
+
+## Setup & install (this repo)
 
 ```bash
 git clone https://github.com/bsommers/febuildkit.git
@@ -17,31 +27,54 @@ nvm use
 npm ci
 ```
 
-## Verify
+## Verify installation
 
 ```bash
-npm run check          # release gate: must pass (contents TBD)
-npm run test:starter   # starter-pack gate (once starter/ exists)
-npm audit --audit-level=high
+npm run check
+# Expected: typecheck OK, vitest pass, tsup build writes dist/
 ```
 
-The test suites (vitest, jsdom) are specified in BUILD-SPEC §15: core, security, React, Chakra, themes, starter.
+```bash
+npm run test:starter
+# Expected: PASS for react-ts, react-js, chakra-ts scaffolds
+```
 
-## First run
-
-Once `src/core` exists, try the engine with no framework:
+## First run (core, no framework)
 
 ```ts
-import { frameStyles, toCssText } from "framekit";
+import { frameStyles, toCssText, shapeNames } from "framekit";
 
-console.log(toCssText(frameStyles({ shape: "pill", variant: "solid" })));
+console.log(shapeNames.length); // 17
+console.log(toCssText(frameStyles({ shape: "pill", variant: "solid", tone: "primary" })));
 ```
 
-See the [vanilla walkthrough](examples/vanilla.md).
+Or open the playground:
 
-## Next steps
+```bash
+cd examples/playground && npm install && npm run dev
+# http://127.0.0.1:5173
+```
 
-- [Purpose](purpose.md) and [architecture](architecture.md)
-- [How-to recipes](how-to.md)
-- [Planned example apps](../examples/README.md)
-- [Contributing](../CONTRIBUTING.md)
+Static gallery: [gallery/index.html](gallery/index.html).
+
+## First app (greenfield)
+
+```bash
+bash scripts/create-app.sh ../my-framekit-app \
+  --template react-ts \
+  --theme gis \
+  --framekit link
+cd ../my-framekit-app && npm run dev
+```
+
+See [user-guide/03-new-applications.md](user-guide/03-new-applications.md).
+
+## Next steps & troubleshooting
+
+| Goal | Go to |
+| --- | --- |
+| Add framekit to an existing React/Vite app | [user-guide/04-existing-applications.md](user-guide/04-existing-applications.md) |
+| Use widgets / headless | [how-to.md](how-to.md) · [examples/widgets.md](examples/widgets.md) |
+| Extend shapes or widgets | [frontend-engineer.md](frontend-engineer.md) |
+| Package exports / Node engines | [running.md](running.md) |
+| `create-app` fails / leftover tokens | [user-guide/08-troubleshooting.md](user-guide/08-troubleshooting.md) |

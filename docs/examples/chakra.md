@@ -1,8 +1,8 @@
 # Chakra UI v3
 
-> Illustrative until `src/` ships. The Chakra contract is **partial** in BUILD-SPEC §11; component names and props below are **TBD**.
+[← Walkthroughs](README.md)
 
-Requires `@chakra-ui/react >= 3` and `@emotion/react >= 11`.
+Requires `@chakra-ui/react >= 3` and `@emotion/react >= 11`. Chakra is an optional **bridge** — tokens still live in framekit (`framekit/chakra`).
 
 Known acceptance behaviour (spec §11):
 

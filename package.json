@@ -1,7 +1,7 @@
 {
   "name": "framekit",
   "version": "0.1.0",
-  "description": "Framework-agnostic shape + surface styling engine with React and Chakra UI v3 adapters",
+  "description": "Framework-agnostic UI surfaces and widgets — StyleObject core, headless contracts, React/Vue/Solid/Chakra adapters",
   "type": "module",
   "license": "MIT",
   "author": "Bill Sommers",
@@ -39,6 +39,26 @@
       "types": "./dist/widgets.d.ts",
       "import": "./dist/widgets.js",
       "require": "./dist/widgets.cjs"
+    },
+    "./headless": {
+      "types": "./dist/headless.d.ts",
+      "import": "./dist/headless.js",
+      "require": "./dist/headless.cjs"
+    },
+    "./vue": {
+      "types": "./dist/vue.d.ts",
+      "import": "./dist/vue.js",
+      "require": "./dist/vue.cjs"
+    },
+    "./solid": {
+      "types": "./dist/solid.d.ts",
+      "import": "./dist/solid.js",
+      "require": "./dist/solid.cjs"
+    },
+    "./peers": {
+      "types": "./dist/peers.d.ts",
+      "import": "./dist/peers.js",
+      "require": "./dist/peers.cjs"
     },
     "./styles.css": "./dist/styles.css",
     "./package.json": "./package.json"

@@ -1,13 +1,31 @@
 # Widget layer walkthrough
 
+[← Walkthroughs](README.md)
+
 Framework-agnostic StyleObject factories live in `framekit/widgets`. React components are re-exported from `framekit/react`.
 
 ```ts
-import { buttonStyles, toCssText } from "framekit/widgets";
-// or
-import { Button, MetricCard, WidgetKitchenSink } from "framekit/react";
+import { buttonStyles, widgetCatalog, toCssText } from "framekit/widgets";
+import { Button, MetricCard, Dialog, Drawer, WidgetKitchenSink } from "framekit/react";
 ```
 
-Domains included in the MVP pack: primitives, forms, feedback, navigation, data/dashboard, overlays, commerce, content, ops, finance.
+## Catalog (39)
 
-See the research report: [Frontend build kit widget systems](../../reports/Frontend%20build%20kit%20widget%20systems.md) (when generated) and [architecture notes](../architecture/WIDGET-LAYER.md).
+Button, IconButton, Badge, Avatar, Progress, Skeleton, Spinner, Alert, TextField, TextArea, Select, Switch, FormField, Kbd, MetricCard, DataTable, Tabs, Dialog, Drawer, Popover, Breadcrumbs, EmptyState, Timeline, StatusDot, ProductCard, Price, Money, SparkBar, Callout, CodeBlock, LogLine, Stepper, TagList, Pagination, Banner, CartLine, ArticleCard, HealthPill, TrendBadge.
+
+## Domains
+
+Primitives · forms · feedback · navigation · data/dashboard · overlays · commerce · content · ops/finance chrome.
+
+## Kitchen sink
+
+```tsx
+import { WidgetKitchenSink } from "framekit/react";
+<WidgetKitchenSink />
+```
+
+## Further reading
+
+- [architecture/WIDGET-LAYER.md](../architecture/WIDGET-LAYER.md)  
+- [user-guide/05-building-widgets.md](../user-guide/05-building-widgets.md)  
+- Research: [reports/Frontend build kit widget systems.md](../../reports/Frontend%20build%20kit%20widget%20systems.md)  

@@ -391,3 +391,156 @@ export function stepStyles(state: "done" | "current" | "todo"): StyleObject {
     fontWeight: 700,
   };
 }
+
+export function iconButtonStyles(
+  opts: FrameOptions & { size?: "sm" | "md" | "lg" } = {},
+): StyleObject {
+  const dim = opts.size === "sm" ? 28 : opts.size === "lg" ? 40 : 32;
+  return {
+    ...buttonStyles({
+      shape: "rounded",
+      variant: "subtle",
+      tone: "neutral",
+      ...opts,
+      padding: "0",
+    }),
+    width: dim,
+    height: dim,
+    minWidth: dim,
+    padding: 0,
+  };
+}
+
+export function kbdStyles(opts: FrameOptions = {}): StyleObject {
+  return {
+    ...base({
+      shape: "rounded",
+      variant: "outline",
+      tone: "neutral",
+      padding: "0",
+      ...opts,
+    }),
+    display: "inline-flex",
+    alignItems: "center",
+    justifyContent: "center",
+    minWidth: 22,
+    padding: "2px 6px",
+    fontFamily: "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+    fontSize: "0.75rem",
+    lineHeight: 1.4,
+    boxShadow: "0 1px 0 #E8E4E0",
+  };
+}
+
+export function spinnerStyles(opts: FrameOptions = {}): StyleObject {
+  return {
+    ...base({
+      shape: "circle",
+      variant: "outline",
+      tone: "primary",
+      padding: "0",
+      ...opts,
+    }),
+    width: 20,
+    height: 20,
+    borderWidth: 2,
+    borderStyle: "solid",
+    borderColor: "currentColor",
+    borderTopColor: "transparent",
+    animation: "fk-spin 0.7s linear infinite",
+  };
+}
+
+export function switchTrackStyles(
+  on: boolean,
+  opts: FrameOptions = {},
+): StyleObject {
+  return {
+    ...base({
+      shape: "pill",
+      variant: "solid",
+      tone: on ? "primary" : "neutral",
+      padding: "0",
+      interactive: true,
+      ...opts,
+    }),
+    width: 40,
+    height: 22,
+    position: "relative",
+    display: "inline-flex",
+    alignItems: "center",
+    flexShrink: 0,
+    opacity: on ? 1 : 0.55,
+  };
+}
+
+export function switchThumbStyles(on: boolean): StyleObject {
+  return {
+    position: "absolute",
+    top: 3,
+    left: on ? 20 : 3,
+    width: 16,
+    height: 16,
+    borderRadius: 9999,
+    backgroundColor: "#FFFFFF",
+    boxShadow: "0 1px 2px rgba(15,23,42,0.2)",
+    transition: "left 120ms ease",
+  };
+}
+
+export function textAreaStyles(opts: FrameOptions = {}): StyleObject {
+  return {
+    ...inputStyles(opts),
+    minHeight: 96,
+    resize: "vertical",
+    lineHeight: 1.45,
+  };
+}
+
+export function selectStyles(opts: FrameOptions = {}): StyleObject {
+  return {
+    ...inputStyles(opts),
+    appearance: "none",
+    backgroundImage:
+      "linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%)",
+    backgroundPosition: "calc(100% - 14px) 55%, calc(100% - 10px) 55%",
+    backgroundSize: "4px 4px, 4px 4px",
+    backgroundRepeat: "no-repeat",
+    paddingRight: 28,
+  };
+}
+
+export function drawerPanelStyles(
+  side: "left" | "right" = "right",
+  opts: FrameOptions = {},
+): StyleObject {
+  return {
+    ...dialogPanelStyles(opts),
+    position: "fixed",
+    top: 0,
+    bottom: 0,
+    [side]: 0,
+    width: "min(360px, 92vw)",
+    maxWidth: "100%",
+    borderRadius: 0,
+    height: "100%",
+    zIndex: 40,
+  };
+}
+
+export function popoverPanelStyles(opts: FrameOptions = {}): StyleObject {
+  return {
+    ...base({
+      shape: "rounded",
+      variant: "surface",
+      tone: "neutral",
+      elevation: "md",
+      padding: "md",
+      ...opts,
+    }),
+    position: "absolute",
+    zIndex: 30,
+    minWidth: 180,
+    maxWidth: 320,
+  };
+}

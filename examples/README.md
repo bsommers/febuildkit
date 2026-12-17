@@ -2,11 +2,8 @@
 
 | Directory | Intent |
 | --- | --- |
-| [`playground/`](./playground/) | Vite gallery of shapes × variants × elevations (live + static) |
-| `react-ts/` | *(planned)* React + TypeScript consumer |
-| `react-js/` | *(planned)* Plain JS React consumer |
-| `chakra/` | *(planned)* Chakra UI v3 consumer |
-| `vanilla/` | *(planned)* Framework-free `toCssText` usage |
+| [`playground/`](./playground/) | Vite gallery (live + static → `docs/gallery/`) |
+| Starter templates | Prefer `bash scripts/create-app.sh` (`starter/react-ts`, `react-js`, `chakra-ts`) |
 
 ## Playground
 
@@ -17,6 +14,8 @@ npm run dev          # http://127.0.0.1:5173
 npm run build        # writes static site to ../../docs/gallery
 ```
 
-Static render for the repo / GitHub Pages: [`docs/gallery/`](../docs/gallery/).
+## Docs
 
-Walkthroughs: [docs/examples](../docs/examples/README.md).
+- Walkthroughs: [docs/examples](../docs/examples/README.md)  
+- New / existing apps: [user-guide](../docs/user-guide/README.md)  
+- FE engineer: [frontend-engineer.md](../docs/frontend-engineer.md)  

@@ -2,7 +2,7 @@
 
 > **Status:** draft for refinement — transcribed from scan photos in `raw/` (2026-12-16).  
 > **Reference rule (from source):** wherever this document and prior code differ, the code at commit `a2bad1b` is authoritative.  
-> **Section 14** is a proposed extension (puzzle pieces); it is not in the current repo.
+> **Section 14** puzzle pieces are implemented (`puzzleMask`, `shape: "puzzle"`, React/Chakra `PuzzlePiece`). Layout reserve of `k` on every side is still consumer-owned.
 
 This is a single rebuild contract for **framekit**: a framework-agnostic shape + surface styling engine for front-end cards, chips, badges, tickets, coupons, breadcrumbs, panels, dividers, and other framed visuals — with React and Chakra UI v3 adapters, brand themes, a live gallery, and a starter-pack scaffolder.
 
@@ -200,7 +200,7 @@ style:
   + the same four as WebkitMask*
 ```
 
-**Export:** `shapes`, `type ShapeName = keyof typeof shapes`, `shapeNames` (keys in declaration order, **16 entries**).
+**Export:** `shapes`, `type ShapeName = keyof typeof shapes`, `shapeNames` (keys in declaration order, **17 entries** including `puzzle`).
 
 ---
 
@@ -557,9 +557,9 @@ create-app.sh <dir>
 
 ---
 
-## 14. Proposed extension: puzzle pieces (not in current repo)
+## 14. Puzzle pieces (shipped)
 
-Optional new **mask**-kind shape + one option. Nothing else changes.
+**mask**-kind shape + `edges` option. Implemented in `src/core/puzzle.ts`.
 
 **Option:** `edges?: [top, right, bottom, left]`, each `"tab" | "blank" | "flat"` (default all `"flat"`).  
 Knob size `k = var(--fk-cut, 12px)`.

@@ -1,9 +1,18 @@
 # Walkthroughs
 
-> **Illustrative until `src/` ships.** Snippets follow [BUILD-SPEC.md](../BUILD-SPEC.md).
+[← Docs hub](../README.md)
 
-- [Vanilla `StyleObject`](vanilla.md)
-- [React](react.md)
-- [Chakra UI v3](chakra.md)
+Snippets follow the shipped APIs and [STACK.md](../architecture/STACK.md).
 
-Planned runnable apps: [examples/README.md](../../examples/README.md). Back to [docs hub](../README.md).
+| Guide | Host |
+| --- | --- |
+| [Vanilla StyleObject](vanilla.md) | No framework |
+| [React](react.md) | `framekit/react` |
+| [Vue](vue.md) | `framekit/vue` |
+| [Solid](solid.md) | `framekit/solid` |
+| [Chakra UI v3](chakra.md) | `framekit/chakra` |
+| [Widgets](widgets.md) | Catalog + kitchen sink |
+
+Runnable apps: [examples/](../../examples/README.md) · Gallery: [gallery/index.html](../gallery/index.html).
+
+Adoption guides: [New apps](../user-guide/03-new-applications.md) · [Existing apps](../user-guide/04-existing-applications.md).

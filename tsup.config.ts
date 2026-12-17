@@ -49,4 +49,40 @@ export default defineConfig([
       return { js: format === "cjs" ? ".cjs" : ".js" };
     },
   },
+  {
+    entry: { headless: "src/headless/index.ts" },
+    format: ["esm", "cjs"],
+    dts: true,
+    sourcemap: true,
+    outExtension({ format }) {
+      return { js: format === "cjs" ? ".cjs" : ".js" };
+    },
+  },
+  {
+    entry: { vue: "src/vue/index.ts" },
+    format: ["esm", "cjs"],
+    dts: true,
+    sourcemap: true,
+    outExtension({ format }) {
+      return { js: format === "cjs" ? ".cjs" : ".js" };
+    },
+  },
+  {
+    entry: { solid: "src/solid/index.ts" },
+    format: ["esm", "cjs"],
+    dts: true,
+    sourcemap: true,
+    outExtension({ format }) {
+      return { js: format === "cjs" ? ".cjs" : ".js" };
+    },
+  },
+  {
+    entry: { peers: "src/peers/index.ts" },
+    format: ["esm", "cjs"],
+    dts: true,
+    sourcemap: true,
+    outExtension({ format }) {
+      return { js: format === "cjs" ? ".cjs" : ".js" };
+    },
+  },
 ]);

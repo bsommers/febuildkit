@@ -3,33 +3,13 @@
 [![CI](https://github.com/bsommers/febuildkit/actions/workflows/ci.yml/badge.svg)](https://github.com/bsommers/febuildkit/actions)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-A framework-agnostic **shape + surface styling engine** for front-end cards, chips, badges, tickets, coupons, breadcrumbs, panels, dividers and other framed visuals. It ships a framework-free core, a React adapter, a Chakra UI v3 adapter, public sample themes and a starter-pack scaffolder.
+**framekit** (`febuildkit` on GitHub) is a layered **UI surface and widget kit** for front-end apps. One StyleObject engine drives shapes, variants, elevations and tones; thin adapters bind React, Vue, Solid and Chakra; headless prop bags cover dialogs and tabs; optional peers (charts, grids) stay out of core.
 
-> **Status: being rebuilt from a specification.** The contract lives in [`docs/BUILD-SPEC.md`](docs/BUILD-SPEC.md). These docs describe the **target** architecture and intended APIs. Code samples are *illustrative until `src/` ships*. Items the spec marks as unknown are listed as **TBD**.
+It follows [Chrome Modern Web Guidance](https://developer.chrome.com/docs/modern-web-guidance) for dialogs, motion and color, and is designed so lower layers (framework, look bridge, viz) can be swapped without rewriting product widgets.
 
-## What it does
+---
 
-- One data entry per shape, variant, elevation and tone in `src/core`; every adapter derives from it.
-- Core output is a flat `StyleObject` (React `style`, Emotion, Vue `:style`, Chakra) or a CSS string via `toCssText`.
-- Geometry and shadows use CSS custom properties (`--fk-*`), so the same definitions work in static recipes.
-- Safe by default: caller values are validated; name lookups never resolve to `Object.prototype` members.
-- WCAG-checked (>= 4.5) theme tone pairs. ESM + CJS + `.d.ts`.
-
-## Layout
-
-| Path | Purpose | Entry point |
-| --- | --- | --- |
-| `src/core/` | Framework-free engine | `framekit` |
-| `src/react/` | React bindings | `framekit/react` |
-| `src/chakra/` | Chakra UI v3 bindings | `framekit/chakra` |
-| `src/styles.css` | Optional hover/focus CSS | `framekit/styles.css` |
-| `tests/` | Vitest (jsdom) suites | |
-| `examples/` | Planned example apps (stubs) | see [examples/README.md](examples/README.md) |
-| `starter/` | Starter-pack templates (planned) | |
-| `scripts/` | `copy-styles.mjs`, `create-app.sh`, `test-starter.sh`, `publish-pages.sh` (planned) | |
-| `docs/` | User and architecture docs | [docs/README.md](docs/README.md) |
-
-## Getting started
+## Quick start
 
 ```bash
 git clone https://github.com/bsommers/febuildkit.git
@@ -39,35 +19,104 @@ npm ci
 npm run check      # typecheck + tests + build
 ```
 
-### Playground (live gallery)
-
-```bash
-cd examples/playground
-npm install
-npm run dev        # http://127.0.0.1:5173
-npm run build      # static site → docs/gallery/
-```
-
-Browse the checked-in static render: [docs/gallery/index.html](docs/gallery/index.html).
+Use in an app (after `npm run build`, or install from git / npm when published):
 
 ```ts
 import { frameStyles, toCssText } from "framekit";
+import { Button, Card, ThemeRoot, themes } from "framekit/react";
+import "framekit/styles.css";
 
-const style = frameStyles({ shape: "pill", variant: "solid", tone: "neutral" });
+const css = toCssText(frameStyles({ shape: "pill", variant: "solid", tone: "primary" }));
 ```
+
+Scaffold a new Vite app:
+
+```bash
+bash scripts/create-app.sh ../my-app --template react-ts --theme gis --framekit link
+```
+
+Live gallery: [docs/gallery/index.html](docs/gallery/index.html) · playground: `examples/playground` (`npm run dev` → http://127.0.0.1:5173).
+
+---
+
+## What it does
+
+- **Surfaces** — 17 shapes, 15 variants, 9 elevations, built-in tones, CSS-safe `StyleObject` / `toCssText`
+- **Widgets** — 39 catalogued components (forms, overlays, dashboard, commerce, ops, …) as StyleObject factories + React bindings
+- **Headless** — Zag/Ark-shaped dialog, tabs, combobox prop bags (`framekit/headless`)
+- **Adapters** — `framekit/react`, `framekit/vue`, `framekit/solid`, `framekit/chakra`
+- **Peers** — theme bridge to [lumagrid](https://github.com/bsommers/lumagrid) via `framekit/peers`
+- **Starter** — `create-app.sh` for react-ts / react-js / chakra-ts
+
+---
+
+## Architecture overview
+
+```
+┌──────────────────────────────────────────────────────────┐
+│  Apps / other repos (product UIs, lumagrid, design systems)│
+├──────────────────────────────────────────────────────────┤
+│  Domain widgets + optional peers (charts, TanStack Table)  │
+├──────────────────────────────────────────────────────────┤
+│  Adapters: react · vue · solid · chakra                    │
+├──────────────────────────────────────────────────────────┤
+│  headless prop bags          │  widgets StyleObject APIs   │
+├──────────────────────────────────────────────────────────┤
+│  core: tokens, shapes, variants, themes, css safety        │
+└──────────────────────────────────────────────────────────┘
+```
+
+Details: [docs/architecture.md](docs/architecture.md) · stack decisions: [docs/architecture/STACK.md](docs/architecture/STACK.md).
+
+---
+
+## Project structure
+
+```
+febuildkit/
+├── src/core/          — StyleObject engine (no framework)
+├── src/widgets/       — StyleObject widget factories
+├── src/headless/      — dialog / tabs / combobox prop bags
+├── src/react/         — React Frame + widgets + hooks
+├── src/vue/ · solid/  — thin StyleObject + headless helpers
+├── src/chakra/        — Chakra v3 recipe bridge
+├── src/peers/         — lumagrid theme bridge
+├── starter/           — create-app templates
+├── examples/          — playground gallery app
+├── scripts/           — create-app.sh, copy-styles, verify helpers
+├── tests/             — vitest (jsdom)
+└── docs/              — user + engineer documentation
+```
+
+---
 
 ## Documentation
 
-- [Docs hub](docs/README.md)
-- [Live gallery](docs/gallery/index.html)
-- [Getting started](docs/GETTING_STARTED.md)
-- [Purpose, goals, threat model](docs/purpose.md)
-- [Architecture](docs/architecture.md)
-- [Package exports and requirements](docs/running.md)
-- [How-to recipes](docs/how-to.md)
-- [Walkthroughs](docs/examples/README.md) and [example apps](examples/README.md)
-- [Build specification](docs/BUILD-SPEC.md)
+| Document | Audience |
+| --- | --- |
+| [Docs hub](docs/README.md) | Everyone — reading order |
+| [Getting started](docs/GETTING_STARTED.md) | New clone / first install |
+| [User guide](docs/user-guide/README.md) | App developers adopting framekit |
+| [Frontend engineer guide](docs/frontend-engineer.md) | Extending core, widgets, adapters |
+| [Purpose](docs/purpose.md) | Goals, non-goals, threat model |
+| [Architecture](docs/architecture.md) | Layers, data flow, decisions |
+| [Running / package surface](docs/running.md) | Exports, peers, Node engines |
+| [How-to](docs/how-to.md) | Task recipes (new app, existing app, extend) |
+| [Build spec](docs/BUILD-SPEC.md) | Normative rebuild contract |
+| [Walkthroughs](docs/examples/README.md) | Vanilla / React / Vue / Solid / Chakra |
 
-## Project
+---
+
+## Development
+
+```bash
+npm run typecheck
+npm test
+npm run build
+npm run check          # all three
+npm run test:starter   # scaffold smoke (no install by default)
+```
+
+## Project links
 
 [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Code of Conduct](CODE_OF_CONDUCT.md) · [Agent notes](AGENTS.md) · [MIT License](LICENSE)

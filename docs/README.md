@@ -1,21 +1,36 @@
 # framekit documentation
 
-> framekit is being rebuilt from [BUILD-SPEC.md](BUILD-SPEC.md). These docs describe the target design; code is illustrative until `src/` ships.
+Central hub for **users** (app teams adopting framekit), **frontend engineers** (extending the kit), and **system** docs (architecture, package contract, threat model).
 
 ## Reading order
 
-1. [Purpose](purpose.md): problem, goals, non-goals, threat model.
-2. [Architecture](architecture.md): layers and data flow.
-3. [Getting started](GETTING_STARTED.md): prerequisites, setup, verify.
-4. [Running / package surface](running.md): exports, peer deps, Node engines.
-5. [How-to recipes](how-to.md): task-oriented snippets.
-6. [Walkthroughs](examples/README.md): [vanilla](examples/vanilla.md), [React](examples/react.md), [Chakra](examples/chakra.md).
-7. [Live gallery](gallery/index.html) (static build from `examples/playground`).
-8. [Example apps](../examples/README.md).
+### New to framekit
 
-## Reference
+1. [Purpose](purpose.md) — why it exists, goals, non-goals, threat model  
+2. [Getting started](GETTING_STARTED.md) — clone, verify, first StyleObject  
+3. [User guide](user-guide/README.md) — adopt in apps, day-to-day usage  
+4. [How-to](how-to.md) — copy-paste recipes  
 
-- [BUILD-SPEC.md](BUILD-SPEC.md): the authoritative rebuild contract (do not treat these docs as overriding it).
-- [OPEN-QUESTIONS.md](OPEN-QUESTIONS.md): assumed defaults for unresolved gaps.
+### Integrating into applications
+
+5. [User guide · New applications](user-guide/03-new-applications.md) — `create-app` and greenfield Vite/React  
+6. [User guide · Existing applications](user-guide/04-existing-applications.md) — drop-in without a rewrite  
+7. [Running / package surface](running.md) — exports and peer deps  
+8. Walkthroughs: [vanilla](examples/vanilla.md) · [React](examples/react.md) · [Vue](examples/vue.md) · [Solid](examples/solid.md) · [Chakra](examples/chakra.md) · [widgets](examples/widgets.md)  
+
+### Building and extending the kit
+
+9. [Frontend engineer guide](frontend-engineer.md) — ownership map, extension checklist  
+10. [Architecture](architecture.md) — layers, flows, decisions  
+11. Deep dives: [STACK](architecture/STACK.md) · [WIDGET-LAYER](architecture/WIDGET-LAYER.md) · [HEADLESS](architecture/HEADLESS.md) · [PEERS](architecture/PEERS.md)  
+12. [User guide · Building widgets](user-guide/05-building-widgets.md) · [Extending core](user-guide/06-extending-core.md)  
+13. [BUILD-SPEC.md](BUILD-SPEC.md) — normative names, values, tests  
+
+### Reference & ops
+
+- [Live gallery](gallery/index.html)  
+- [OPEN-QUESTIONS.md](OPEN-QUESTIONS.md) — assumed defaults  
+- [CHECKPOINT.md](CHECKPOINT.md) — session handoff  
+- [Contributing](../CONTRIBUTING.md) · [Security](../SECURITY.md)  
 
 Back to the [project README](../README.md).

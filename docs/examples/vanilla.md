@@ -1,6 +1,8 @@
 # Vanilla `StyleObject`
 
-> Illustrative until `src/` ships.
+[← Walkthroughs](README.md)
+
+Core-only usage — no React.
 
 ```ts
 import { frameStyles, frameClassName, toCssText, dividerLineStyles } from "framekit";

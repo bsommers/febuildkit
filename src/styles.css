@@ -21,11 +21,22 @@
   --fk-elevation-shadow: 2px 2px 0 0 currentColor;
 }
 
+@keyframes fk-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .fk-interactive,
   .fk-interactive:hover,
   .fk-interactive:active {
     transition: none;
     transform: none;
+  }
+
+  [style*="fk-spin"],
+  .fk-spinner {
+    animation: none !important;
   }
 }
