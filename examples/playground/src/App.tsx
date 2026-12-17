@@ -71,6 +71,7 @@ export function App() {
               label="THEME"
               value={skin}
               options={SITE_SKINS}
+              swatch
               onChange={setSkin}
               aria-label="Theme / site style"
             />

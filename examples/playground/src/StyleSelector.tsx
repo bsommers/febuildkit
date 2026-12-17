@@ -11,6 +11,8 @@ type StyleSelectorProps<T extends string> = {
   value: T;
   options: readonly Option<T>[] | readonly T[];
   onChange: (id: T) => void;
+  /** Show a theme colour swatch in each tab (theme picker only). */
+  swatch?: boolean;
   "aria-label"?: string;
 };
 
@@ -28,6 +30,7 @@ export function StyleSelector<T extends string>({
   value,
   options,
   onChange,
+  swatch = false,
   "aria-label": ariaLabel,
 }: StyleSelectorProps<T>) {
   const opts = toOptions(options);
@@ -51,9 +54,11 @@ export function StyleSelector<T extends string>({
             title={opt.hint ?? opt.label}
             onClick={() => onChange(opt.id)}
           >
-            <span className="style-swatch" aria-hidden="true">
-              <i />
-            </span>
+            {swatch ? (
+              <span className="style-swatch" aria-hidden="true">
+                <i />
+              </span>
+            ) : null}
             <span>{opt.label}</span>
           </button>
         );
