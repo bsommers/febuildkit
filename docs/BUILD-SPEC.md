@@ -390,12 +390,14 @@ themeCssVars(theme) → {
   // …confirm full set
 }
 
-themes = { gis: gisTheme }  // public sample brand; no proprietary brands
+themes = { gis, grid, neon, terminal, harbor, ember, glacier, meadow, volt }
+// gis = the only public sample brand theme; the other eight are built-in example themes
+// (generic palettes, no proprietary brands). Per-theme token values beyond gis: TBD.
 ```
 
 ### 9.1 *(removed)*
 
-Proprietary brand theme from the source scans was scrubbed. Ship only public sample themes (`gis`) plus built-in default tones.
+Proprietary brand theme from the source scans was scrubbed. Ship only the public sample theme `gis`, the eight built-in example themes (`grid`, `neon`, `terminal`, `harbor`, `ember`, `glacier`, `meadow`, `volt`; generic palettes, no brand names) plus built-in default tones. The Pages site and playground restyle code blocks and example previews per skin via CSS custom properties (`--code-*` / `--pg-code-*` in `[data-skin]` rules); see PAGES.md.
 
 ### 9.1 `gisTheme`
 

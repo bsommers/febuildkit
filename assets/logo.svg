@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="framekit">
+  <defs>
+    <radialGradient id="g" cx="50%" cy="40%" r="70%">
+      <stop offset="0%" stop-color="#0b1830"/>
+      <stop offset="100%" stop-color="#050811"/>
+    </radialGradient>
+    <filter id="glow"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <rect width="512" height="512" fill="url(#g)"/>
+  <polygon points="256.0,66.0 420.5,161.0 420.5,351.0 256.0,446.0 91.5,351.0 91.5,161.0" fill="none" stroke="#00e5ff" stroke-width="4" filter="url(#glow)"/>
+  <polygon points="323.5,139.1 391.0,256.0 323.5,372.9 188.5,372.9 121.0,256.0 188.5,139.1" fill="none" stroke="#38bdf8" stroke-width="2" stroke-dasharray="8 6"/>
+  <circle cx="256" cy="256" r="36" fill="#00ff9d" opacity="0.9" filter="url(#glow)"/>
+  <circle cx="256" cy="256" r="18" fill="#050811" stroke="#00e5ff" stroke-width="3"/>
+  <line x1="256" y1="256" x2="256.0" y2="136.0" stroke="#38bdf8" stroke-width="2" opacity="0.7"/><line x1="256" y1="256" x2="359.9" y2="196.0" stroke="#38bdf8" stroke-width="2" opacity="0.7"/><line x1="256" y1="256" x2="359.9" y2="316.0" stroke="#38bdf8" stroke-width="2" opacity="0.7"/><line x1="256" y1="256" x2="256.0" y2="376.0" stroke="#38bdf8" stroke-width="2" opacity="0.7"/><line x1="256" y1="256" x2="152.1" y2="316.0" stroke="#38bdf8" stroke-width="2" opacity="0.7"/><line x1="256" y1="256" x2="152.1" y2="196.0" stroke="#38bdf8" stroke-width="2" opacity="0.7"/>
+</svg>

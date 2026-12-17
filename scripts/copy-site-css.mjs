@@ -15,7 +15,8 @@ const copies = [
 for (const [from, to] of copies) {
   const src = join(root, from);
   if (!existsSync(src)) {
-    console.warn(`[copy-site-css] skip missing ${from}`);
+    console.warn(`[copy-site-css] missing ${from}`);
+    if (process.env.CI) process.exit(1);
     continue;
   }
   cpSync(src, join(cssDir, to));
@@ -24,6 +25,12 @@ for (const [from, to] of copies) {
 const fonts = join(root, "node_modules/katex/dist/fonts");
 if (existsSync(fonts)) {
   cpSync(fonts, join(cssDir, "fonts"), { recursive: true });
+}
+
+// assets/logo.* is canonical; mirror into docs/assets for Pages.
+for (const f of ["logo.svg", "logo.png"]) {
+  const src = join(root, "assets", f);
+  if (existsSync(src)) cpSync(src, join(root, "docs/assets", f));
 }
 
 console.log("copied site CSS → docs/assets/css/");

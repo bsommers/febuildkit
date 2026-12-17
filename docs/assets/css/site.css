@@ -632,3 +632,166 @@ section h2 {
     transition: none !important;
   }
 }
+
+/* Code and example surfaces: themed per skin (light and dark) */
+html[data-skin="gis"] {
+  --code-bg: #f3efe9;
+  --code-fg: #201e20;
+  --code-border: #d9d2c9;
+  --code-comment: #766d66;
+  --code-keyword: #a15e3d;
+  --code-string: #4a7c59;
+  --code-number: #916700;
+  --code-title: #7a4a9a;
+  --code-builtin: #8a4a2a;
+}
+
+html[data-skin="grid"] {
+  --code-bg: #03060f;
+  --code-fg: #e2f1f8;
+  --code-border: #12546a;
+  --code-comment: #6f86a3;
+  --code-keyword: #ff007f;
+  --code-string: #00ff9d;
+  --code-number: #ffb703;
+  --code-title: #00f0ff;
+  --code-builtin: #c792ea;
+}
+
+html[data-skin="neon"] {
+  --code-bg: #03060d;
+  --code-fg: #f0f6fc;
+  --code-border: #0f5668;
+  --code-comment: #7488a5;
+  --code-keyword: #ff2a85;
+  --code-string: #00ff9d;
+  --code-number: #ffb703;
+  --code-title: #00e5ff;
+  --code-builtin: #38bdf8;
+}
+
+html[data-skin="terminal"] {
+  --code-bg: #070905;
+  --code-fg: #ffe9a8;
+  --code-border: #6b4a00;
+  --code-comment: #a88b3d;
+  --code-keyword: #ff6a00;
+  --code-string: #c8ff00;
+  --code-number: #ffcc4d;
+  --code-title: #ffb000;
+  --code-builtin: #ffd98a;
+}
+
+html[data-skin="harbor"] {
+  --code-bg: #04100f;
+  --code-fg: #d7f0ea;
+  --code-border: #1c5a55;
+  --code-comment: #7aa8a0;
+  --code-keyword: #e76f51;
+  --code-string: #3ddc97;
+  --code-number: #e9c46a;
+  --code-title: #2ec4b6;
+  --code-builtin: #8ad4e8;
+}
+
+html[data-skin="ember"] {
+  --code-bg: #0e0908;
+  --code-fg: #f3e6d8;
+  --code-border: #5e3a22;
+  --code-comment: #b08968;
+  --code-keyword: #d9773a;
+  --code-string: #8fbf6a;
+  --code-number: #e8a838;
+  --code-title: #f0a070;
+  --code-builtin: #e07a5f;
+}
+
+html[data-skin="glacier"] {
+  --code-bg: #e6eef6;
+  --code-fg: #1a2b3c;
+  --code-border: #bfd0e0;
+  --code-comment: #5a7188;
+  --code-keyword: #2b6cb0;
+  --code-string: #2f6f5e;
+  --code-number: #9a6b16;
+  --code-title: #6b46c1;
+  --code-builtin: #b03a3a;
+}
+
+html[data-skin="meadow"] {
+  --code-bg: #e9f0e5;
+  --code-fg: #1e2a1e;
+  --code-border: #c3d1bd;
+  --code-comment: #5c6b5a;
+  --code-keyword: #3d7a4a;
+  --code-string: #8a6b20;
+  --code-number: #a3443a;
+  --code-title: #2f5f8f;
+  --code-builtin: #4f7a4e;
+}
+
+html[data-skin="volt"] {
+  --code-bg: #030403;
+  --code-fg: #e8ffe0;
+  --code-border: #4a6a00;
+  --code-comment: #7a9a6a;
+  --code-keyword: #b8ff00;
+  --code-string: #00ff88;
+  --code-number: #e8ff00;
+  --code-title: #ff3d5a;
+  --code-builtin: #9de8ff;
+}
+
+html pre,
+html .recipe pre,
+html .markdown-body pre,
+html pre code.hljs {
+  background: var(--code-bg, #070d1c);
+  color: var(--code-fg, var(--text-bright));
+  border: 1px solid var(--code-border, var(--border));
+}
+
+html pre code.hljs {
+  border: 0;
+}
+
+html code,
+html .markdown-body code,
+html .install code {
+  color: var(--code-keyword, var(--neon-cyan));
+}
+
+html :not(pre) > code {
+  background: color-mix(in srgb, var(--code-bg) 80%, transparent);
+  border-radius: 4px;
+  padding: 0.1em 0.35em;
+}
+
+html pre code,
+html .recipe pre code {
+  background: transparent;
+  color: inherit;
+  padding: 0;
+}
+
+html .hljs { color: var(--code-fg); background: var(--code-bg); }
+html .hljs-comment, html .hljs-code, html .hljs-formula { color: var(--code-comment); }
+html .hljs-keyword, html .hljs-doctag, html .hljs-template-tag, html .hljs-type,
+html .hljs-meta .hljs-keyword { color: var(--code-keyword); }
+html .hljs-string, html .hljs-regexp, html .hljs-meta .hljs-string { color: var(--code-string); }
+html .hljs-number, html .hljs-literal, html .hljs-attr, html .hljs-attribute,
+html .hljs-variable, html .hljs-operator, html .hljs-meta { color: var(--code-number); }
+html .hljs-title, html .hljs-section, html .hljs-name, html .hljs-selector-tag,
+html .hljs-selector-class, html .hljs-selector-id { color: var(--code-title); }
+html .hljs-built_in, html .hljs-symbol, html .hljs-bullet { color: var(--code-builtin); }
+html .hljs-subst, html .hljs-emphasis, html .hljs-strong { color: var(--code-fg); }
+
+/* Live example previews and cards follow the skin */
+html .card,
+html .gallery-item,
+html .example,
+html .preview {
+  background: var(--bg-panel);
+  color: var(--text-bright);
+  border-color: var(--border);
+}

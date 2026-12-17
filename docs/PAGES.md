@@ -35,3 +35,11 @@ npm run test:pages
 ## Repo settings
 
 GitHub → Settings → Pages → Source: **GitHub Actions** (workflow `pages.yml`).
+
+## External fonts
+
+The hub loads Google Fonts (Fira Code, IBM Plex, Orbitron) from fonts.googleapis.com. No @fontsource packages are installed, so this external request is kept; self-hosting is TBD.
+
+## Skin-aware code and examples
+
+`docs/assets/css/site.css` and `examples/playground/src/playground.css` define `--code-*` / `--pg-code-*` variables (background, foreground, border, comment, keyword, string, number, title, builtin) per `html[data-skin]` for all nine skins (gis, grid, neon, terminal, harbor, ember, glacier, meadow, volt). `pre`, inline `code`, highlight.js tokens, example cards and playground cells consume them, so light skins (gis, glacier, meadow) and dark skins both stay readable. `tests/skin-code-bg.test.ts` guards that every skin has the rules.

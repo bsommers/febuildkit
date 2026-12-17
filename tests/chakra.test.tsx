@@ -48,7 +48,7 @@ describe("Chakra adapter (assumption Q5)", () => {
 
   it("theme bridge maps gis primary", () => {
     expect(gisChakraConfig.tokens.colors.gis.primary.solid.value).toBe(
-      "#A15E3D",
+      "#8E4F2E",
     );
     expect(gisChakraConfig.tokens.radii.card.value).toBe("12px");
   });

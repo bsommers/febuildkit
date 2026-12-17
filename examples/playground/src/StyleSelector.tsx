@@ -1,4 +1,4 @@
-import { themeNames, type ThemeName } from "framekit/react";
+import { isLightTheme, themeNames, themeSkins, type ThemeName } from "framekit/react";
 
 type Option<T extends string> = {
   id: T;
@@ -59,26 +59,16 @@ export function StyleSelector<T extends string>({
 }
 
 /** Skin ids match `themes` keys in framekit core. */
-export const SITE_SKINS: readonly Option<ThemeName>[] = [
-  { id: "grid", label: "// GRID", hint: "TRON cyan / pink" },
-  { id: "neon", label: "// NEON", hint: "Pages cyan HUD" },
-  { id: "gis", label: "// GIS", hint: "warm light terracotta" },
-  { id: "terminal", label: "// 3270", hint: "amber phosphor" },
-  { id: "harbor", label: "// HARBOR", hint: "navy / seafoam" },
-  { id: "ember", label: "// EMBER", hint: "charcoal / copper" },
-  { id: "glacier", label: "// GLACIER", hint: "ice / steel blue" },
-  { id: "meadow", label: "// MEADOW", hint: "sage / moss" },
-  { id: "volt", label: "// VOLT", hint: "electric lime" },
-];
+export const SITE_SKINS: readonly Option<ThemeName>[] = themeSkins.map(
+  ({ id, label, hint }) => ({ id, label, hint }),
+);
 
 export type SiteSkin = ThemeName;
 
 const SKIN_KEY = "framekit-site-skin";
 
-const LIGHT = new Set<ThemeName>(["gis", "glacier", "meadow"]);
-
 export function isLightSkin(id: ThemeName): boolean {
-  return LIGHT.has(id);
+  return isLightTheme(id);
 }
 
 export function readStoredSkin(): ThemeName {

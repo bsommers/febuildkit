@@ -34,16 +34,18 @@ export function getStoredSkin() {
   return DEFAULT_SKIN;
 }
 
-export function applySkin(id) {
+export function applySkin(id, persist = true) {
   const skin = SKINS.some((s) => s.id === id) ? id : DEFAULT_SKIN;
   document.documentElement.setAttribute("data-skin", skin);
   document.documentElement.style.colorScheme = LIGHT_SKINS.has(skin)
     ? "light"
     : "dark";
-  try {
-    localStorage.setItem(STORAGE_KEY, skin);
-  } catch {
-    /* ignore */
+  if (persist) {
+    try {
+      localStorage.setItem(STORAGE_KEY, skin);
+    } catch {
+      /* ignore */
+    }
   }
   document.querySelectorAll("[data-style-selector]").forEach((root) => {
     root.querySelectorAll("[data-skin-id]").forEach((btn) => {
@@ -87,23 +89,24 @@ export function mountStyleSelector(host, opts = {}) {
     host.appendChild(btn);
   }
 
-  applySkin(getStoredSkin());
+  applySkin(getStoredSkin(), false);
 }
 
 export function bootStyleSelectors(selector = "[data-style-selector-mount]") {
-  applySkin(getStoredSkin());
+  applySkin(getStoredSkin(), false);
   document.querySelectorAll(selector).forEach((el) => {
     if (el instanceof HTMLElement) mountStyleSelector(el);
   });
 }
 
-if (typeof document !== "undefined") {
+if (typeof document !== "undefined" && !globalThis.__framekitSkinBooted) {
+  globalThis.__framekitSkinBooted = true;
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", () => bootStyleSelectors());
   } else {
     bootStyleSelectors();
   }
   window.addEventListener("storage", (e) => {
-    if (e.key === STORAGE_KEY && e.newValue) applySkin(e.newValue);
+    if (e.key === STORAGE_KEY && e.newValue) applySkin(e.newValue, false);
   });
 }
