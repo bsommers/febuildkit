@@ -1,5 +1,6 @@
 import { hasOwn, stripUndefined, toLength } from "./css.js";
 import { shapes, type ShapeName } from "./shapes.js";
+import { puzzleMask, type PuzzleEdges } from "./puzzle.js";
 import {
   fromScale,
   radii,
@@ -31,6 +32,8 @@ export interface FrameOptions {
   cut?: CssLength;
   borderWidth?: CssLength;
   interactive?: boolean;
+  /** Puzzle edges [top, right, bottom, left]; used only when shape === "puzzle". */
+  edges?: PuzzleEdges;
 }
 
 export const frameDefaults: Required<
@@ -105,7 +108,7 @@ export function frameStyles(
   } as typeof frameDefaults & FrameOptions;
 
   const colors = resolveTone(o.tone, palette ?? tones);
-  const shapeName = resolveNamed(shapes, o.shape, "rounded");
+  const shapeName = resolveNamed<ShapeName>(shapes, o.shape, "rounded");
   const variantName = resolveNamed(variants, o.variant, "outline");
   const elevationName = resolveNamed(elevations, o.elevation, "none");
 
@@ -117,6 +120,7 @@ export function frameStyles(
     ...baseFrameStyle,
     ...variantStyle,
     ...shape.style,
+    ...(shapeName === "puzzle" ? puzzleMask(o.edges) : {}),
     ...elevationStyle,
     "--fk-radius": fromScale(radii, o.radius ?? "md", "radius"),
     "--fk-focus-ring": colors.solid,

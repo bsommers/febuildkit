@@ -6,4 +6,13 @@ export {
   ConfidentialityBanner,
   type FramekitContextValue,
 } from "./context.js";
-export { Frame, Card, Chip, Divider, type DividerProps } from "./components.js";
+export {
+  Frame,
+  Card,
+  Chip,
+  Divider,
+  PuzzlePiece,
+  type DividerProps,
+} from "./components.js";
+export * from "./widgets.js";
+export { widgetCatalog } from "../widgets/index.js";

@@ -35,6 +35,11 @@
       "import": "./dist/chakra.js",
       "require": "./dist/chakra.cjs"
     },
+    "./widgets": {
+      "types": "./dist/widgets.d.ts",
+      "import": "./dist/widgets.js",
+      "require": "./dist/widgets.cjs"
+    },
     "./styles.css": "./dist/styles.css",
     "./package.json": "./package.json"
   },
@@ -50,13 +55,13 @@
     "test:watch": "vitest",
     "typecheck": "tsc --noEmit",
     "check": "npm run typecheck && npm run test && npm run build",
-    "test:starter": "echo 'starter pack not yet scaffolded' && exit 0"
+    "test:starter": "bash scripts/test-starter.sh"
   },
   "peerDependencies": {
-    "react": ">=18",
-    "react-dom": ">=18",
     "@chakra-ui/react": ">=3",
-    "@emotion/react": ">=11"
+    "@emotion/react": ">=11",
+    "react": ">=18",
+    "react-dom": ">=18"
   },
   "peerDependenciesMeta": {
     "react": {
@@ -74,6 +79,7 @@
   },
   "devDependencies": {
     "@testing-library/react": "^16.2.0",
+    "@types/node": "^26.6.12",
     "@types/react": "^19.0.10",
     "@types/react-dom": "^19.0.4",
     "jsdom": "^26.0.0",

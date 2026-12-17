@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>framekit vanilla</title>
+    <link rel="stylesheet" href="../../src/styles.css" />
+    <style>
+      body {
+        margin: 0;
+        font-family: "DM Sans", system-ui, sans-serif;
+        background: linear-gradient(180deg, #fafaf8, #f3f0eb);
+        color: #201e20;
+        padding: 2rem;
+      }
+      h1 {
+        font-family: Georgia, serif;
+      }
+      .row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+        margin-top: 1.5rem;
+      }
+      .item {
+        min-width: 140px;
+        min-height: 72px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 600;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>framekit · vanilla</h1>
+    <p>Framework-free <code>frameStyles</code> → <code>toCssText</code>.</p>
+    <div class="row" id="gallery"></div>
+    <script type="module">
+      import {
+        frameStyles,
+        toCssText,
+        shapeNames,
+      } from "../../src/core/index.ts";
+
+      const root = document.getElementById("gallery");
+      for (const shape of shapeNames.slice(0, 12)) {
+        const el = document.createElement("div");
+        el.className = "item";
+        el.textContent = shape;
+        el.setAttribute("style", toCssText(
+          frameStyles({
+            shape,
+            variant: "elevated",
+            tone: "primary",
+            elevation: "md",
+            padding: "md",
+            cut: 12,
+          }),
+        ));
+        root.appendChild(el);
+      }
+    </script>
+  </body>
+</html>

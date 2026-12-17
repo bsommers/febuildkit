@@ -31,17 +31,24 @@ A framework-agnostic **shape + surface styling engine** for front-end cards, chi
 
 ## Getting started
 
-Placeholders until the build exists (see [Getting Started](docs/GETTING_STARTED.md)):
-
 ```bash
 git clone https://github.com/bsommers/febuildkit.git
 cd febuildkit
 nvm use            # .nvmrc = 24
-npm ci             # install
-npm run check      # verify (release gate; script matrix TBD)
+npm ci
+npm run check      # typecheck + tests + build
 ```
 
-Intended usage (illustrative):
+### Playground (live gallery)
+
+```bash
+cd examples/playground
+npm install
+npm run dev        # http://127.0.0.1:5173
+npm run build      # static site → docs/gallery/
+```
+
+Browse the checked-in static render: [docs/gallery/index.html](docs/gallery/index.html).
 
 ```ts
 import { frameStyles, toCssText } from "framekit";
@@ -49,11 +56,10 @@ import { frameStyles, toCssText } from "framekit";
 const style = frameStyles({ shape: "pill", variant: "solid", tone: "neutral" });
 ```
 
-> The package is currently `private: true` in the spec; publish posture is TBD.
-
 ## Documentation
 
 - [Docs hub](docs/README.md)
+- [Live gallery](docs/gallery/index.html)
 - [Getting started](docs/GETTING_STARTED.md)
 - [Purpose, goals, threat model](docs/purpose.md)
 - [Architecture](docs/architecture.md)

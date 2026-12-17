@@ -86,6 +86,13 @@ export const shapes = {
       WebkitMaskRepeat: "no-repeat",
     },
   },
+  // Placeholder: the real mask depends on `edges`, so frameStyles overlays
+  // puzzleMask(edges) when shape === "puzzle" (see core/puzzle.ts).
+  puzzle: {
+    kind: "mask",
+    description: "Puzzle piece (edges via puzzleMask)",
+    style: { borderRadius: "0px" },
+  },
   chamfer: {
     kind: "clip",
     description: "Chamfered corners",

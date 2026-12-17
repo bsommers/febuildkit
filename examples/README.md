@@ -1,13 +1,22 @@
-# Examples (planned)
-
-These are **stubs**. No apps are scaffolded yet; they come at build-order step 7 of [BUILD-SPEC](../docs/BUILD-SPEC.md).
+# Examples
 
 | Directory | Intent |
 | --- | --- |
-| `react-ts/` | React + TypeScript consumer using `framekit/react` |
-| `react-js/` | Plain JS React consumer (relies on shipped `.d.ts` for autocomplete) |
-| `chakra/` | Chakra UI v3 consumer using `framekit/chakra` |
-| `vanilla/` | Framework-free `StyleObject` / `toCssText` usage |
-| `playground/` | Vite gallery of all shapes × variants × elevations; deployable via `scripts/publish-pages.sh` |
+| [`playground/`](./playground/) | Vite gallery of shapes × variants × elevations (live + static) |
+| `react-ts/` | *(planned)* React + TypeScript consumer |
+| `react-js/` | *(planned)* Plain JS React consumer |
+| `chakra/` | *(planned)* Chakra UI v3 consumer |
+| `vanilla/` | *(planned)* Framework-free `toCssText` usage |
 
-Until then, see the [walkthroughs](../docs/examples/README.md) and the [docs hub](../docs/README.md).
+## Playground
+
+```bash
+cd examples/playground
+npm install
+npm run dev          # http://127.0.0.1:5173
+npm run build        # writes static site to ../../docs/gallery
+```
+
+Static render for the repo / GitHub Pages: [`docs/gallery/`](../docs/gallery/).
+
+Walkthroughs: [docs/examples](../docs/examples/README.md).

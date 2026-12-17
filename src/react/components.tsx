@@ -49,6 +49,7 @@ export const Frame = forwardRef(function Frame<E extends ElementType = "div">(
     cut,
     borderWidth,
     interactive,
+    edges,
     ...rest
   } = props;
   const ctx = useFramekit();
@@ -64,6 +65,7 @@ export const Frame = forwardRef(function Frame<E extends ElementType = "div">(
       cut,
       borderWidth,
       interactive,
+      edges,
     }),
   };
   const Tag = (as ?? "div") as ElementType;
@@ -76,6 +78,17 @@ export const Frame = forwardRef(function Frame<E extends ElementType = "div">(
 }) as <E extends ElementType = "div">(
   props: PolymorphicProps<E> & { ref?: React.Ref<Element> },
 ) => React.ReactElement | null;
+
+/**
+ * Puzzle piece: a Frame with `shape="puzzle"`. `edges` is `[top, right, bottom, left]`,
+ * each `"tab" | "blank" | "flat"` (anything else becomes `"flat"`).
+ */
+export const PuzzlePiece = forwardRef(function PuzzlePiece(
+  props: Omit<PolymorphicProps<"div">, "shape"> & { edges?: FrameOptions["edges"] },
+  ref: React.Ref<HTMLDivElement>,
+) {
+  return <Frame ref={ref} {...props} shape="puzzle" />;
+});
 
 export const Card = forwardRef(function Card(
   props: PolymorphicProps<"div">,

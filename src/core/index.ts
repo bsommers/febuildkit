@@ -48,6 +48,13 @@ export {
   type FrameOptions,
 } from "./frame.js";
 export {
+  puzzleMask,
+  normalisePuzzleEdges,
+  puzzleEdgeKinds,
+  type PuzzleEdgeKind,
+  type PuzzleEdges,
+} from "./puzzle.js";
+export {
   dividerVariants,
   dividerLineStyles,
   dividerLineStylesFromColors,

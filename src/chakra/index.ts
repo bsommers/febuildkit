@@ -6,6 +6,7 @@ export {
   Card,
   Chip,
   Divider,
+  PuzzlePiece,
   FK_FRAME_RECIPE_KEY,
   type DividerProps,
 } from "./components.js";

@@ -10,11 +10,12 @@
 4. [Running / package surface](running.md): exports, peer deps, Node engines.
 5. [How-to recipes](how-to.md): task-oriented snippets.
 6. [Walkthroughs](examples/README.md): [vanilla](examples/vanilla.md), [React](examples/react.md), [Chakra](examples/chakra.md).
-7. [Example apps (planned)](../examples/README.md).
+7. [Live gallery](gallery/index.html) (static build from `examples/playground`).
+8. [Example apps](../examples/README.md).
 
 ## Reference
 
 - [BUILD-SPEC.md](BUILD-SPEC.md): the authoritative rebuild contract (do not treat these docs as overriding it).
-- Open gaps (tokens §4, Chakra §11, tooling §12–13.1, OCR gaps) are marked **TBD** throughout.
+- [OPEN-QUESTIONS.md](OPEN-QUESTIONS.md): assumed defaults for unresolved gaps.
 
 Back to the [project README](../README.md).

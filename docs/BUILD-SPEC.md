@@ -8,29 +8,6 @@ This is a single rebuild contract for **framekit**: a framework-agnostic shape +
 
 Each section is the contract (names, types, values, behaviour) plus the acceptance tests that prove it.
 
-### Source coverage
-
-| Source | Covers |
-| --- | --- |
-| `raw/Scan_20261216_174847.jpg` | §0–1 (goals, package layout start) |
-| `raw/Scan_20261216_174911.jpg` | §1–3 (exports, types, CSS safety) |
-| `raw/Scan_20261216_174945.jpg` | §5–6.1 (shapes, shadow contract start) |
-| `raw/Scan_20261216_175002.jpg` | §6.1–6.3 (variants, elevations start) |
-| `raw/Scan_20261216_175031.jpg` | §6.3–7.2 (elevations end, base style, frame engine) |
-| `raw/Scan_20261216_175101.jpg` | §7.3–9 (toCssText, dividers, themes API) |
-| `raw/Scan_20261216_175146.jpg` | §9.1–9.2 (brand themes, contrast; proprietary brand scrubbed) |
-| `raw/Scan_20261216_175159.jpg` | §10 (React adapter) |
-| `raw/Scan_20261216_175325.jpg` + `20261216_175302.jpg` | §13.2–14 (starter, puzzle) |
-| `raw/Scan_20261216_175340.jpg` | §14–15 (puzzle tests, acceptance start) |
-| `raw/Scan_20261216_175420.jpg` | §15–release gate |
-| `raw/Scan_20261216_183308.jpg` | §16 (build order) |
-
-**Missing from the photo set (needs your fill-in):**
-
-- **§4 Tokens** (`src/core/tokens.ts`) — page not photographed. Values below under §4 are **inferred** from acceptance tests + defaults.
-- **§11–13.1 Chakra adapter, tooling, CI** — pages not photographed. §11 below is **reconstructed** from package layout + acceptance tests only.
-- Several **variant shadow strings** truncated in photos (neumorphic, elevated rgba alpha, glass blur details) — marked `[OCR GAP]`.
-
 ---
 
 ## 0. Goals and non-goals

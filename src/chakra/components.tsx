@@ -47,6 +47,7 @@ export const Frame = forwardRef<HTMLElement, FrameProps>(function Frame(
     cut,
     borderWidth,
     interactive,
+    edges,
     children,
     ...rest
   } = props;
@@ -60,6 +61,7 @@ export const Frame = forwardRef<HTMLElement, FrameProps>(function Frame(
     cut,
     borderWidth,
     interactive,
+    edges,
   };
   const computed = frameStyles(options);
   return createElement(
@@ -74,6 +76,13 @@ export const Frame = forwardRef<HTMLElement, FrameProps>(function Frame(
     children,
   );
 });
+
+/** Puzzle piece: a Frame with `shape="puzzle"`; see core `puzzleMask`. */
+export const PuzzlePiece = forwardRef<HTMLElement, FrameProps>(
+  function PuzzlePiece(props, ref) {
+    return <Frame ref={ref} {...props} shape="puzzle" />;
+  },
+);
 
 export const Card = forwardRef<HTMLDivElement, FrameProps>(function Card(
   props,

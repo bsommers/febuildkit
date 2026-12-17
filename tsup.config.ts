@@ -40,4 +40,13 @@ export default defineConfig([
       return { js: format === "cjs" ? ".cjs" : ".js" };
     },
   },
+  {
+    entry: { widgets: "src/widgets/index.ts" },
+    format: ["esm", "cjs"],
+    dts: true,
+    sourcemap: true,
+    outExtension({ format }) {
+      return { js: format === "cjs" ? ".cjs" : ".js" };
+    },
+  },
 ]);
