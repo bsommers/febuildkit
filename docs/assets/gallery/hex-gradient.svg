@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 280" role="img" aria-label="Hex gradient">
+  <rect width="480" height="280" fill="#050811"/>
+  <rect x="16" y="16" width="448" height="248" rx="12" fill="#0b1326" stroke="#00e5ff" stroke-opacity="0.35"/>
+  <text x="32" y="48" fill="#94a3b8" font-family="monospace" font-size="14">hexagon · gradient</text>
+  <polygon points="240,60 340,110 340,190 240,240 140,190 140,110" fill="#0369A1"/>
+  <text x="32" y="250" fill="#00e5ff" font-family="monospace" font-size="16">Hex gradient</text>
+</svg>

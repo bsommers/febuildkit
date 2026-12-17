@@ -29,5 +29,12 @@
     "tests",
     "vitest.config.ts",
     "tsup.config.ts"
+  ],
+  "exclude": [
+    "site-src",
+    "docs",
+    "dist",
+    "examples",
+    "starter"
   ]
 }

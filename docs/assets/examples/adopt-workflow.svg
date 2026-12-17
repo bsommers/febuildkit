@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 320" role="img" aria-label="Adopt framekit workflow">
+  <rect width="960" height="320" fill="#050811"/>
+  <g font-family="monospace" font-size="16" fill="#f0f6fc">
+    <rect x="40" y="100" width="180" height="80" rx="8" fill="#0b1326" stroke="#00e5ff"/>
+    <text x="70" y="148">npm install</text>
+    <path d="M230 140h40" stroke="#00e5ff" stroke-width="2" marker-end="url(#a)"/>
+    <rect x="280" y="100" width="180" height="80" rx="8" fill="#0b1326" stroke="#38bdf8"/>
+    <text x="300" y="148">styles.css</text>
+    <path d="M470 140h40" stroke="#00e5ff" stroke-width="2"/>
+    <rect x="520" y="100" width="180" height="80" rx="8" fill="#0b1326" stroke="#00ff9d"/>
+    <text x="545" y="148">ThemeRoot</text>
+    <path d="M710 140h40" stroke="#00e5ff" stroke-width="2"/>
+    <rect x="760" y="100" width="160" height="80" rx="8" fill="#0b1326" stroke="#00e5ff"/>
+    <text x="790" y="148">widgets</text>
+    <text x="40" y="60" fill="#00e5ff" font-size="22">Adopt in an existing app</text>
+    <text x="40" y="240" fill="#94a3b8" font-size="14">Leaf components first — keep layout where it is.</text>
+  </g>
+</defs>
+</svg>

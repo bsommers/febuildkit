@@ -18,7 +18,7 @@ import "framekit/styles.css";
 
 export function App() {
   return (
-    <ThemeRoot theme={themes.gis}>
+    <ThemeRoot theme={themes.harbor /* or themes.gis | ember | glacier | meadow | volt */}>
       <h1>Hello framekit</h1>
       <Button tone="primary">Save</Button>
       <Chip>Get started</Chip>

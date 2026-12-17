@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 320" role="img" aria-label="create-app scaffold">
+  <rect width="960" height="320" fill="#050811"/>
+  <text x="40" y="50" fill="#00e5ff" font-family="monospace" font-size="22">bash scripts/create-app.sh ../app --template react-ts --theme gis</text>
+  <g font-family="sans-serif" fill="#f0f6fc" font-size="16">
+    <rect x="40" y="90" width="200" height="160" rx="8" fill="#0b1326" stroke="#00e5ff"/><text x="60" y="130">starter/</text><text x="60" y="160" fill="#94a3b8">react-ts</text><text x="60" y="190" fill="#94a3b8">ThemeRoot</text><text x="60" y="220" fill="#94a3b8">verify.sh</text>
+    <rect x="280" y="90" width="200" height="160" rx="8" fill="#0b1326" stroke="#38bdf8"/><text x="300" y="130">--framekit</text><text x="300" y="160" fill="#94a3b8">link | git</text><text x="300" y="190" fill="#94a3b8">| vendor</text>
+    <rect x="520" y="90" width="200" height="160" rx="8" fill="#0b1326" stroke="#00ff9d"/><text x="540" y="130">output</text><text x="540" y="160" fill="#94a3b8">Vite app</text><text x="540" y="190" fill="#94a3b8">file: dep</text>
+    <rect x="760" y="90" width="160" height="160" rx="8" fill="#0b1326" stroke="#00e5ff"/><text x="780" y="130">npm</text><text x="780" y="160" fill="#94a3b8">run dev</text>
+  </g>
+</svg>

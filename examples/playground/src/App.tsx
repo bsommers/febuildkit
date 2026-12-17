@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   Card,
   Chip,
@@ -7,14 +7,23 @@ import {
   ThemeRoot,
   WidgetKitchenSink,
   elevationNames,
-  gisTheme,
+  getTheme,
   shapeNames,
+  themes,
   variantNames,
   type ElevationName,
   type ShapeName,
+  type ThemeName,
   type VariantName,
   type PuzzleEdges,
 } from "framekit/react";
+import {
+  SITE_SKINS,
+  StyleSelector,
+  isLightSkin,
+  persistSkin,
+  readStoredSkin,
+} from "./StyleSelector";
 
 const TONES = ["neutral", "primary", "success", "warning", "danger", "info", "alt"] as const;
 
@@ -22,6 +31,29 @@ export function App() {
   const [tone, setTone] = useState<(typeof TONES)[number]>("primary");
   const [elevation, setElevation] = useState<ElevationName>("md");
   const [variant, setVariant] = useState<VariantName>("elevated");
+  const [skin, setSkin] = useState<ThemeName>(() =>
+    typeof document !== "undefined" ? readStoredSkin() : "grid",
+  );
+
+  const theme = getTheme(skin);
+
+  useEffect(() => {
+    document.documentElement.setAttribute("data-skin", skin);
+    document.documentElement.style.colorScheme = isLightSkin(skin)
+      ? "light"
+      : "dark";
+    persistSkin(skin);
+  }, [skin]);
+
+  useEffect(() => {
+    const onStorage = (e: StorageEvent) => {
+      if (e.key === "framekit-site-skin" && e.newValue && e.newValue in themes) {
+        setSkin(e.newValue as ThemeName);
+      }
+    };
+    window.addEventListener("storage", onStorage);
+    return () => window.removeEventListener("storage", onStorage);
+  }, []);
 
   const demoShapes = useMemo(
     () => shapeNames.filter((s) => !["ticket"].includes(s) || true),
@@ -29,61 +61,56 @@ export function App() {
   );
 
   return (
-    <ThemeRoot theme={gisTheme}>
+    <ThemeRoot theme={theme} style={{ minHeight: "100vh", background: "transparent" }}>
       <div className="pg">
         <header className="pg-hero">
+          <div className="pg-chrome-bar">
+            <StyleSelector
+              label="THEME"
+              value={skin}
+              options={SITE_SKINS}
+              onChange={setSkin}
+              aria-label="Theme / site style"
+            />
+          </div>
           <h1 className="pg-brand">framekit</h1>
           <p className="pg-lede">
-            Live gallery of shapes, variants, elevations, chips, and dividers —
-            wired to the local package source.
+            Live gallery wired to local source. Theme tabs match Pages skins and{" "}
+            <code>themes.{skin}</code> — same picker as{" "}
+            <a href="https://bilism.org/" rel="noopener noreferrer">
+              bilism.org
+            </a>
+            .
           </p>
 
           <div className="pg-controls">
-            <label className="pg-field">
-              Tone
-              <select
-                value={tone}
-                onChange={(e) => setTone(e.target.value as (typeof TONES)[number])}
-              >
-                {TONES.map((t) => (
-                  <option key={t} value={t}>
-                    {t}
-                  </option>
-                ))}
-              </select>
-            </label>
-            <label className="pg-field">
-              Variant
-              <select
-                value={variant}
-                onChange={(e) => setVariant(e.target.value as VariantName)}
-              >
-                {variantNames.map((v) => (
-                  <option key={v} value={v}>
-                    {v}
-                  </option>
-                ))}
-              </select>
-            </label>
-            <label className="pg-field">
-              Elevation
-              <select
-                value={elevation}
-                onChange={(e) => setElevation(e.target.value as ElevationName)}
-              >
-                {elevationNames.map((e) => (
-                  <option key={e} value={e}>
-                    {e}
-                  </option>
-                ))}
-              </select>
-            </label>
+            <StyleSelector
+              label="TONE"
+              value={tone}
+              options={TONES}
+              onChange={setTone}
+            />
+            <StyleSelector
+              label="VARIANT"
+              value={variant}
+              options={variantNames}
+              onChange={setVariant}
+            />
+            <StyleSelector
+              label="ELEVATION"
+              value={elevation}
+              options={elevationNames}
+              onChange={setElevation}
+            />
           </div>
         </header>
 
         <section className="pg-section">
           <h2>Interactive preview</h2>
-          <p>Hover the primary CTA — motion respects prefers-reduced-motion.</p>
+          <p>
+            Active theme <code>{theme.name}</code> — hover the CTA; motion respects
+            prefers-reduced-motion.
+          </p>
           <div className="pg-row">
             <Frame
               as="button"
@@ -118,7 +145,7 @@ export function App() {
               Safe CSS values; no prototype pollution
             </Card>
             <Card tone="success" variant="subtle" elevation="none">
-              WCAG-checked brand themes (gis sample)
+              Nine sample themes: gis + HUD + five examples
             </Card>
           </div>
         </section>
@@ -228,8 +255,8 @@ export function App() {
         </section>
 
         <footer className="pg-footer">
-          Local source alias → <code>src/</code>. Static build →{" "}
-          <code>docs/gallery/</code>.
+          Import <code>{`themes.${skin}`}</code> or <code>{`getTheme("${skin}")`}</code>.
+          Skin syncs via <code>framekit-site-skin</code>.
         </footer>
       </div>
     </ThemeRoot>

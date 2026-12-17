@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 280" role="img" aria-label="Primary pill">
+  <rect width="480" height="280" fill="#050811"/>
+  <rect x="16" y="16" width="448" height="248" rx="12" fill="#0b1326" stroke="#00e5ff" stroke-opacity="0.35"/>
+  <text x="32" y="48" fill="#94a3b8" font-family="monospace" font-size="14">pill · solid</text>
+  <rect x="80" y="90" width="320" height="60" rx="30" fill="#A15E3D"/>
+  <text x="32" y="250" fill="#00e5ff" font-family="monospace" font-size="16">Primary pill</text>
+</svg>

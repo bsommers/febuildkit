@@ -2,6 +2,8 @@
 
 Central hub for **users** (app teams adopting framekit), **frontend engineers** (extending the kit), and **system** docs (architecture, package contract, threat model).
 
+**GitHub Pages:** [bsommers.github.io/febuildkit](https://bsommers.github.io/febuildkit/) · [Examples gallery](https://bsommers.github.io/febuildkit/examples-gallery.html) · [Live playground](https://bsommers.github.io/febuildkit/gallery/) · local entry [index.html](index.html)
+
 ## Reading order
 
 ### New to framekit

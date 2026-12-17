@@ -1,11 +1,46 @@
 # framekit
 
 [![CI](https://github.com/bsommers/febuildkit/actions/workflows/ci.yml/badge.svg)](https://github.com/bsommers/febuildkit/actions)
+[![Pages](https://img.shields.io/badge/GitHub%20Pages-live-00e5ff?logo=github)](https://bsommers.github.io/febuildkit/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
+<p align="center">
+  <img src="docs/assets/logo.svg" alt="framekit" width="720" />
+</p>
 
 **framekit** (`febuildkit` on GitHub) is a layered **UI surface and widget kit** for front-end apps. One StyleObject engine drives shapes, variants, elevations and tones; thin adapters bind React, Vue, Solid and Chakra; headless prop bags cover dialogs and tabs; optional peers (charts, grids) stay out of core.
 
 It follows [Chrome Modern Web Guidance](https://developer.chrome.com/docs/modern-web-guidance) for dialogs, motion and color, and is designed so lower layers (framework, look bridge, viz) can be swapped without rewriting product widgets.
+
+**Docs site:** [bsommers.github.io/febuildkit](https://bsommers.github.io/febuildkit/) · [Examples gallery](https://bsommers.github.io/febuildkit/examples-gallery.html) · [Live playground](https://bsommers.github.io/febuildkit/gallery/)
+
+---
+
+## Examples gallery
+
+Sample surface and widget renders (also on the [Pages gallery](https://bsommers.github.io/febuildkit/examples-gallery.html)):
+
+| Pill · solid | Ticket · glass | Hex · gradient | Brutal card |
+| :---: | :---: | :---: | :---: |
+| ![Pill solid](docs/assets/gallery/pill-solid.svg) | ![Ticket glass](docs/assets/gallery/ticket-glass.svg) | ![Hex gradient](docs/assets/gallery/hex-gradient.svg) | ![Brutal](docs/assets/gallery/brutal-card.svg) |
+
+| Dialog | Metric card | Chips | Puzzle |
+| :---: | :---: | :---: | :---: |
+| ![Dialog](docs/assets/gallery/dialog-overlay.svg) | ![Metric](docs/assets/gallery/metric-dash.svg) | ![Chips](docs/assets/gallery/chip-row.svg) | ![Puzzle](docs/assets/gallery/puzzle-mask.svg) |
+
+Architecture & adopt flows:
+
+<p align="center">
+  <img src="docs/assets/examples/architecture-overview.svg" alt="framekit layered architecture" width="720" />
+</p>
+
+| Adopt in an existing app | Scaffold with create-app |
+| :---: | :---: |
+| ![Adopt](docs/assets/examples/adopt-workflow.svg) | ![create-app](docs/assets/examples/create-app-flow.svg) |
+
+Interactive Vite playground (checked into `docs/gallery/`): [docs/gallery/index.html](docs/gallery/index.html).
+
+Pages hub, examples gallery, playground, and vanilla share a [bilism.org](https://bilism.org/)-style HUD **theme selector** (`themes.grid` … `themes.volt`, nine samples) persisted as `framekit-site-skin`.
 
 ---
 
@@ -35,7 +70,7 @@ Scaffold a new Vite app:
 bash scripts/create-app.sh ../my-app --template react-ts --theme gis --framekit link
 ```
 
-Live gallery: [docs/gallery/index.html](docs/gallery/index.html) · playground: `examples/playground` (`npm run dev` → http://127.0.0.1:5173).
+Local playground: `cd examples/playground && npm install && npm run dev` → http://127.0.0.1:5173
 
 ---
 

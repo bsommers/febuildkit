@@ -67,7 +67,7 @@ flowchart TB
 | `variants.ts` | 15 variants + 9 elevations; shadow stack |
 | `frame.ts` | `frameStyles` merge pipeline |
 | `divider.ts` | divider StyleObjects |
-| `themes.ts` | `FramekitTheme`, `gisTheme`, `themeCssVars` |
+| `themes.ts` | `FramekitTheme`, `themes` (9 samples), `getTheme`, `themeCssVars` |
 | `puzzle.ts` | `puzzleMask(edges)` |
 | `index.ts` | public exports |
 

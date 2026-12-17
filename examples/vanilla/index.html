@@ -1,20 +1,40 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-skin="grid">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script>
+      (function () {
+        try {
+          var s = localStorage.getItem("framekit-site-skin");
+          if (s) document.documentElement.setAttribute("data-skin", s);
+        } catch (e) {}
+      })();
+    </script>
     <title>framekit vanilla</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;700&family=IBM+Plex+Mono:wght@400;600;700&family=IBM+Plex+Sans:wght@400;600;700&family=Orbitron:wght@600;800&display=swap"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="../../src/styles.css" />
+    <link rel="stylesheet" href="../../docs/assets/css/site.css" />
     <style>
-      body {
-        margin: 0;
-        font-family: "DM Sans", system-ui, sans-serif;
-        background: linear-gradient(180deg, #fafaf8, #f3f0eb);
-        color: #201e20;
-        padding: 2rem;
+      .vanilla-wrap {
+        width: min(1120px, calc(100% - 2rem));
+        margin-inline: auto;
+        padding: 2rem 0 3rem;
       }
-      h1 {
-        font-family: Georgia, serif;
+      .vanilla-controls {
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+        margin: 1.5rem 0;
+        padding: 1rem;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        background: var(--bg-panel);
       }
       .row {
         display: flex;
@@ -30,36 +50,149 @@
         justify-content: center;
         font-weight: 600;
       }
+      h1 {
+        font-family: var(--mono);
+        margin: 0 0 0.5rem;
+      }
+      .lede {
+        color: var(--text-muted);
+        max-width: 40rem;
+      }
+      .lede code {
+        color: var(--neon-cyan);
+      }
     </style>
   </head>
   <body>
-    <h1>framekit · vanilla</h1>
-    <p>Framework-free <code>frameStyles</code> → <code>toCssText</code>.</p>
-    <div class="row" id="gallery"></div>
+    <div class="vanilla-wrap">
+      <div data-style-selector-mount></div>
+      <h1>framekit · vanilla</h1>
+      <p class="lede">
+        Framework-free <code>frameStyles</code> + theme palette from
+        <code>themes.&lt;name&gt;</code>. Site skin matches Pages / playground via
+        <code>framekit-site-skin</code>.
+      </p>
+      <div class="vanilla-controls">
+        <div id="tone-mount"></div>
+        <div id="variant-mount"></div>
+      </div>
+      <div class="row" id="gallery"></div>
+    </div>
     <script type="module">
       import {
         frameStyles,
         toCssText,
         shapeNames,
+        variantNames,
+        getTheme,
+        themes,
       } from "../../src/core/index.ts";
+      import {
+        mountStyleSelector,
+        applySkin,
+        getStoredSkin,
+      } from "../../docs/assets/js/style-selector.js";
+
+      const TONES = ["neutral", "primary", "success", "warning", "danger", "info", "alt"];
+      let tone = "primary";
+      let variant = "elevated";
+      let skin = getStoredSkin();
 
       const root = document.getElementById("gallery");
-      for (const shape of shapeNames.slice(0, 12)) {
-        const el = document.createElement("div");
-        el.className = "item";
-        el.textContent = shape;
-        el.setAttribute("style", toCssText(
-          frameStyles({
-            shape,
-            variant: "elevated",
-            tone: "primary",
-            elevation: "md",
-            padding: "md",
-            cut: 12,
-          }),
-        ));
-        root.appendChild(el);
+
+      function activeTheme() {
+        return getTheme(skin);
       }
+
+      function render() {
+        const theme = activeTheme();
+        root.replaceChildren();
+        for (const shape of shapeNames.slice(0, 12)) {
+          const el = document.createElement("div");
+          el.className = "item";
+          el.textContent = shape;
+          el.setAttribute(
+            "style",
+            toCssText(
+              frameStyles(
+                {
+                  shape,
+                  variant,
+                  tone,
+                  elevation: "md",
+                  padding: "md",
+                  cut: 12,
+                },
+                theme.tones,
+              ),
+            ),
+          );
+          root.appendChild(el);
+        }
+      }
+
+      function mountPicker(host, label, options, get, set) {
+        host.replaceChildren();
+        host.setAttribute("data-style-selector", "");
+        host.classList.add("style-selector");
+        host.setAttribute("role", "group");
+        host.setAttribute("aria-label", label);
+        const lab = document.createElement("span");
+        lab.className = "style-selector-label";
+        lab.textContent = label;
+        host.appendChild(lab);
+        for (const id of options) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "style-tab";
+          btn.dataset.id = id;
+          btn.textContent = `// ${String(id).toUpperCase()}`;
+          btn.addEventListener("click", () => {
+            set(id);
+            sync();
+            render();
+          });
+          host.appendChild(btn);
+        }
+        function sync() {
+          const cur = get();
+          host.querySelectorAll("[data-id]").forEach((b) => {
+            const on = b.getAttribute("data-id") === cur;
+            b.classList.toggle("active", on);
+            b.setAttribute("aria-pressed", String(on));
+          });
+        }
+        sync();
+      }
+
+      applySkin(skin);
+      mountStyleSelector(document.querySelector("[data-style-selector-mount]"), {
+        label: "THEME",
+      });
+      window.addEventListener("framekit-skin-change", (e) => {
+        skin = e.detail?.skin ?? getStoredSkin();
+        if (!(skin in themes)) skin = "grid";
+        render();
+      });
+      mountPicker(
+        document.getElementById("tone-mount"),
+        "TONE",
+        TONES,
+        () => tone,
+        (v) => {
+          tone = v;
+        },
+      );
+      mountPicker(
+        document.getElementById("variant-mount"),
+        "VARIANT",
+        variantNames,
+        () => variant,
+        (v) => {
+          variant = v;
+        },
+      );
+      render();
     </script>
   </body>
 </html>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" role="img" aria-label="framekit layered architecture">
+  <rect width="960" height="540" fill="#050811"/>
+  <defs><pattern id="g" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#00e5ff" stroke-opacity="0.08"/></pattern></defs>
+  <rect width="960" height="540" fill="url(#g)"/>
+  <text x="48" y="48" fill="#f0f6fc" font-family="monospace" font-size="28" font-weight="700">framekit layers</text>
+  <g font-family="ui-sans-serif,system-ui,sans-serif" font-size="18">
+    <rect x="80" y="80" width="800" height="64" rx="8" fill="#0b1326" stroke="#00e5ff" stroke-width="1.5"/>
+    <text x="100" y="120" fill="#f0f6fc">Apps / peers (lumagrid, product UIs)</text>
+    <rect x="80" y="164" width="800" height="64" rx="8" fill="#0b1326" stroke="#38bdf8" stroke-width="1.5"/>
+    <text x="100" y="204" fill="#f0f6fc">Adapters — react · vue · solid · chakra</text>
+    <rect x="80" y="248" width="380" height="64" rx="8" fill="#0b1326" stroke="#00ff9d" stroke-width="1.5"/>
+    <text x="100" y="288" fill="#f0f6fc">headless prop bags</text>
+    <rect x="500" y="248" width="380" height="64" rx="8" fill="#0b1326" stroke="#00ff9d" stroke-width="1.5"/>
+    <text x="520" y="288" fill="#f0f6fc">widgets StyleObject</text>
+    <rect x="80" y="332" width="800" height="80" rx="8" fill="#0b1326" stroke="#00e5ff" stroke-width="2"/>
+    <text x="100" y="380" fill="#00e5ff">core — tokens · shapes · variants · themes · css safety</text>
+    <text x="80" y="460" fill="#94a3b8" font-size="14">Imports only downward. Charts stay in lumagrid; grids via TanStack + framekit chrome.</text>
+  </g>
+</svg>

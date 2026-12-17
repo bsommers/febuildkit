@@ -1,5 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { gisTheme, themeCssVars } from "../src/core/index.js";
+import {
+  getTheme,
+  themeCssVars,
+  themeNames,
+  themes,
+  type FramekitTheme,
+} from "../src/core/index.js";
 
 function luminance(hex: string): number {
   const h = hex.replace("#", "");
@@ -26,32 +32,61 @@ function contrast(a: string, b: string): number {
   return (lighter + 0.05) / (darker + 0.05);
 }
 
-describe("gis theme contrast", () => {
-  it("meets WCAG 4.5 for required pairs", () => {
-    const t = gisTheme;
-    expect(contrast(t.ink, t.canvas)).toBeGreaterThanOrEqual(4.5);
-    expect(contrast(t.ink, t.panel)).toBeGreaterThanOrEqual(4.5);
-    expect(contrast(t.mutedText, t.canvas)).toBeGreaterThanOrEqual(4.5);
-    expect(contrast(t.mutedText, t.panel)).toBeGreaterThanOrEqual(4.5);
+function assertThemeContrast(t: FramekitTheme) {
+  expect(contrast(t.ink, t.canvas), `${t.name} ink/canvas`).toBeGreaterThanOrEqual(4.5);
+  expect(contrast(t.ink, t.panel), `${t.name} ink/panel`).toBeGreaterThanOrEqual(4.5);
+  expect(contrast(t.mutedText, t.canvas), `${t.name} muted/canvas`).toBeGreaterThanOrEqual(
+    4.5,
+  );
+  expect(contrast(t.mutedText, t.panel), `${t.name} muted/panel`).toBeGreaterThanOrEqual(4.5);
 
-    for (const [name, c] of Object.entries(t.tones)) {
-      for (const [fg, bg] of [
-        [c.contrast, c.solid],
-        [c.contrast, c.accent],
-        [c.fg, c.surface],
-        [c.fg, c.subtle],
-        [c.fg, c.muted],
-        [c.fg, t.canvas],
-        [c.ink, c.subtle],
-      ] as const) {
-        const ratio = contrast(fg, bg);
-        expect(ratio, `${name} ${fg} on ${bg}`).toBeGreaterThanOrEqual(4.5);
-      }
+  for (const [name, c] of Object.entries(t.tones)) {
+    for (const [fg, bg] of [
+      [c.contrast, c.solid],
+      [c.contrast, c.accent],
+      [c.fg, c.surface],
+      [c.fg, c.subtle],
+      [c.fg, c.muted],
+      [c.fg, t.canvas],
+      [c.ink, c.subtle],
+    ] as const) {
+      const ratio = contrast(fg, bg);
+      expect(ratio, `${t.name}.${name} ${fg} on ${bg}`).toBeGreaterThanOrEqual(4.5);
+    }
+  }
+}
+
+describe("sample themes", () => {
+  it("exports nine named themes including five examples", () => {
+    expect(themeNames.sort()).toEqual(
+      [
+        "ember",
+        "gis",
+        "glacier",
+        "grid",
+        "harbor",
+        "meadow",
+        "neon",
+        "terminal",
+        "volt",
+      ].sort(),
+    );
+    for (const name of ["harbor", "ember", "glacier", "meadow", "volt"] as const) {
+      expect(themes[name].name).toBe(name);
+      expect(getTheme(name)).toBe(themes[name]);
     }
   });
 
-  it("emits css vars", () => {
-    const vars = themeCssVars(gisTheme);
+  it("getTheme falls back to gis", () => {
+    expect(getTheme("nope").name).toBe("gis");
+  });
+
+  it.each(themeNames)("%s meets WCAG 4.5 for required pairs", (name) => {
+    assertThemeContrast(themes[name]);
+  });
+
+  it("emits css vars for gis", () => {
+    const vars = themeCssVars(themes.gis);
     expect(vars["--fk-theme-canvas"]).toBe("#FAFAF8");
     expect(vars["--fk-theme-radius-card"]).toBe("12px");
   });

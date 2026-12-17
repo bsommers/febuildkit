@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en" data-skin="grid">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script>
+      (function () {
+        try {
+          var s = localStorage.getItem("framekit-site-skin");
+          if (s) document.documentElement.setAttribute("data-skin", s);
+        } catch (e) {}
+      })();
+    </script>
+    <title>framekit — examples gallery</title>
+    <link rel="icon" type="image/svg+xml" href="assets/icon.svg" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;700&family=IBM+Plex+Mono:wght@400;600;700&family=IBM+Plex+Sans:wght@400;600;700&family=Orbitron:wght@600;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="assets/css/site.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href="index.html">
+          <img src="assets/icon.svg" width="36" height="36" alt="" />
+          framekit / gallery
+        </a>
+        <div data-style-selector-mount></div>
+        <nav class="nav">
+          <a href="index.html">Home</a>
+          <a href="gallery/index.html">Live playground</a>
+          <a href="index.html?doc=examples/widgets.md">Widgets doc</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="wrap" style="padding: 2rem 0 3rem">
+      <h1>Examples gallery</h1>
+      <p class="section-lede">
+        Static SVG renders of surfaces and widgets, plus links to the interactive playground and
+        Markdown walkthroughs. Use these as visual references when adopting framekit.
+      </p>
+
+      <h2>Surfaces</h2>
+      <div class="grid">
+        <article class="card">
+          <a href="assets/gallery/pill-solid.svg"
+            ><img class="thumb" src="assets/gallery/pill-solid.svg" alt="Pill solid"
+          /></a>
+          <h3>Pill · solid</h3>
+          <p><code>frameStyles({ shape: "pill", variant: "solid" })</code></p>
+        </article>
+        <article class="card">
+          <a href="assets/gallery/ticket-glass.svg"
+            ><img class="thumb" src="assets/gallery/ticket-glass.svg" alt="Ticket glass"
+          /></a>
+          <h3>Ticket · glass</h3>
+          <p>Notched ticket with glass treatment.</p>
+        </article>
+        <article class="card">
+          <a href="assets/gallery/hex-gradient.svg"
+            ><img class="thumb" src="assets/gallery/hex-gradient.svg" alt="Hex gradient"
+          /></a>
+          <h3>Hexagon · gradient</h3>
+          <p>Clip geometry + gradient variant.</p>
+        </article>
+        <article class="card">
+          <a href="assets/gallery/brutal-card.svg"
+            ><img class="thumb" src="assets/gallery/brutal-card.svg" alt="Brutal card"
+          /></a>
+          <h3>Brutal + elevation</h3>
+          <p>Shadow stack: variant + elevation custom properties.</p>
+        </article>
+        <article class="card">
+          <a href="assets/gallery/puzzle-mask.svg"
+            ><img class="thumb" src="assets/gallery/puzzle-mask.svg" alt="Puzzle"
+          /></a>
+          <h3>Puzzle piece</h3>
+          <p><code>shape: "puzzle"</code> + <code>edges</code>.</p>
+        </article>
+      </div>
+
+      <h2 style="margin-top: 2rem">Widgets</h2>
+      <div class="grid">
+        <article class="card">
+          <a href="assets/gallery/dialog-overlay.svg"
+            ><img class="thumb" src="assets/gallery/dialog-overlay.svg" alt="Dialog"
+          /></a>
+          <h3>Dialog</h3>
+          <p>Headless + <code>dialogPanelStyles</code>.</p>
+        </article>
+        <article class="card">
+          <a href="assets/gallery/metric-dash.svg"
+            ><img class="thumb" src="assets/gallery/metric-dash.svg" alt="Metric card"
+          /></a>
+          <h3>MetricCard</h3>
+          <p>Dashboard metric with delta.</p>
+        </article>
+        <article class="card">
+          <a href="assets/gallery/chip-row.svg"
+            ><img class="thumb" src="assets/gallery/chip-row.svg" alt="Chips"
+          /></a>
+          <h3>Chips / TagList</h3>
+          <p>Compact status and taxonomy chrome.</p>
+        </article>
+      </div>
+
+      <h2 style="margin-top: 2rem">Architecture &amp; workflows</h2>
+      <div class="grid">
+        <article class="card">
+          <a href="assets/examples/architecture-overview.svg"
+            ><img
+              class="thumb"
+              src="assets/examples/architecture-overview.svg"
+              alt="Architecture layers"
+          /></a>
+          <h3>Layer stack</h3>
+          <p>Apps → adapters → headless/widgets → core.</p>
+        </article>
+        <article class="card">
+          <a href="assets/examples/adopt-workflow.svg"
+            ><img class="thumb" src="assets/examples/adopt-workflow.svg" alt="Adopt workflow"
+          /></a>
+          <h3>Brownfield adopt</h3>
+          <p>Install → CSS → theme → leaf widgets.</p>
+        </article>
+        <article class="card">
+          <a href="assets/examples/create-app-flow.svg"
+            ><img class="thumb" src="assets/examples/create-app-flow.svg" alt="create-app"
+          /></a>
+          <h3>create-app</h3>
+          <p>Scaffold react-ts / react-js / chakra-ts.</p>
+        </article>
+      </div>
+
+      <h2 style="margin-top: 2rem">Live &amp; code</h2>
+      <div class="cta-row">
+        <a class="btn" href="gallery/index.html">Open interactive playground</a>
+        <a class="btn btn-ghost" href="index.html?doc=examples/react.md">React walkthrough</a>
+        <a class="btn btn-ghost" href="index.html?doc=examples/vue.md">Vue walkthrough</a>
+        <a class="btn btn-ghost" href="index.html?doc=examples/widgets.md">Widgets walkthrough</a>
+        <a class="btn btn-ghost" href="index.html?doc=how-to.md">How-to recipes</a>
+      </div>
+    </main>
+    <script type="module" src="assets/js/style-selector.js"></script>
+  </body>
+</html>

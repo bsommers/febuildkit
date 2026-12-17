@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 280" role="img" aria-label="Chip row">
+  <rect width="480" height="280" fill="#050811"/>
+  <rect x="16" y="16" width="448" height="248" rx="12" fill="#0b1326" stroke="#00e5ff" stroke-opacity="0.35"/>
+  <text x="32" y="48" fill="#94a3b8" font-family="monospace" font-size="14">pill · subtle</text>
+  <rect x="70" y="100" width="90" height="36" rx="18" fill="#F4F2F0" stroke="#E8E4E0"/>
+        <text x="95" y="124" fill="#201E20" font-size="14" font-family="sans-serif">SSR</text>
+        <rect x="180" y="100" width="90" height="36" rx="18" fill="#A15E3D"/>
+        <text x="200" y="124" fill="#fff" font-size="14" font-family="sans-serif">a11y</text>
+        <rect x="290" y="100" width="100" height="36" rx="18" fill="#F4F2F0" stroke="#E8E4E0"/>
+        <text x="310" y="124" fill="#201E20" font-size="14" font-family="sans-serif">tokens</text>
+  <text x="32" y="250" fill="#00e5ff" font-family="monospace" font-size="16">Chip row</text>
+</svg>

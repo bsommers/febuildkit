@@ -69,6 +69,12 @@ cd ../my-framekit-app && npm run dev
 
 See [user-guide/03-new-applications.md](user-guide/03-new-applications.md).
 
+## Docs site & gallery
+
+- Live: https://bsommers.github.io/febuildkit/
+- Examples gallery: https://bsommers.github.io/febuildkit/examples-gallery.html
+- Local: `npm run site:build && npx serve docs -p 4173` — see [PAGES.md](PAGES.md)
+
 ## Next steps & troubleshooting
 
 | Goal | Go to |

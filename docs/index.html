@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="en" data-skin="grid">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script>
+      (function () {
+        try {
+          var s = localStorage.getItem("framekit-site-skin");
+          if (s) document.documentElement.setAttribute("data-skin", s);
+        } catch (e) {}
+      })();
+    </script>
+    <title>framekit — UI surfaces &amp; widgets</title>
+    <meta
+      name="description"
+      content="framekit is a layered UI surface and widget kit: StyleObject core, headless contracts, React/Vue/Solid/Chakra adapters, and optional peers."
+    />
+    <link rel="icon" type="image/svg+xml" href="assets/icon.svg" />
+    <meta property="og:title" content="framekit" />
+    <meta
+      property="og:description"
+      content="Layered UI surfaces and widgets — swappable adapters, Modern Web Guidance ready."
+    />
+    <meta property="og:image" content="assets/logo.png" />
+    <meta property="og:type" content="website" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;700&family=IBM+Plex+Mono:wght@400;600;700&family=IBM+Plex+Sans:wght@400;600;700&family=Orbitron:wght@600;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="assets/css/site.css" />
+    <link rel="stylesheet" href="assets/css/github-markdown-dark.css" />
+    <link rel="stylesheet" href="assets/css/hljs.css" />
+    <link rel="stylesheet" href="assets/css/katex.min.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href="index.html">
+          <img src="assets/icon.svg" width="36" height="36" alt="" />
+          framekit
+        </a>
+        <div data-style-selector-mount></div>
+        <nav class="nav" aria-label="Primary">
+          <a href="#gallery">Gallery</a>
+          <a href="#architecture">Architecture</a>
+          <a href="#examples">Examples</a>
+          <a href="#capabilities">Capabilities</a>
+          <a href="#docs">Docs</a>
+          <a href="gallery/index.html">Live playground</a>
+          <a href="https://github.com/bsommers/febuildkit">GitHub</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero wrap" id="top">
+        <img
+          class="hero-banner"
+          src="assets/logo.svg"
+          width="1200"
+          height="360"
+          alt="framekit — UI surfaces, widgets, swappable adapters"
+        />
+        <h1>Surfaces and widgets that swap frameworks cleanly</h1>
+        <p class="lede">
+          One StyleObject engine for shapes, variants, and tones. Headless prop bags for
+          dialogs and tabs. Thin adapters for React, Vue, Solid, and Chakra. Charts stay in
+          peers like lumagrid — this kit owns look and widget chrome.
+        </p>
+        <div class="counters" aria-label="Capability counts">
+          <span class="counter">v0.1.0</span>
+          <span class="counter">17 shapes</span>
+          <span class="counter">15 variants</span>
+          <span class="counter">9 elevations</span>
+          <span class="counter">39 widgets</span>
+          <span class="counter">8 package exports</span>
+        </div>
+        <div class="cta-row">
+          <a class="btn" href="https://github.com/bsommers/febuildkit">View repository</a>
+          <a class="btn btn-ghost" href="?doc=user-guide/README.md">User guide</a>
+          <a class="btn btn-ghost" href="examples-gallery.html">Examples gallery</a>
+          <a class="btn btn-ghost" href="gallery/index.html">Interactive playground</a>
+        </div>
+        <div class="install">
+          <code id="install-cmd">npm install github:bsommers/febuildkit#main</code>
+          <button class="btn" type="button" data-copy="#install-cmd">Copy</button>
+        </div>
+      </section>
+
+      <section class="wrap" id="gallery">
+        <h2>Examples gallery</h2>
+        <p class="section-lede">
+          Sample surface renders (SVG) plus the interactive Vite playground. Full page:
+          <a href="examples-gallery.html">examples-gallery.html</a>.
+        </p>
+        <div class="grid">
+          <article class="card" data-cap="surfaces" data-tags="pill solid">
+            <img class="thumb" src="assets/gallery/pill-solid.svg" alt="Primary pill button render" />
+            <h3>Pill · solid</h3>
+            <p>Primary CTA chrome from <code>buttonStyles</code>.</p>
+          </article>
+          <article class="card" data-cap="surfaces" data-tags="ticket glass">
+            <img class="thumb" src="assets/gallery/ticket-glass.svg" alt="Ticket glass shape render" />
+            <h3>Ticket · glass</h3>
+            <p>Notched ticket geometry with glass variant.</p>
+          </article>
+          <article class="card" data-cap="surfaces" data-tags="hexagon gradient">
+            <img class="thumb" src="assets/gallery/hex-gradient.svg" alt="Hexagon gradient render" />
+            <h3>Hexagon · gradient</h3>
+            <p>Clip shape with gradient fill.</p>
+          </article>
+          <article class="card" data-cap="surfaces" data-tags="brutal">
+            <img class="thumb" src="assets/gallery/brutal-card.svg" alt="Brutal elevated card render" />
+            <h3>Brutal card</h3>
+            <p>Hard offset shadow stack (variant + elevation).</p>
+          </article>
+          <article class="card" data-cap="widgets" data-tags="dialog overlay">
+            <img class="thumb" src="assets/gallery/dialog-overlay.svg" alt="Dialog panel mock render" />
+            <h3>Dialog panel</h3>
+            <p>Headless dialog + <code>dialogPanelStyles</code>.</p>
+          </article>
+          <article class="card" data-cap="widgets" data-tags="metric dashboard">
+            <img class="thumb" src="assets/gallery/metric-dash.svg" alt="Metric card dashboard render" />
+            <h3>Metric card</h3>
+            <p>Dashboard chrome with delta callout.</p>
+          </article>
+          <article class="card" data-cap="widgets" data-tags="chip tags">
+            <img class="thumb" src="assets/gallery/chip-row.svg" alt="Chip and tag row render" />
+            <h3>Chip row</h3>
+            <p>TagList / Chip surfaces for SSR · a11y · tokens.</p>
+          </article>
+          <article class="card" data-cap="surfaces" data-tags="puzzle">
+            <img class="thumb" src="assets/gallery/puzzle-mask.svg" alt="Puzzle piece mask render" />
+            <h3>Puzzle piece</h3>
+            <p><code>shape: "puzzle"</code> with tab/blank edges.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="wrap" id="architecture">
+        <h2>Visual architecture</h2>
+        <p class="section-lede">Layers import only downward — core never depends on React.</p>
+        <img
+          class="arch-figure"
+          src="assets/examples/architecture-overview.svg"
+          width="960"
+          height="540"
+          alt="Diagram of framekit layers from apps through adapters to core"
+        />
+        <div class="grid" style="margin-top: 1rem">
+          <article class="card">
+            <img class="thumb" src="assets/examples/adopt-workflow.svg" alt="Adopt framekit workflow diagram" />
+            <h3>Adopt in an existing app</h3>
+            <p>Install → styles.css → ThemeRoot → leaf widgets.</p>
+          </article>
+          <article class="card">
+            <img class="thumb" src="assets/examples/create-app-flow.svg" alt="create-app scaffold flowchart" />
+            <h3>Scaffold a new app</h3>
+            <p><code>create-app.sh</code> with link / git / vendor modes.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="wrap" id="examples">
+        <h2>Runnable examples</h2>
+        <p class="section-lede">Copy-paste recipes. Deep docs open in the Markdown viewer below.</p>
+
+        <div class="recipe">
+          <div class="recipe-head">
+            <strong>Core StyleObject</strong>
+            <button class="btn btn-ghost" type="button" data-copy="#ex-core">Copy</button>
+          </div>
+          <pre id="ex-core">import { frameStyles, toCssText } from "framekit";
+const css = toCssText(frameStyles({ shape: "pill", variant: "solid", tone: "primary" }));</pre>
+        </div>
+
+        <div class="recipe">
+          <div class="recipe-head">
+            <strong>React widgets</strong>
+            <button class="btn btn-ghost" type="button" data-copy="#ex-react">Copy</button>
+          </div>
+          <pre id="ex-react">import { ThemeRoot, themes, Button, MetricCard } from "framekit/react";
+import "framekit/styles.css";
+
+&lt;ThemeRoot theme={themes.gis}&gt;
+  &lt;Button tone="primary"&gt;Save&lt;/Button&gt;
+  &lt;MetricCard label="MRR" value="$12.4k" /&gt;
+&lt;/ThemeRoot&gt;</pre>
+        </div>
+
+        <div class="recipe">
+          <div class="recipe-head">
+            <strong>Scaffold with create-app</strong>
+            <button class="btn btn-ghost" type="button" data-copy="#ex-scaffold">Copy</button>
+          </div>
+          <pre id="ex-scaffold">bash scripts/create-app.sh ../my-app \
+  --template react-ts --theme gis --framekit link</pre>
+        </div>
+
+        <div class="recipe">
+          <div class="recipe-head">
+            <strong>Vue StyleObject binding</strong>
+            <button class="btn btn-ghost" type="button" data-copy="#ex-vue">Copy</button>
+          </div>
+          <pre id="ex-vue">import { buttonStyles, toVueStyle, getDialogProps } from "framekit/vue";
+const style = toVueStyle(buttonStyles({ tone: "primary" }));</pre>
+        </div>
+
+        <div class="recipe">
+          <div class="recipe-head">
+            <strong>Lumagrid theme bridge</strong>
+            <button class="btn btn-ghost" type="button" data-copy="#ex-peers">Copy</button>
+          </div>
+          <pre id="ex-peers">import { themes } from "framekit";
+import { framekitThemeToLumagrid } from "framekit/peers";
+const lg = framekitThemeToLumagrid(themes.gis);</pre>
+        </div>
+      </section>
+
+      <section class="wrap" id="capabilities">
+        <h2>Capability explorer</h2>
+        <p class="section-lede">Filter package surfaces and doc entry points.</p>
+        <input id="cap-search" type="search" placeholder="Filter capabilities…" aria-label="Filter capabilities" />
+        <div class="filters" role="group" aria-label="Categories">
+          <button class="chip" type="button" data-filter="all" aria-pressed="true">All</button>
+          <button class="chip" type="button" data-filter="core" aria-pressed="false">Core</button>
+          <button class="chip" type="button" data-filter="widgets" aria-pressed="false">Widgets</button>
+          <button class="chip" type="button" data-filter="adapters" aria-pressed="false">Adapters</button>
+          <button class="chip" type="button" data-filter="docs" aria-pressed="false">Docs</button>
+        </div>
+        <div class="grid" id="cap-grid">
+          <article class="card" data-cat="core" data-name="framekit core StyleObject">
+            <img src="assets/icons/icon-arch.svg" width="48" height="48" alt="" />
+            <h3>framekit</h3>
+            <p>Tokens, shapes, variants, themes, CSS safety.</p>
+          </article>
+          <article class="card" data-cat="widgets" data-name="widgets catalog">
+            <img src="assets/icons/icon-widgets.svg" width="48" height="48" alt="" />
+            <h3>framekit/widgets</h3>
+            <p>39 StyleObject factories — any host.</p>
+          </article>
+          <article class="card" data-cat="core" data-name="headless dialog tabs">
+            <img src="assets/icons/icon-headless.svg" width="48" height="48" alt="" />
+            <h3>framekit/headless</h3>
+            <p>Dialog, tabs, combobox prop bags.</p>
+          </article>
+          <article class="card" data-cat="adapters" data-name="react vue solid chakra">
+            <img src="assets/icons/icon-adapters.svg" width="48" height="48" alt="" />
+            <h3>Adapters</h3>
+            <p>react · vue · solid · chakra bridges.</p>
+          </article>
+          <article class="card" data-cat="adapters" data-name="lumagrid peers charts">
+            <img src="assets/icons/icon-peers.svg" width="48" height="48" alt="" />
+            <h3>framekit/peers</h3>
+            <p>Theme bridge to lumagrid charts.</p>
+          </article>
+          <article class="card" data-cat="docs" data-name="user guide architecture">
+            <img src="assets/icons/icon-docs.svg" width="48" height="48" alt="" />
+            <h3>Documentation</h3>
+            <p>User guide, FE engineer guide, architecture.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="wrap" id="docs">
+        <h2>Documentation hub</h2>
+        <p class="section-lede">
+          Open Markdown on this site (GFM, Mermaid, KaTeX). Each card has raw / download
+          siblings — never nested links.
+        </p>
+        <div class="grid">
+          <article class="card">
+            <h3>Purpose</h3>
+            <p>Goals, non-goals, threat model.</p>
+            <div class="meta">
+              <button type="button" class="btn" data-md="purpose.md">Open</button>
+              <a href="purpose.md" download>Download</a>
+              <a href="https://raw.githubusercontent.com/bsommers/febuildkit/main/docs/purpose.md" target="_blank" rel="noopener">raw</a>
+            </div>
+          </article>
+          <article class="card">
+            <h3>Architecture</h3>
+            <p>Layers, flows, decisions.</p>
+            <div class="meta">
+              <button type="button" class="btn" data-md="architecture.md">Open</button>
+              <a href="architecture.md" download>Download</a>
+              <a href="https://raw.githubusercontent.com/bsommers/febuildkit/main/docs/architecture.md" target="_blank" rel="noopener">raw</a>
+            </div>
+          </article>
+          <article class="card">
+            <h3>Running</h3>
+            <p>Exports, peers, create-app CLI.</p>
+            <div class="meta">
+              <button type="button" class="btn" data-md="running.md">Open</button>
+              <a href="running.md" download>Download</a>
+              <a href="https://raw.githubusercontent.com/bsommers/febuildkit/main/docs/running.md" target="_blank" rel="noopener">raw</a>
+            </div>
+          </article>
+          <article class="card">
+            <h3>How-to</h3>
+            <p>Adopt, extend, integrate recipes.</p>
+            <div class="meta">
+              <button type="button" class="btn" data-md="how-to.md">Open</button>
+              <a href="how-to.md" download>Download</a>
+              <a href="https://raw.githubusercontent.com/bsommers/febuildkit/main/docs/how-to.md" target="_blank" rel="noopener">raw</a>
+            </div>
+          </article>
+          <article class="card">
+            <h3>User guide</h3>
+            <p>New &amp; existing applications.</p>
+            <div class="meta">
+              <button type="button" class="btn" data-md="user-guide/README.md">Open</button>
+              <a href="user-guide/README.md" download>Download</a>
+              <a href="https://raw.githubusercontent.com/bsommers/febuildkit/main/docs/user-guide/README.md" target="_blank" rel="noopener">raw</a>
+            </div>
+          </article>
+          <article class="card">
+            <h3>FE engineer</h3>
+            <p>Ownership map &amp; extension tree.</p>
+            <div class="meta">
+              <button type="button" class="btn" data-md="frontend-engineer.md">Open</button>
+              <a href="frontend-engineer.md" download>Download</a>
+              <a href="https://raw.githubusercontent.com/bsommers/febuildkit/main/docs/frontend-engineer.md" target="_blank" rel="noopener">raw</a>
+            </div>
+          </article>
+          <article class="card">
+            <h3>Stack decisions</h3>
+            <p>Frameworks, Chakra, lumagrid, MWG.</p>
+            <div class="meta">
+              <button type="button" class="btn" data-md="architecture/STACK.md">Open</button>
+              <a href="architecture/STACK.md" download>Download</a>
+              <a href="https://raw.githubusercontent.com/bsommers/febuildkit/main/docs/architecture/STACK.md" target="_blank" rel="noopener">raw</a>
+            </div>
+          </article>
+          <article class="card">
+            <h3>Fidelity fixture</h3>
+            <p>Viewer smoke-test document.</p>
+            <div class="meta">
+              <button type="button" class="btn" data-md="md-fidelity-fixture.md">Open</button>
+              <a href="md-fidelity-fixture.md" download>Download</a>
+              <a href="https://raw.githubusercontent.com/bsommers/febuildkit/main/docs/md-fidelity-fixture.md" target="_blank" rel="noopener">raw</a>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <section
+      id="md-viewer"
+      hidden
+      data-repo="bsommers/febuildkit"
+      data-branch="main"
+      data-docs-root="docs/"
+    >
+      <header class="md-toolbar">
+        <span id="md-title"></span>
+        <a id="md-raw" target="_blank" rel="noopener">View raw</a>
+        <a id="md-download" download>Download .md</a>
+        <a id="md-github" target="_blank" rel="noopener">View on GitHub</a>
+        <button id="md-copy" type="button">Copy Markdown</button>
+        <button type="button" class="btn btn-ghost" id="md-close">Close</button>
+      </header>
+      <nav id="md-toc" aria-label="On this page"></nav>
+      <article id="md-body" class="markdown-body"></article>
+    </section>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <p>
+          framekit · MIT ·
+          <a href="https://github.com/bsommers/febuildkit">bsommers/febuildkit</a>
+          · Pages from <code>docs/</code>
+        </p>
+      </div>
+    </footer>
+
+    <script type="module" src="assets/js/style-selector.js"></script>
+    <script type="module" src="assets/js/md-viewer.js"></script>
+    <script type="module">
+      const copyButtons = document.querySelectorAll("[data-copy]");
+      for (const btn of copyButtons) {
+        btn.addEventListener("click", async () => {
+          const sel = btn.getAttribute("data-copy");
+          const el = sel ? document.querySelector(sel) : null;
+          const text = el?.textContent?.trim() ?? "";
+          try {
+            await navigator.clipboard.writeText(text);
+            btn.textContent = "Copied";
+            setTimeout(() => {
+              btn.textContent = "Copy";
+            }, 1200);
+          } catch {
+            btn.textContent = "Failed";
+          }
+        });
+      }
+
+      const search = document.getElementById("cap-search");
+      const chips = document.querySelectorAll(".filters .chip");
+      const cards = document.querySelectorAll("#cap-grid .card");
+      let filter = "all";
+      function applyCapFilter() {
+        const q = (search?.value ?? "").toLowerCase().trim();
+        for (const card of cards) {
+          const cat = card.getAttribute("data-cat") ?? "";
+          const name = (card.getAttribute("data-name") ?? card.textContent ?? "").toLowerCase();
+          const catOk = filter === "all" || cat === filter;
+          const qOk = !q || name.includes(q);
+          card.hidden = !(catOk && qOk);
+        }
+      }
+      search?.addEventListener("input", applyCapFilter);
+      for (const chip of chips) {
+        chip.addEventListener("click", () => {
+          filter = chip.getAttribute("data-filter") ?? "all";
+          for (const c of chips) c.setAttribute("aria-pressed", String(c === chip));
+          applyCapFilter();
+        });
+      }
+
+      const viewer = document.getElementById("md-viewer");
+      document.getElementById("md-close")?.addEventListener("click", () => {
+        if (viewer) viewer.hidden = true;
+        history.pushState({}, "", "index.html");
+      });
+    </script>
+  </body>
+</html>

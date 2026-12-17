@@ -65,7 +65,18 @@ export {
 } from "./divider.js";
 export {
   gisTheme,
+  gridTheme,
+  neonTheme,
+  terminalTheme,
+  harborTheme,
+  emberTheme,
+  glacierTheme,
+  meadowTheme,
+  voltTheme,
   themes,
+  themeNames,
+  getTheme,
   themeCssVars,
   type FramekitTheme,
+  type ThemeName,
 } from "./themes.js";
