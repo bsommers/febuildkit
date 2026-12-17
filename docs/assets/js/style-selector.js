@@ -1,5 +1,5 @@
 /**
- * bilism.org-style HUD style / skin selector.
+ * HUD-style style / skin selector.
  * Sets data-skin on <html>, persists to localStorage, syncs across same-origin tabs.
  * Skin ids match framekit `themes` keys (gis, grid, neon, terminal, harbor, …).
  */
@@ -61,7 +61,7 @@ export function applySkin(id, persist = true) {
 }
 
 /**
- * Mount a bilism-style tab bar into `host`.
+ * Mount a HUD-style tab bar into `host`.
  * @param {HTMLElement} host
  * @param {{ label?: string }} [opts]
  */

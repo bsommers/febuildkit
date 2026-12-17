@@ -40,7 +40,7 @@ Common knobs on `frameStyles` / Frame / many widgets:
 
 ## Themes
 
-A `FramekitTheme` carries canvas/panel colors, fonts, tone palette, optional defaults. Samples: `themes.gis` plus HUD examples (`grid`, `neon`, `terminal`) and five more (`harbor`, `ember`, `glacier`, `meadow`, `volt`). Use `themes.<name>`, `getTheme(name)`, or `themeNames`. Apply via `ThemeRoot` / `FramekitProvider` or `themeCssVars` in CSS hosts. Pages / playground / vanilla share the same ids via the bilism-style selector (`framekit-site-skin`).
+A `FramekitTheme` carries canvas/panel colors, fonts, tone palette, optional defaults. Samples: `themes.gis` plus HUD examples (`grid`, `neon`, `terminal`) and five more (`harbor`, `ember`, `glacier`, `meadow`, `volt`). Use `themes.<name>`, `getTheme(name)`, or `themeNames`. Apply via `ThemeRoot` / `FramekitProvider` or `themeCssVars` in CSS hosts. Pages / playground / vanilla share the same ids via the HUD-style selector (`framekit-site-skin`).
 
 ## Widget catalog
 

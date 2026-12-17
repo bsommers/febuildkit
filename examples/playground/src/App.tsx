@@ -78,11 +78,7 @@ export function App() {
           <h1 className="pg-brand">framekit</h1>
           <p className="pg-lede">
             Live gallery wired to local source. Theme tabs match Pages skins and{" "}
-            <code>themes.{skin}</code> — same picker as{" "}
-            <a href="https://bilism.org/" rel="noopener noreferrer">
-              bilism.org
-            </a>
-            .
+            <code>themes.{skin}</code> — HUD-style picker, shared with the Pages site.
           </p>
 
           <div className="pg-controls">

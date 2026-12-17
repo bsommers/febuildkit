@@ -25,7 +25,7 @@ export function PuzzleBoard({
   rows = 2,
   cols = 3,
   tone = "primary",
-  pieceSize = 120,
+  pieceSize = 140,
 }: {
   rows?: number;
   cols?: number;

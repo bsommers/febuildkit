@@ -17,7 +17,7 @@ describe("GitHub Pages assets", () => {
     expect(existsSync(join(docsDir, "examples-gallery.html"))).toBe(true);
   });
 
-  it("mounts bilism-style skin selector on hub and gallery pages", () => {
+  it("mounts HUD-style skin selector on hub and gallery pages", () => {
     for (const page of ["index.html", "examples-gallery.html"]) {
       const html = readFileSync(join(docsDir, page), "utf8");
       expect(html).toContain('data-style-selector-mount');

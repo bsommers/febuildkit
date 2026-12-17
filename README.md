@@ -40,7 +40,7 @@ Architecture & adopt flows:
 
 Interactive Vite playground (checked into `docs/gallery/`): [docs/gallery/index.html](docs/gallery/index.html).
 
-Pages hub, examples gallery, playground, and vanilla share a [bilism.org](https://bilism.org/)-style HUD **theme selector** (`themes.grid` … `themes.volt`, nine samples) persisted as `framekit-site-skin`.
+Pages hub, examples gallery, playground, and vanilla share a HUD-style **theme selector** (`themes.grid` … `themes.volt`, nine samples) persisted as `framekit-site-skin`.
 
 ---
 

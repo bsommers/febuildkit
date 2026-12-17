@@ -81,7 +81,7 @@ export const PuzzlePiece = forwardRef<HTMLDivElement, PuzzlePieceProps>(
           <div
             style={{
               position: "absolute",
-              inset: INSET_PCT,
+              inset: `calc(${INSET_PCT} + 14%)`,
               display: "flex",
               alignItems: "center",
               justifyContent: "center",

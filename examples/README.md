@@ -9,7 +9,7 @@
 
 ## Style selector
 
-Playground, vanilla, and the GitHub Pages hub share a [bilism.org](https://bilism.org/)-style HUD theme selector. Ids match `themes` in code:
+Playground, vanilla, and the GitHub Pages hub share a HUD-style theme selector. Ids match `themes` in code:
 
 `grid` · `neon` · `gis` · `terminal` · `harbor` · `ember` · `glacier` · `meadow` · `volt`
 

@@ -22,7 +22,7 @@ function toOptions<T extends string>(
   );
 }
 
-/** bilism.org-style HUD tab bar for picking one of N styles. */
+/** HUD-style tab bar for picking one of N styles. */
 export function StyleSelector<T extends string>({
   label,
   value,
