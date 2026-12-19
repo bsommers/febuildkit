@@ -51,6 +51,7 @@ export {
   puzzleMask,
   puzzlePiecePath,
   puzzleBoardEdges,
+  puzzleContentInsets,
   PUZZLE_INSET,
   normalisePuzzleEdges,
   puzzleEdgeKinds,

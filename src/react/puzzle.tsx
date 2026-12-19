@@ -8,14 +8,13 @@ import {
 import {
   PUZZLE_INSET,
   puzzleBoardEdges,
+  puzzleContentInsets,
   puzzlePiecePath,
   resolveTone,
   tones as builtInTones,
   type PuzzleEdges,
 } from "../core/index.js";
 import { useFramekit } from "./context.js";
-
-const INSET_PCT = `${PUZZLE_INSET * 100}%`;
 
 export type PuzzlePieceProps = Omit<ComponentPropsWithoutRef<"div">, "children"> & {
   /** `[top, right, bottom, left]`: tab | blank | flat. Unknown values become flat. */
@@ -32,7 +31,8 @@ export type PuzzlePieceProps = Omit<ComponentPropsWithoutRef<"div">, "children">
  * Real jigsaw piece. Children are clipped to the jigsaw outline with an
  * inline `<clipPath clipPathUnits="objectBoundingBox">`; the border is an
  * overlaid non-scaling stroke path, and `drop-shadow` on the wrapper follows
- * the outline. The body is inset by `PUZZLE_INSET` so tabs stay inside the box.
+ * the outline. The body is inset by `PUZZLE_INSET` so tabs stay inside the box;
+ * children sit in `puzzleContentInsets(edges)`, clear of every blank.
  */
 export const PuzzlePiece = forwardRef<HTMLDivElement, PuzzlePieceProps>(
   function PuzzlePiece(
@@ -81,7 +81,7 @@ export const PuzzlePiece = forwardRef<HTMLDivElement, PuzzlePieceProps>(
           <div
             style={{
               position: "absolute",
-              inset: `calc(${INSET_PCT} + 14%)`,
+              inset: puzzleContentInsets(edges).map((n) => `${n * 100}%`).join(" "),
               display: "flex",
               alignItems: "center",
               justifyContent: "center",

@@ -164,12 +164,10 @@ export function App() {
                     className="pg-sample"
                     tone={tone}
                     variant={variant === "subtle" ? "subtle" : "solid"}
-                    edges={["tab", "blank", "tab", "blank"] as PuzzleEdges}
+                    edges={["blank", "tab", "blank", "tab"] as PuzzleEdges}
                     style={{ maxWidth: 160, margin: "0 auto" }}
                   >
-                    <span style={{ position: "absolute", inset: 0, display: "grid", placeItems: "center" }}>
-                      {shape}
-                    </span>
+                    <span style={{ fontSize: "0.75rem" }}>{shape}</span>
                   </PuzzlePiece>
                 ) : (
                   <Frame

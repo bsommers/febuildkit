@@ -234,6 +234,46 @@ export function puzzlePiecePath(edges?: unknown): string {
   return `M${fmt(I)} ${fmt(I)}${side(0, e[0])}${side(1, e[1])}${side(2, e[2])}${side(3, e[3])}Z`;
 }
 
+/** Bounds of the TAB control points (so of the curve): u along the edge, v depth. */
+const KNOB_U: readonly [number, number] = [0.355, 0.65];
+const KNOB_V = 0.295;
+const LABEL_PAD = 0.03;
+
+/**
+ * Insets `[top, right, bottom, left]` (fractions of the element box) for a
+ * content box that no blank cuts into. Candidates are the body pulled in on
+ * blank sides only, and, when a side is blank, the full-width band above or
+ * below the side knobs (if that edge is not blank). The widest wins; ties keep
+ * the centred box.
+ */
+export function puzzleContentInsets(
+  edges?: unknown,
+): readonly [number, number, number, number] {
+  const e = normalisePuzzleEdges(edges);
+  const I = PUZZLE_INSET;
+  const L = 1 - 2 * I;
+  const flat = I + LABEL_PAD;
+  const deep = I + KNOB_V * L + LABEL_PAD;
+  const aboveKnobs = 1 - (I + KNOB_U[0] * L - LABEL_PAD);
+  const belowKnobs = I + KNOB_U[1] * L + LABEL_PAD;
+  const r4 = (n: number) => Math.round(n * 10000) / 10000;
+
+  const ins = e.map((k) => (k === "blank" ? deep : flat));
+  let best: number[] = ins;
+  const width = (b: number[]) => 1 - b[1] - b[3];
+  if (e[1] === "blank" || e[3] === "blank") {
+    if (e[0] !== "blank") {
+      const top = [flat, flat, aboveKnobs, flat];
+      if (width(top) > width(best)) best = top;
+    }
+    if (e[2] !== "blank") {
+      const bottom = [belowKnobs, flat, flat, flat];
+      if (width(bottom) > width(best)) best = bottom;
+    }
+  }
+  return [r4(best[0]), r4(best[1]), r4(best[2]), r4(best[3])];
+}
+
 function mulberry32(seed: number): () => number {
   let a = seed >>> 0;
   return () => {

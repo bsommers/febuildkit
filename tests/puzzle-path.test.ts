@@ -1,10 +1,62 @@
 import { describe, expect, it } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 import { createElement } from "react";
-import { PUZZLE_INSET, puzzleBoardEdges, puzzlePiecePath } from "../src/core/index.js";
+import {
+  PUZZLE_INSET,
+  puzzleBoardEdges,
+  puzzleContentInsets,
+  puzzlePiecePath,
+} from "../src/core/index.js";
 import { PuzzleBoard } from "../src/react/index.js";
 
 const comp = { tab: "blank", blank: "tab", flat: "flat" } as const;
+
+describe("puzzleContentInsets", () => {
+  const I = PUZZLE_INSET;
+  const L = 1 - 2 * I;
+  // Blank knob bounding box per side, element coords [x0, y0, x1, y1].
+  const knob = (side: number): number[] => {
+    const a = I + 0.355 * L, b = I + 0.65 * L, d = 0.295 * L;
+    return [
+      [a, I, b, I + d],
+      [1 - I - d, a, 1 - I, b],
+      [a, 1 - I - d, b, 1 - I],
+      [I, a, I + d, b],
+    ][side];
+  };
+
+  it("stays inside the body and clear of every blank for all 81 combos", () => {
+    const k = ["tab", "blank", "flat"] as const;
+    for (const a of k) for (const b of k) for (const c of k) for (const d of k) {
+      const e = [a, b, c, d];
+      const [t, r, bo, l] = puzzleContentInsets(e);
+      const box = [l, t, 1 - r, 1 - bo];
+      expect(box[0]).toBeGreaterThanOrEqual(I);
+      expect(box[1]).toBeGreaterThanOrEqual(I);
+      expect(box[2]).toBeLessThanOrEqual(1 - I);
+      expect(box[3]).toBeLessThanOrEqual(1 - I);
+      expect(box[2] - box[0]).toBeGreaterThan(0.15);
+      expect(box[3] - box[1]).toBeGreaterThan(0.15);
+      e.forEach((kind, side) => {
+        if (kind !== "blank") return;
+        const [x0, y0, x1, y1] = knob(side);
+        const overlaps = box[0] < x1 && box[2] > x0 && box[1] < y1 && box[3] > y0;
+        expect(overlaps, `${e.join(",")} side ${side}`).toBe(false);
+      });
+    }
+  });
+
+  it("uses a full-width band when both sides are blank", () => {
+    const [, r, , l] = puzzleContentInsets(["flat", "blank", "blank", "blank"]);
+    expect(1 - r - l).toBeGreaterThan(0.5);
+  });
+
+  it("keeps a centred box when no blank is on a side", () => {
+    const [t, r, b, l] = puzzleContentInsets(["blank", "tab", "blank", "tab"]);
+    expect(t).toBe(b);
+    expect(l).toBe(r);
+  });
+});
 
 describe("puzzlePiecePath", () => {
   it("is closed, finite and in range for all 81 combos", () => {

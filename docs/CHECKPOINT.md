@@ -1,28 +1,29 @@
 # Checkpoint — febuildkit / framekit
 
-**Updated:** 2026-12-16 (after commit ee6469b on main, pushed; Pages deploy from Actions is green and live, CI typecheck/tests alias `framekit/react` to src; theme swatches are opt-in via `swatch` prop, theme picker only)
+**Updated:** 2026-12-19 (puzzle label fix committed on top of 73480e7 and pushed; see `git log -1`)
 
 ## State
-- Nine themes (gis, grid, neon, terminal, harbor, ember, glacier, meadow, volt); skins CSS/JS generated from `src/core/themes.ts` by `scripts/gen-site-skins.mjs` (part of `npm run site:build`).
-- Landed: hasOwn/sanitizer safety, contrast gates, theme-aware elevations, real jigsaw puzzle pieces (`puzzlePiecePath`, `PuzzlePiece`/`PuzzleBoard`), readable code blocks (>=4.5:1 all skins), selector swatches, Pages workflow hardening, katex pinned `^0.18.10` (npm ci resolves), 0 audit vulns.
-- Verified: `npm run check` 162/162 locally and on om1; visual check via Playwright (playwright-core in the session scratchpad, system Chrome); Chrome extension was not connected.
+- 83f715a: gallery's first four cards (and puzzle SVGs) follow the selected theme; playground Shapes grid draws `puzzle` with `PuzzlePiece`.
+- 73480e7: `ci.yml` runs `npm run site:build` before `npm run check` (the gitignored `docs/assets` output is needed by `tests/pages-links.test.ts`). A working-tree rsync hides that failure; verify from `git ls-files` or `git archive`.
+- Puzzle label fix: new core `puzzleContentInsets(edges)` (`src/core/puzzle.ts`, exported from core) gives a content box clear of every blank; `PuzzlePiece` uses it instead of the fixed 33% inset. Playground Shapes cell uses edges `["blank","tab","blank","tab"]` and a 0.75rem label. 3 new tests in `tests/puzzle-path.test.ts`; BUILD-SPEC §14 updated; `docs/gallery` rebuilt.
+- Verified 2026-12-18 on om1 from `git ls-files` (CI-equivalent: npm ci, site:build, check): 165/165, typecheck and build pass. Playwright (system Chrome, `docs/` served statically, nine skins): all 10 puzzle labels (Shapes, Puzzle pieces, Puzzle board) inside the outline (`isPointInFill` on the clip path). Script and screenshots: `/datanapps/claude-tmp/fbk-shots/label.cjs`.
+- `shape: "puzzle"` itself is still the legacy circle-knob mask.
+- Unused: `docs/assets/gallery/{pill-solid,ticket-glass,hex-gradient,brutal-card}.svg` are no longer referenced by `examples-gallery.html` (other references not checked).
 
 ## User decisions (verbatim)
-- "yes" to: make the first four gallery cards (pill, ticket, hexagon, brutal) follow the selected theme, and give `shape: "puzzle"` a real jigsaw outline.
+- "yes" to: make the first four gallery cards follow the selected theme, and give `shape: "puzzle"` a real jigsaw outline.
+- "commit this" (83f715a; push not requested at the time).
+- "yes approve the CI fix and fix the label".
+- "yes commit and push".
 
-## Open work (next)
-1. `docs/examples-gallery.html`: the first four cards are fixed dark SVGs; make fills/backgrounds use skin CSS vars.
-2. `shape: "puzzle"` (legacy mask in `src/core/puzzle.ts` / `shapes.ts`) shows as a plain box in the playground Shapes grid; use the bezier outline (`puzzlePiecePath`) via clip-path or retire the legacy shape, then update BUILD-SPEC §14.
-3. Cosmetic: labels near puzzle sockets.
-4. Then `npm run site:build`, `npm run check` (prefer om1), commit, push only if asked.
-
-## Dead ends
-- Chrome extension not connected; use Playwright instead.
-- Style rules: no brand names (removed bilism.org mentions; HANDOFF/CHECKPOINT history aside).
+## Open work
+1. Confirm CI and Pages pass on the label-fix commit (`gh run list -L 4`).
+2. Legacy `shape: "puzzle"` mask: give it the bezier outline or retire it.
+3. Delete the four unused gallery SVGs after checking other references.
 
 ## Resume
 ```bash
 cd /home/bill/src/frontend/frontend_buildkit
-git status --short   # CHECKPOINT.md is the only expected change
-npm run check
+git status --short
+npm run site:build && npm run check
 ```

@@ -568,13 +568,14 @@ Real jigsaw outlines, implemented in `src/core/puzzle.ts` (path generator) and `
 **Core API**
 
 - `puzzlePiecePath(edges)`: closed SVG path `d` in normalised 0..1 element coordinates. Body = `PUZZLE_INSET .. 1 - PUZZLE_INSET` (`PUZZLE_INSET = 0.19`), so tabs (depth about 0.18) stay inside the element box. Flat edge = straight `L`; tab/blank = classic jigsaw curve (straight run, narrow neck flaring to a rounded head, cubic beziers, slightly asymmetric). Built from numbers only.
+- `puzzleContentInsets(edges)`: `[top, right, bottom, left]` insets for a content box that no blank cuts into: the body pulled in on blank sides only, or (when a side is blank) the full-width band above or below the side knobs; the widest wins.
 - `puzzleBoardEdges(rows, cols, seed?)`: `[row][col]` edge tuples; outer borders flat, every seam tab on one side and blank on the other (checkerboard, or seeded pseudo-random).
 - Complementary edges trace the identical physical curve (bottom/left edges are the reversed chain), so neighbours interlock with no gaps.
 - `puzzleMask(edges)` and `shape: "puzzle"` remain as the legacy CSS-mask fallback (circle knobs); prefer the path API. The playground Shapes grid renders the `puzzle` cell with `PuzzlePiece` (real outline), not the mask.
 
-**React:** `PuzzlePiece` (props `edges`, `tone`, `variant: "solid" | "subtle"`, `size`) clips content with an inline `<clipPath clipPathUnits="objectBoundingBox">` (id from `useId`), draws the border via an overlaid `vector-effect: non-scaling-stroke` path in the tone colour, and uses `filter: drop-shadow` on the wrapper. `PuzzleBoard` (`rows`, `cols`, `pieceSize`, `tone`, `seed`, `renderPiece`) positions pieces with pitch `pieceSize * (1 - 2 * PUZZLE_INSET)` so tabs nest into blanks.
+**React:** `PuzzlePiece` (props `edges`, `tone`, `variant: "solid" | "subtle"`, `size`) clips content with an inline `<clipPath clipPathUnits="objectBoundingBox">` (id from `useId`), draws the border via an overlaid `vector-effect: non-scaling-stroke` path in the tone colour, and uses `filter: drop-shadow` on the wrapper. Children are laid out in `puzzleContentInsets(edges)`. `PuzzleBoard` (`rows`, `cols`, `pieceSize`, `tone`, `seed`, `renderPiece`) positions pieces with pitch `pieceSize * (1 - 2 * PUZZLE_INSET)` so tabs nest into blanks.
 
-**Tests:** all 81 edge combos give closed, finite, in-range paths; flat piece is straight segments only; 3x3 board seams complementary (checkerboard and seeded) with flat borders; PuzzleBoard renders one clip path per piece.
+**Tests:** all 81 edge combos give closed, finite, in-range paths; flat piece is straight segments only; 3x3 board seams complementary (checkerboard and seeded) with flat borders; PuzzleBoard renders one clip path per piece; for all 81 combos the content box stays inside the body and clear of every blank knob.
 
 ---
 
