@@ -17,7 +17,7 @@
 - "yes commit and push".
 
 ## Open work
-1. Confirm CI and Pages pass on the label-fix commit (`gh run list -L 4`).
+1. Done: f3d4ab9 dropped `docs/gallery` (the dir was mid-rebuild when staged) and failed Pages; 479d6ad restores it, pushed 2026-12-19, CI and Pages passed, live `gallery/index.html` returns 200.
 2. Legacy `shape: "puzzle"` mask: give it the bezier outline or retire it.
 3. Delete the four unused gallery SVGs after checking other references.
 
