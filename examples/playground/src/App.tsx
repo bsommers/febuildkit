@@ -159,17 +159,31 @@ export function App() {
             {demoShapes.map((shape: ShapeName) => (
               <div className="pg-cell" key={shape}>
                 <span className="pg-label">{shape}</span>
-                <Frame
-                  className="pg-sample"
-                  shape={shape}
-                  variant={variant}
-                  tone={tone}
-                  elevation={elevation}
-                  padding="md"
-                  cut={14}
-                >
-                  {shape}
-                </Frame>
+                {shape === "puzzle" ? (
+                  <PuzzlePiece
+                    className="pg-sample"
+                    tone={tone}
+                    variant={variant === "subtle" ? "subtle" : "solid"}
+                    edges={["tab", "blank", "tab", "blank"] as PuzzleEdges}
+                    style={{ maxWidth: 160, margin: "0 auto" }}
+                  >
+                    <span style={{ position: "absolute", inset: 0, display: "grid", placeItems: "center" }}>
+                      {shape}
+                    </span>
+                  </PuzzlePiece>
+                ) : (
+                  <Frame
+                    className="pg-sample"
+                    shape={shape}
+                    variant={variant}
+                    tone={tone}
+                    elevation={elevation}
+                    padding="md"
+                    cut={14}
+                  >
+                    {shape}
+                  </Frame>
+                )}
               </div>
             ))}
           </div>

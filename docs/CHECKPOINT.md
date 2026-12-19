@@ -1,41 +1,28 @@
 # Checkpoint — febuildkit / framekit
 
-**Updated:** 2026-12-16 (nine sample themes + selector)
+**Updated:** 2026-12-16 (after commit ee6469b on main, pushed; Pages deploy from Actions is green and live, CI typecheck/tests alias `framekit/react` to src; theme swatches are opt-in via `swatch` prop, theme picker only)
 
-## Done
-- Public repo: https://github.com/bsommers/febuildkit (`framekit` npm)
-- Core + React + Chakra + headless + widgets + Vue/Solid + peers
-- Full docs suite + GitHub Pages hub (`docs/index.html`) + examples gallery
-- **Nine sample themes** in `themes` / `getTheme` / `themeNames` (WCAG-checked):
-  - Existing: `gis`, `grid`, `neon`, `terminal`
-  - New examples: `harbor`, `ember`, `glacier`, `meadow`, `volt`
-- bilism.org-style HUD selector ids match theme keys (`framekit-site-skin`):
-  - Pages: `docs/assets/js/style-selector.js` + `site.css` skins
-  - Playground: ThemeRoot follows selector; tone/variant/elevation tabs
-  - Vanilla: theme palette passed into `frameStyles`
-  - `docs/gallery/` rebuilt
+## State
+- Nine themes (gis, grid, neon, terminal, harbor, ember, glacier, meadow, volt); skins CSS/JS generated from `src/core/themes.ts` by `scripts/gen-site-skins.mjs` (part of `npm run site:build`).
+- Landed: hasOwn/sanitizer safety, contrast gates, theme-aware elevations, real jigsaw puzzle pieces (`puzzlePiecePath`, `PuzzlePiece`/`PuzzleBoard`), readable code blocks (>=4.5:1 all skins), selector swatches, Pages workflow hardening, katex pinned `^0.18.10` (npm ci resolves), 0 audit vulns.
+- Verified: `npm run check` 162/162 locally and on om1; visual check via Playwright (playwright-core in the session scratchpad, system Chrome); Chrome extension was not connected.
 
-## Docs map
-- Hub: `docs/README.md`
-- Users: `docs/user-guide/`
-- FE engineers: `docs/frontend-engineer.md`
-- System: `docs/architecture.md` + `docs/architecture/*`
+## User decisions (verbatim)
+- "yes" to: make the first four gallery cards (pill, ticket, hexagon, brutal) follow the selected theme, and give `shape: "puzzle"` a real jigsaw outline.
 
-## Branch / dirty
-- Pages + style-selector work is uncommitted (includes gallery rebuild). Do not commit unless asked.
+## Open work (next)
+1. `docs/examples-gallery.html`: the first four cards are fixed dark SVGs; make fills/backgrounds use skin CSS vars.
+2. `shape: "puzzle"` (legacy mask in `src/core/puzzle.ts` / `shapes.ts`) shows as a plain box in the playground Shapes grid; use the bezier outline (`puzzlePiecePath`) via clip-path or retire the legacy shape, then update BUILD-SPEC §14.
+3. Cosmetic: labels near puzzle sockets.
+4. Then `npm run site:build`, `npm run check` (prefer om1), commit, push only if asked.
 
-## Tooling capture
-- In-repo: `docs/assets/js/style-selector.js` (framekit-skinned; stays here).
-- Promoted pattern: swe-skills-2 branch `feat/pages-hud-style-selector` → portable `references/style-selector.js` + `hud-style-selector.md`.
+## Dead ends
+- Chrome extension not connected; use Playwright instead.
+- Style rules: no brand names (removed bilism.org mentions; HANDOFF/CHECKPOINT history aside).
 
-## Not done / next
-1. Commit + push febuildkit when asked (Pages + themes + gallery)
-2. Merge swe-skills-2 PR for HUD selector skill update
-3. Enable GitHub Pages → Actions (`pages.yml`) if not already
-4. MWG browser verification evidence
-5. `framekit/testing` conformance kit
-
-## Exact next command
+## Resume
 ```bash
-cd /home/bill/src/frontend/frontend_buildkit && git status -sb && npx vitest run tests/pages-links.test.ts
+cd /home/bill/src/frontend/frontend_buildkit
+git status --short   # CHECKPOINT.md is the only expected change
+npm run check
 ```
