@@ -21,5 +21,6 @@ export interface ControllableOptions<T> {
 /** Minimal keyboard event shape so props work with React and DOM alike. */
 export interface KeyEventLike {
   key: string;
+  shiftKey?: boolean;
   preventDefault?: () => void;
 }

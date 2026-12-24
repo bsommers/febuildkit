@@ -9,13 +9,27 @@ export interface DialogOptions {
 }
 
 /**
+ * Compute the next focus index when cycling Tab inside a dialog container.
+ * Returns null if the key is not Tab or focus does not need to wrap.
+ */
+export function getFocusTrapIndex(
+  event: KeyEventLike,
+  currentIndex: number,
+  count: number,
+): number | null {
+  if (event.key !== "Tab" || count <= 0) return null;
+  if (event.shiftKey) {
+    return currentIndex <= 0 ? count - 1 : null;
+  }
+  return currentIndex >= count - 1 ? 0 : null;
+}
+
+/**
  * Prop bags for a modal dialog.
  *
- * Focus trap notes (not implemented here): on open, move focus to the first
- * focusable element in content (or content itself, tabIndex=-1); keep Tab
- * cycling inside; on close restore focus to the trigger. Native <dialog>
- * opened with showModal() does this for free; otherwise use a focus-trap lib
- * or Ark's Dialog.
+ * Focus trap: native `<dialog>.showModal()` handles focus trap and restore
+ * automatically. For custom overlays, use `getFocusTrapIndex` on Tab keydown
+ * or adopt `@ark-ui/*`.
  */
 export function getDialogProps(o: DialogOptions) {
   const contentId = o.contentId ?? `${o.titleId}-content`;

@@ -1,7 +1,9 @@
 import { useCallback, useId, useMemo, useRef, useState } from "react";
 import {
+  getComboboxProps,
   getDialogProps,
   getTabsProps,
+  type ComboboxItem,
   type ControllableOptions,
   type OpenChangeDetails,
   type TabItem,
@@ -57,6 +59,9 @@ export function useTabs(o: {
   defaultValue?: string;
   onValueChange?: (value: string) => void;
   items: TabItem[];
+  orientation?: "horizontal" | "vertical";
+  activationMode?: "automatic" | "manual";
+  onFocusTab?: (id: string) => void;
 }) {
   const idBase = useId();
   const [value, setValue] = useControllableState<string>({
@@ -66,7 +71,61 @@ export function useTabs(o: {
     fallback: o.items[0]?.id ?? "",
   });
   return useMemo(
-    () => ({ value, setValue, ...getTabsProps({ value, onValueChange: setValue, items: o.items, idBase }) }),
-    [value, setValue, o.items, idBase],
+    () => ({
+      value,
+      setValue,
+      ...getTabsProps({
+        value,
+        onValueChange: setValue,
+        items: o.items,
+        idBase,
+        orientation: o.orientation,
+        activationMode: o.activationMode,
+        onFocusTab: o.onFocusTab,
+      }),
+    }),
+    [value, setValue, o.items, idBase, o.orientation, o.activationMode, o.onFocusTab],
   );
+}
+
+export function useCombobox(o: {
+  items: ComboboxItem[];
+  open?: boolean;
+  defaultOpen?: boolean;
+  onOpenChange?: (open: boolean) => void;
+  inputValue?: string;
+  defaultInputValue?: string;
+  onInputChange?: (value: string) => void;
+  onSelect?: (id: string) => void;
+}) {
+  const idBase = useId();
+  const [open, setOpen] = useControllableState<boolean>({
+    value: o.open,
+    defaultValue: o.defaultOpen,
+    onChange: o.onOpenChange,
+    fallback: false,
+  });
+  const [inputValue, setInputValue] = useControllableState<string>({
+    value: o.inputValue,
+    defaultValue: o.defaultInputValue,
+    onChange: o.onInputChange,
+    fallback: "",
+  });
+  const [highlightedId, setHighlightedId] = useState<string | undefined>(undefined);
+  const props = useMemo(
+    () =>
+      getComboboxProps({
+        open,
+        inputValue,
+        highlightedId,
+        idBase,
+        items: o.items,
+        onInputChange: setInputValue,
+        onOpenChange: setOpen,
+        onHighlightChange: setHighlightedId,
+        onSelect: o.onSelect,
+      }),
+    [open, inputValue, highlightedId, idBase, o.items, setInputValue, setOpen, o.onSelect],
+  );
+  return { open, setOpen, inputValue, setInputValue, highlightedId, setHighlightedId, ...props };
 }

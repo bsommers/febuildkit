@@ -1,16 +1,18 @@
 # Headless behavior layer
 
 `src/headless/` holds framework-agnostic prop-bag builders inspired by
-[Zag.js](https://zagjs.com) / [Ark UI](https://ark-ui.com): `getDialogProps`,
-`getTabsProps`, `getComboboxProps` (minimal) and `createControllableState`.
+[Zag.js](https://zagjs.com) / [Ark UI](https://ark-ui.com): `getDialogProps`
+(plus `getFocusTrapIndex`), `getTabsProps` (with horizontal/vertical arrow-key
+roving, Home/End, disabled skipping, automatic/manual activation),
+`getComboboxProps` (with ArrowUp/ArrowDown/Home/End/Enter/Escape navigation
+and option click/hover handlers), and `createControllableState`.
 They return plain objects (aria-*, role, ids, handlers) and have no runtime deps.
 
 React wrappers live in `src/react/useHeadless.ts` (`useControllableState`,
-`useDialog`, `useTabs`). `Dialog` and `Tabs` in `src/react/widgets.tsx` use them.
+`useDialog`, `useTabs`, `useCombobox`). `Dialog` and `Tabs` in `src/react/widgets.tsx` use them.
 
 ## Limits
-- No focus trap or focus restore (see comments in `dialog.ts`).
-- Tabs has no arrow-key roving; combobox keyboard nav is a stub.
+- Full DOM focus trapping and focus restore for non-native overlays are delegated to consumers (use native `<dialog showModal()>`, wire `getFocusTrapIndex`, or swap in `@ark-ui/*`).
 
 ## Swapping in @ark-ui/react later
 `@ark-ui/react` is an *optional* peer, never a dependency. To adopt it:

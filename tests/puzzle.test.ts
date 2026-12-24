@@ -4,7 +4,6 @@ import { describe, expect, it } from "vitest";
 import {
   frameClassName,
   frameStyles,
-  isSafeCssValue,
   puzzleEdgeKinds,
   puzzleMask,
   puzzlePiecePath,
@@ -49,54 +48,43 @@ const kebab = (p: string) =>
     .toLowerCase();
 
 describe("puzzleMask", () => {
-  it("returns a valid StyleObject for all 81 edge combinations", () => {
+  const decode = (image: unknown): string => {
+    const m = /^url\(data:image\/svg\+xml,([^)]*)\)$/.exec(String(image));
+    expect(m, String(image).slice(0, 60)).not.toBeNull();
+    return decodeURIComponent(m![1]);
+  };
+
+  it("is a single stretched SVG layer for all 81 edge combinations", () => {
     const combos = allCombos();
     expect(combos).toHaveLength(81);
     for (const edges of combos) {
       const s = puzzleMask(edges);
-      expect(Object.keys(s).length).toBeGreaterThan(0);
+      expect(s.maskSize).toBe("100% 100%");
+      expect(s.maskRepeat).toBe("no-repeat");
+      expect(s.maskComposite).toBeUndefined();
+      expect(s.WebkitMaskImage).toBe(s.maskImage);
       for (const [prop, v] of Object.entries(s)) {
         expect(typeof v, `${prop} for ${edges}`).toBe("string");
-        expect(isSafeCssValue(v), `${prop} for ${edges}`).toBe(true);
+        expect(String(v), `${prop} for ${edges}`).not.toMatch(/["'`<>;{}\\]/);
       }
+      expect(String(s.maskImage)).not.toMatch(/\s/);
     }
   });
 
-  it("emits one layer per tab/blank plus the body, with matching list lengths", () => {
+  it("embeds the puzzlePiecePath outline", () => {
     for (const edges of allCombos()) {
-      const expected = edges.filter((e) => e !== "flat").length + 1; // + body
-      const s = puzzleMask(edges);
-      expect(String(s.maskImage).split(/, (?=radial-gradient|linear-gradient)/)).toHaveLength(expected);
-      expect(String(s.maskComposite).split(", ")).toHaveLength(expected);
-      expect(String(s.maskSize).split(/, (?=calc|100%)/)).toHaveLength(expected);
-      expect(String(s.maskPosition).split(", ")).toHaveLength(expected);
-      expect(String(s.maskRepeat).split(", ")).toHaveLength(expected);
-      expect(String(s.WebkitMaskComposite).split(", ")).toHaveLength(expected);
+      const svg = decode(puzzleMask(edges).maskImage);
+      expect(svg).toContain('viewBox="0 0 1 1"');
+      expect(svg).toContain('preserveAspectRatio="none"');
+      expect(svg).toContain(`d="${puzzlePiecePath(edges)}"`);
     }
   });
 
-  it("uses subtract (not exclude) for blanks and add for tabs", () => {
-    const s = puzzleMask(["tab", "blank", "flat", "flat"]);
-    expect(s.maskComposite).toBe("subtract, add, add");
-    expect(s.WebkitMaskComposite).toBe("source-out, source-over, source-over");
-    expect(String(s.maskComposite)).not.toContain("exclude");
-  });
-
-  it("places blanks before tabs and body last", () => {
-    // top=tab, right=blank → blank layer (right) first, tab layer (top) second, body last.
-    const layers = String(puzzleMask(["tab", "blank", "flat", "flat"]).maskImage).split(
-      /, (?=radial-gradient|linear-gradient)/,
-    );
-    expect(layers).toHaveLength(3);
-    expect(layers[0]).toContain("at calc(100% - var(--fk-cut, 12px)) 50%");
-    expect(layers[1]).toContain("at 50% var(--fk-cut, 12px)");
-    expect(layers[2]).toBe("linear-gradient(#000 0 0)");
-  });
-
-  it("uses var(--fk-cut, 12px) as the knob size", () => {
-    const s = puzzleMask(["tab", "flat", "flat", "flat"]);
-    expect(String(s.maskImage)).toContain("circle var(--fk-cut, 12px) at 50% var(--fk-cut, 12px)");
-    expect(String(s.maskSize)).toContain("calc(100% - 2 * var(--fk-cut, 12px))");
+  it("uses no gradients, external resources or --fk-cut", () => {
+    const s = String(puzzleMask(["tab", "blank", "tab", "blank"]).maskImage);
+    expect(s).not.toContain("gradient");
+    expect(s).not.toContain("fk-cut");
+    expect(decode(s)).not.toMatch(/href|<image|<use|<script/i);
   });
 
   it("unknown edge values become flat", () => {
@@ -123,10 +111,10 @@ describe("puzzleMask", () => {
     );
   });
 
-  it("flat-only mask is body only", () => {
-    const s = puzzleMask(FLAT);
-    expect(s.maskComposite).toBe("add");
-    expect(String(s.maskImage)).toBe("linear-gradient(#000 0 0)");
+  it("flat-only mask is the inset body rectangle", () => {
+    const svg = decode(puzzleMask(FLAT).maskImage);
+    expect(svg).toContain(`d="${puzzlePiecePath(FLAT)}"`);
+    expect(puzzlePiecePath(FLAT)).not.toContain("C");
   });
 
   it("toCssText round-trips every combo", () => {
@@ -175,15 +163,22 @@ describe("frameStyles with shape puzzle", () => {
       edges: ["blank", "tab", "blank", "tab"],
     });
     expect(s["--fk-cut"]).toBe("8px");
-    expect(String(s.maskImage)).toContain("radial-gradient");
+    expect(String(s.maskImage)).toContain("data:image/svg+xml");
     expect(() => toCssText(s)).not.toThrow();
   });
 
   it("serialises through toCssText", () => {
     const css = toCssText(frameStyles({ shape: "puzzle", edges: ["tab", "flat", "flat", "flat"] }));
-    expect(css).toContain("mask-image:");
-    expect(css).toContain("-webkit-mask-composite:");
-    expect(css).toContain("mask-composite: add, add;");
+    expect(css).toContain("mask-image: url(data:image/svg+xml,");
+    expect(css).toContain("-webkit-mask-size: 100% 100%;");
+  });
+
+  it("keeps the padding scale (percent padding would follow the parent's width)", () => {
+    const edges: PuzzleEdges = ["blank", "tab", "flat", "blank"];
+    expect(frameStyles({ shape: "puzzle", edges }).padding).toBe(
+      frameStyles({ shape: "rounded" }).padding,
+    );
+    expect(String(frameStyles({ shape: "puzzle", edges }).padding)).not.toContain("%");
   });
 });
 

@@ -90,7 +90,7 @@ export const shapes = {
   // puzzleMask(edges) when shape === "puzzle" (see core/puzzle.ts).
   puzzle: {
     kind: "mask",
-    description: "Puzzle piece (edges via puzzleMask)",
+    description: "Jigsaw piece (edges via puzzleMask)",
     style: { borderRadius: "0px" },
   },
   chamfer: {

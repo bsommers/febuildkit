@@ -68,7 +68,7 @@ flowchart TB
 | `frame.ts` | `frameStyles` merge pipeline |
 | `divider.ts` | divider StyleObjects |
 | `themes.ts` | `FramekitTheme`, `themes` (9 samples), `getTheme`, `themeCssVars` |
-| `puzzle.ts` | `puzzleMask(edges)` |
+| `puzzle.ts` | `puzzlePiecePath`, `puzzleMask`, `puzzleContentInsets`, `puzzleBoardEdges` |
 | `index.ts` | public exports |
 
 ### Widgets — `src/widgets/` → `framekit/widgets`

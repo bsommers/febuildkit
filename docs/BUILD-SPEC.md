@@ -2,7 +2,7 @@
 
 > **Status:** draft for refinement — transcribed from scan photos in `raw/` (2026-12-16).  
 > **Reference rule (from source):** wherever this document and prior code differ, the code at commit `a2bad1b` is authoritative.  
-> **Section 14** puzzle pieces are implemented (`puzzleMask`, `shape: "puzzle"`, React/Chakra `PuzzlePiece`). Layout reserve of `k` on every side is still consumer-owned.
+> **Section 14** puzzle pieces are implemented (`puzzleMask`, `shape: "puzzle"`, React/Chakra `PuzzlePiece`). The mask and `PuzzlePiece` share one bezier outline whose body is inset `PUZZLE_INSET` (19%) on every side.
 
 This is a single rebuild contract for **framekit**: a framework-agnostic shape + surface styling engine for front-end cards, chips, badges, tickets, coupons, breadcrumbs, panels, dividers, and other framed visuals — with React and Chakra UI v3 adapters, brand themes, a live gallery, and a starter-pack scaffolder.
 
@@ -36,7 +36,7 @@ Each section is the contract (names, types, values, behaviour) plus the acceptan
 
 - `name`: `"framekit"`
 - `type`: `"module"`
-- `private`: true (refine: publish posture?)
+- `private`: omitted (`publishConfig.access = "public"`)
 - `sideEffects`: `["**/*.css"]`
 
 ```
@@ -515,17 +515,13 @@ interface FramekitContextValue {
 
 ---
 
-## 12–13.1 Tooling / CI — PARTIAL (source pages missing)
+## 12–13.1 Tooling / CI
 
-Known from surrounding sections + release gate:
-
-- Bundler: **tsup**
-- `scripts/copy-styles.mjs`
-- Exports map as in §1
-- CI runs `npm run check`
-- `"use client";` at top of **`react.js` and `chakra.js` only**
-
-**[UNKNOWN]** Exact `tsup` config, GitHub Actions workflow, `package.json` scripts matrix.
+- Bundler: **tsup** (`tsup.config.ts`) — ESM + CJS + `.d.ts` + `.d.cts` + sourcemap for `index`, `react`, `chakra`, `widgets`, `headless`, `vue`, `solid`, `peers`.
+- Styles copy: `scripts/copy-styles.mjs` (Node, Windows-safe).
+- Exports map: as in §1 plus `./widgets`, `./headless`, `./vue`, `./solid`, `./peers`.
+- `package.json` scripts: `build`, `test`, `test:watch`, `typecheck`, `check` (`typecheck && test && build`), `test:starter`, `test:pages`, `site:build`.
+- `"use client";` banner at top of **`react` and `chakra` bundles only**.
 
 ---
 
@@ -571,11 +567,13 @@ Real jigsaw outlines, implemented in `src/core/puzzle.ts` (path generator) and `
 - `puzzleContentInsets(edges)`: `[top, right, bottom, left]` insets for a content box that no blank cuts into: the body pulled in on blank sides only, or (when a side is blank) the full-width band above or below the side knobs; the widest wins.
 - `puzzleBoardEdges(rows, cols, seed?)`: `[row][col]` edge tuples; outer borders flat, every seam tab on one side and blank on the other (checkerboard, or seeded pseudo-random).
 - Complementary edges trace the identical physical curve (bottom/left edges are the reversed chain), so neighbours interlock with no gaps.
-- `puzzleMask(edges)` and `shape: "puzzle"` remain as the legacy CSS-mask fallback (circle knobs); prefer the path API. The playground Shapes grid renders the `puzzle` cell with `PuzzlePiece` (real outline), not the mask.
+- `puzzleMask(edges)`: CSS mask for `shape: "puzzle"`. One layer: `url(data:image/svg+xml,…)` holding the `puzzlePiecePath(edges)` outline (`viewBox="0 0 1 1"`, `preserveAspectRatio="none"`), `mask-size: 100% 100%`, no repeat. The URI is fully percent-encoded (no quotes, spaces or angle brackets), built from numbers only, and references nothing external. `--fk-cut` does not affect it.
+- Puzzle frames keep the normal `padding` scale: CSS percent padding resolves against the parent's width, so the content insets cannot be expressed as frame padding. Centre short content, or place it at `puzzleContentInsets(edges)` yourself.
+- A masked frame clips its own border and box-shadow; for a stroked outline, a drop shadow and content laid out clear of the blanks, use `PuzzlePiece`. The playground Shapes grid renders the `puzzle` cell with `PuzzlePiece`.
 
 **React:** `PuzzlePiece` (props `edges`, `tone`, `variant: "solid" | "subtle"`, `size`) clips content with an inline `<clipPath clipPathUnits="objectBoundingBox">` (id from `useId`), draws the border via an overlaid `vector-effect: non-scaling-stroke` path in the tone colour, and uses `filter: drop-shadow` on the wrapper. Children are laid out in `puzzleContentInsets(edges)`. `PuzzleBoard` (`rows`, `cols`, `pieceSize`, `tone`, `seed`, `renderPiece`) positions pieces with pitch `pieceSize * (1 - 2 * PUZZLE_INSET)` so tabs nest into blanks.
 
-**Tests:** all 81 edge combos give closed, finite, in-range paths; flat piece is straight segments only; 3x3 board seams complementary (checkerboard and seeded) with flat borders; PuzzleBoard renders one clip path per piece; for all 81 combos the content box stays inside the body and clear of every blank knob.
+**Tests:** all 81 edge combos give closed, finite, in-range paths; flat piece is straight segments only; 3x3 board seams complementary (checkerboard and seeded) with flat borders; PuzzleBoard renders one clip path per piece; for all 81 combos the content box stays inside the body and clear of every blank knob; for all 81 combos `puzzleMask` is one stretched SVG layer that embeds `puzzlePiecePath(edges)` and contains no quotes, whitespace or angle brackets; puzzle frames keep the non-percent padding scale.
 
 ---
 

@@ -58,7 +58,7 @@ frameStyles({
 });
 ```
 
-Layout interlocking (negative margins) is consumer-owned.
+The frame is masked to the same jigsaw outline as `PuzzlePiece` (body inset 19% on each side). Keep content centred, or lay it out at `puzzleContentInsets(edges)`; `PuzzlePiece` does that for you. Interlocking several frames (overlap by `PUZZLE_INSET` of the size) is consumer-owned; `PuzzleBoard` does it for React.
 
 ## Safety checklist
 
