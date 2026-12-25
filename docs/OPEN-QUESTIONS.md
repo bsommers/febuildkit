@@ -15,8 +15,8 @@
 | Q9 | gradientBorder | OCR truncated | `linear-gradient(surface,surface) padding-box, linear-gradient(135deg,solid,accent) border-box`; `backgroundClip: padding-box, border-box`; `border: bw(2px) solid transparent` | Visual only |
 | Q10 | chamfer polygon | Confirm 8 points | `polygon(C 0, calc(100% - C) 0, 100% C, 100% calc(100% - C), calc(100% - C) 100%, C 100%, 0 calc(100% - C), 0 C)` | Clip shape |
 | Q11 | UNITLESS set | Full list? | React-dom unitless props + `aspectRatio`, `lineHeight`, `zIndex`, `opacity`, `flex`, `fontWeight`, `order`, `tabSize`, `zoom` | `toCssText` units |
-| Q12 | create-app flags | Full CLI? | `--template`, `--theme default\|gis`, `--name`, `--title`, `--framekit vendor\|git\|link`, `--remote`, `--dry-run`, `--help` | Starter tests |
-| Q13 | elevated shadow alpha | `0.12`? | Yes `rgba(15,23,42,0.12)` | Visual |
+| Q12 | create-app flags | Full CLI? | `--template`, `--theme default\|gis`, `--name`, `--title`, `--framekit vendor\|git\|link`, `--remote`, `--git`, `--no-install`, `--dry-run`, `--help` | Starter tests |
+| Q13 | elevated shadow alpha | `0.12`? | Superseded: theme-aware `sh(0.14)` (BUILD-SPEC §6.3) | Visual |
 | Q14 | inset mix | `mix(ink,10)`? | Yes | Visual |
 | Q15 | gradient stops | solid→accent? | `linear-gradient(135deg, solid, accent)` | Visual |
 | Q16 | Chip whiteSpace | nowrap? | Yes | Layout |
@@ -25,7 +25,7 @@
 | Q19 | License contact | SECURITY email? | GitHub private vulnerability reporting only (no email) | Ops |
 | Q20 | CI badge | Workflow missing | Add minimal `ci.yml` (node 24, npm ci, npm run check) | README badge |
 | Q21 | Local folder name | `frontend_buildkit` vs `febuildkit`? | Leave local path; GitHub is `febuildkit` | Cosmetic |
-| Q22 | npm name | Stay `framekit`? | Yes | Imports |
+| Q22 | npm name | Stay `framekit`? | **TBD** — code still uses `framekit`, but that name on npm belongs to an unrelated project (checked 2026-12-25) | Publishing under this name |
 | Q23 | Puzzle §14 | Ship in v1? | **Yes** — shipped; layout reserve of `k` left to consumer | Scope |
 | Q24 | Dark mode tones | Built-in dark palette? | No — caller supplies (non-goal) | — |
 

@@ -1,7 +1,8 @@
 # framekit: consolidated build specification
 
-> **Status:** draft for refinement — transcribed from scan photos in `raw/` (2026-12-16).  
-> **Reference rule (from source):** wherever this document and prior code differ, the code at commit `a2bad1b` is authoritative.  
+> **Status:** draft for refinement — first transcribed from scan photos in `raw/` (2026-12-16); gaps filled from `src/` and `tests/` (2026-12-25).  
+> **Reference rule:** where the scans were incomplete or stale, the values here describe the current code. The commit the scans named as authoritative (`a2bad1b`) is not in this repository.  
+> **Not yet specified here:** the `widgets`, `headless`, `vue`, `solid` and `peers` entry points (see `docs/architecture/`).  
 > **Section 14** puzzle pieces are implemented (`puzzleMask`, `shape: "puzzle"`, React/Chakra `PuzzlePiece`). The mask and `PuzzlePiece` share one bezier outline whose body is inset `PUZZLE_INSET` (19%) on every side.
 
 This is a single rebuild contract for **framekit**: a framework-agnostic shape + surface styling engine for front-end cards, chips, badges, tickets, coupons, breadcrumbs, panels, dividers, and other framed visuals — with React and Chakra UI v3 adapters, brand themes, a live gallery, and a starter-pack scaffolder.
@@ -42,7 +43,7 @@ Each section is the contract (names, types, values, behaviour) plus the acceptan
 ```
 src/core/          framework-free engine          → "framekit"
   types.ts tokens.ts shapes.ts variants.ts
-  frame.ts divider.ts themes.ts css.ts index.ts
+  frame.ts divider.ts puzzle.ts themes.ts css.ts index.ts
 src/react/         React bindings ("use client")  → "framekit/react"
   components.tsx context.tsx index.ts
 src/chakra/        Chakra v3 bindings ("use client") → "framekit/chakra"
@@ -123,31 +124,36 @@ hasOwn(obj, key) → Object.prototype.hasOwnProperty.call(obj, key)
 
 ---
 
-## 4. Tokens (`src/core/tokens.ts`) — INFERRED (source page missing)
+## 4. Tokens (`src/core/tokens.ts`)
 
-> **[DECISION NEEDED]** Confirm exact radius/space token maps and built-in `tones` against commit `a2bad1b` or a missing scan page.
+| `radii` | value | `space` | value |
+| --- | --- | --- | --- |
+| `none` | `0px` | `0` | `0px` |
+| `sm` | `4px` | `xs` | `4px` |
+| `md` | `8px` | `sm` | `8px` |
+| `lg` | `12px` | `md` | `16px` |
+| `xl` | `16px` | `lg` | `24px` |
+| `2xl` | `24px` | `xl` | `32px` |
+| `full` | `9999px` | `2xl` | `48px` |
 
-### Inferred from acceptance tests + `frameDefaults`
+`fromScale(scale, value, name)`: numbers go through `toLength`; own keys of the scale resolve to the token; any other string goes through `toLength` (validated passthrough).
 
-| Token | Evidence |
-| --- | --- |
-| Default `--fk-radius` | `8px` (defaults test; matches `R` fallback) |
-| `radius: "md"` | → `8px` |
-| `radius: "lg"` | → `12px` (Card test: `--fk-radius 12px`) |
-| `radius: "2xl"` | → `24px` |
-| Raw length | `"1.5rem"` passes through; `20` → `20px` |
-| Default padding (`"md"`) | `16px` |
-| `padding: "lg"` | `24px` (Card) |
-| `padding: 0` | `0px` |
-| Default cut fallback | `12px` (`--fk-cut`) |
-| Built-in neutral `border` | `#cbd5e1` |
-| Built-in neutral solid (unknown-tone fallback) | `#334155` |
+**Built-in `tones`.** Shared slots: `contrast #FFFFFF`, `surface #FFFFFF`, `ink #0F172A`, `subtle #F8FAFC`, `muted #F1F5F9`; `accent` = `solid` unless listed.
 
-### Expected exports (from build order + engine)
+| tone | solid | fg | border | accent |
+| --- | --- | --- | --- | --- |
+| `neutral` | `#334155` | `#334155` | `#CBD5E1` | `#64748B` |
+| `primary` | `#2563EB` | `#1D4ED8` | `#93C5FD` | |
+| `success` | `#15803D` | `#166534` | `#86EFAC` | |
+| `warning` | `#A16207` | `#854D0E` | `#FDE047` | |
+| `danger` | `#DC2626` | `#B91C1C` | `#FCA5A5` | |
+| `info` | `#0284C7` | `#0369A1` | `#7DD3FC` | |
 
-- Scales: `radii`, `space` (and helpers `fromScale`, `toLength`, `createTone`)
-- Built-in `tones: TonePalette` with at least `neutral` (and likely semantic tones used by gallery — **confirm list**)
-- Types: `RadiusName`, `SpaceName`, `ToneName`
+**`createTone(solid, overrides = {}) → FrameColors`:** validates `solid` and every defined override, then fills `fg`, `border`, `accent` with `solid` and the shared slots above; overrides win.
+
+**`validateToneSlots(colors, toneName)`:** `assertSafeCssValue` on all nine slots.
+
+**Export:** `radii`, `space`, `tones`, `createTone`, `fromScale`, `validateToneSlots`, types `RadiusName`, `SpaceName`, `ToneName`, `TonePalette`.
 
 ---
 
@@ -177,7 +183,8 @@ const C = "var(--fk-cut, 12px)";
 | `tab` | radius | `borderRadius: R R 0px 0px` |
 | `blob` | radius | `borderRadius: 30% 70% 70% 30% / 30% 30% 70% 70%` |
 | `ticket` | mask | see below |
-| `chamfer` | clip | polygon: `C 0, calc(100% - C) 0, 100% C, 100% calc(100% - C), calc(100% - C) 100%, C 100%, 0 calc(100% - C), 0 C` **[confirm 8-point polygon]** |
+| `puzzle` | mask | `borderRadius: 0px`; `frameStyles` overlays `puzzleMask(edges)` (§14) |
+| `chamfer` | clip | polygon: `C 0, calc(100% - C) 0, 100% C, 100% calc(100% - C), calc(100% - C) 100%, C 100%, 0 calc(100% - C), 0 C` |
 | `notched` | clip | `0 0, calc(100% - C) 0, 100% C, 100% 100%, 0 100%` |
 | `hexagon` | clip | `C 0, calc(100% - C) 0, 100% 50%, calc(100% - C) 100%, C 100%, 0 50%` |
 | `diamond` | clip | `50% 0, 100% 50%, 50% 100%, 0 50%` (ignores cut) |
@@ -231,26 +238,34 @@ type VariantFn = (c: FrameColors) => StyleObject
 | `dotted` | transparent | fg | border | `borderStyle: dotted`; `bw(3px)` |
 | `double` | transparent | fg | border | `borderStyle: double`; `bw(4px)` |
 | `ghost` | transparent | fg | transparent | |
-| `elevated` | surface | ink | `mix(border,45)` | `--fk-variant-shadow: 0 1px 3px rgba(15,23,42,0.12)` **[alpha confirm]** |
-| `inset` | muted | fg | transparent | `--fk-variant-shadow: inset 0 2px 6px mix(ink, 10)` **[confirm]** |
+| `elevated` | surface | ink | `mix(border,45)` | `--fk-variant-shadow: 0 1px 3px sh(0.14)` (`sh`: §6.3) |
+| `inset` | muted | fg | transparent | `--fk-variant-shadow: inset 0 2px 6px mix(ink, 10)` |
 | `glass` | `mix(surface,18)` | inherit | `mix(surface,45)` | `backdropFilter` + `WebkitBackdropFilter: blur(8px)`; `--fk-variant-shadow: 0 8px 32px mix(ink,18)` |
-| `gradient` | solid | contrast | transparent | `backgroundImage: linear-gradient(135deg, solid, accent)` **[confirm stops]** |
-| `gradientBorder` | transparent | ink | transparent | layered `backgroundImage` (surface/…); `backgroundOrigin: border-box`; `backgroundClip: …` **[OCR GAP — full recipe]** |
+| `gradient` | solid | contrast | transparent | `backgroundColor: solid` fallback; `backgroundImage: linear-gradient(135deg, solid, accent)` |
+| `gradientBorder` | transparent | ink | transparent | `bw(2px)` solid; `backgroundImage: linear-gradient(surface, surface), linear-gradient(135deg, solid, accent)`; `backgroundOrigin: border-box`; `backgroundClip: padding-box, border-box` |
 | `brutal` | subtle | ink | ink | `bw(2px)`; `--fk-variant-shadow: 4px 4px 0 0 ink` |
-| `neumorphic` | muted | fg | transparent | `--fk-variant-shadow: 8px 8px 16px mix(muted, …)` **[OCR GAP — full dual shadow]** |
+| `neumorphic` | muted | fg | transparent | `--fk-variant-shadow: 8px 8px 16px mix(ink,12), -8px -8px 16px mix(surface,80)` |
 
 ### 6.3 Elevations (9)
+
+Shadows are theme-aware through custom properties that `themeCssVars` sets (§9):
+
+```ts
+sh(a) = `rgb(var(--fk-shadow-rgb, 15 23 42) / calc(${a} * var(--fk-shadow-k, 1)))`
+hl(a) = `inset 0 1px 0 0 rgb(255 255 255 / calc(${a} * var(--fk-shadow-hl, 0)))`
+gl(b) = `0 0 ${b}px 0 var(--fk-shadow-glow, transparent)`
+```
 
 | name | `--fk-elevation-shadow` |
 | --- | --- |
 | `none` | `0 0 #0000` |
-| `xs` | `0 1px 2px rgba(15,23,42,0.06)` |
-| `sm` | `0 1px 3px rgba(15,23,42,0.10), 0 1px 2px -1px rgba(15,23,42,0.10)` |
-| `md` | `0 4px 6px -1px rgba(15,23,42,0.10), 0 2px 4px -2px rgba(15,23,42,0.10)` |
-| `lg` | `0 10px 15px -3px rgba(15,23,42,0.10), 0 4px 6px -4px rgba(15,23,42,0.10)` |
-| `xl` | `0 20px 25px -5px rgba(15,23,42,0.10), 0 8px 10px -6px rgba(15,23,42,0.10)` |
-| `2xl` | `0 25px 50px -12px rgba(15,23,42,0.25)` |
-| `inner` | `inset 0 2px 4px 0 rgba(15,23,42,0.08)` |
+| `xs` | `0 1px 2px 0 sh(0.1), hl(0.04)` |
+| `sm` | `0 2px 4px -1px sh(0.16), 0 1px 2px -1px sh(0.12), hl(0.07)` |
+| `md` | `0 6px 10px -2px sh(0.2), 0 3px 5px -3px sh(0.16), hl(0.1), gl(8)` |
+| `lg` | `0 14px 22px -4px sh(0.24), 0 6px 10px -4px sh(0.18), hl(0.14), gl(14)` |
+| `xl` | `0 24px 36px -6px sh(0.28), 0 10px 16px -6px sh(0.2), hl(0.18), gl(22)` |
+| `2xl` | `0 40px 64px -10px sh(0.34), 0 18px 28px -8px sh(0.24), hl(0.24), gl(34)` |
+| `inner` | `inset 0 3px 6px 0 sh(0.22), inset 0 0 0 1px sh(0.08)` |
 | `glow` | `0 0 0 1px mix(solid,35), 0 0 24px 2px mix(solid,45)` (tone-coloured) |
 
 **Export:** `variants`, `variantNames`, `elevations`, `elevationNames`, `VariantName`, `ElevationName`.
@@ -281,13 +296,14 @@ baseFrameStyle = {
 interface FrameOptions {
   shape?: ShapeName;           // default "rounded"
   variant?: VariantName;       // default "outline"
-  tone?: ToneName;             // default "neutral"
+  tone?: ToneName | string;    // default "neutral"
   elevation?: ElevationName;   // default "none"
   radius?: RadiusName | CssLength; // default "md"
   padding?: SpaceName | CssLength; // default "md"
   cut?: CssLength;             // unset → CSS var fallback 12px
   borderWidth?: CssLength;     // unset → variant's own width
   interactive?: boolean;
+  edges?: PuzzleEdges;         // only used when shape === "puzzle" (§14)
 }
 
 type TonePalette = Record<string, FrameColors>;
@@ -313,7 +329,7 @@ const frameDefaults = {
 
 1. `o = { ...frameDefaults, ...stripUndefined(options) }` — explicit `undefined` never erases a default.
 2. Resolve colours, shape, variant, elevation. Unknown / inherited names → `rounded` / `outline` / `none`.
-3. Merge order (later wins): `baseFrameStyle` → `variant(colors)` → `shape.style` → `elevation(colors)`, then set:
+3. Merge order (later wins): `baseFrameStyle` → `variant(colors)` → `shape.style` → `puzzleMask(edges)` (puzzle only) → `elevation(colors)`, then set:
    - `"--fk-radius"`: `fromScale(radii, o.radius)`
    - `"--fk-focus-ring"`: `colors.solid`
    - `padding`: `fromScale(space, o.padding)`
@@ -330,9 +346,8 @@ Unknown names replaced by defaults — caller input never reaches the class list
 - Drops `null`, `undefined`, and `""`. Output: `"<prop>: <value>;"` joined by single spaces.
 - Property names must match `/^(--[A-Za-z0-9_-]+|[A-Za-z][A-Za-z0-9]*)$/`, else `TypeError`.
 - camelCase → kebab-case. Vendor prefixes `Webkit|Moz|ms` → `-webkit-` etc.
-- Non-zero numbers get `px` unless property is custom (`--*`) or in **UNITLESS** (includes at least):  
-  `animationIterationCount`, `aspectRatio`, `columnCount`, `columns`, `flex`, `flexGrow`, `flexShrink`, `fontWeight`, `gridArea`, `gridColumn`, … **[confirm full list]**  
-  Also unitless from tests: `lineHeight`, `zIndex`.
+- Non-finite numbers throw `TypeError`. Non-zero numbers get `px` unless the property is custom (`--*`) or in **UNITLESS**:  
+  `animationIterationCount`, `aspectRatio`, `borderImageSlice`, `columnCount`, `columns`, `flex`, `flexGrow`, `flexShrink`, `fontWeight`, `gridArea`, `gridColumn`, `gridColumnEnd`, `gridColumnStart`, `gridRow`, `gridRowEnd`, `gridRowStart`, `lineHeight`, `opacity`, `order`, `orphans`, `tabSize`, `widows`, `zIndex`, `zoom`.
 - Values matching `/[;{}<>\\\n\r\f]|\/\*/` throw `TypeError`. Quotes allowed (font names).
 - Docs must tell callers to **HTML-escape** the result before putting it in a `style="…"` attribute.
 
@@ -371,29 +386,40 @@ interface DividerOptions {
 ```ts
 interface FramekitTheme {
   name: string;
-  source: string; // provenance so drift can be traced
-  canvas: string;
-  panel: string;
-  ink: string;
-  mutedText: string;
-  fonts: { sans: string; mono: string };
-  radii: { card: string; pill: string };
+  label?: string;          // selector label
+  hint?: string;           // selector description
+  source: string;          // provenance so drift can be traced
+  canvas: string; panel: string; ink: string; mutedText: string;
+  fonts: { sans: string; mono: string; display?: string };
+  radii: { sm?: string; md?: string; card: string; pill: string };
   tones: TonePalette;
   defaults?: FrameOptions;
   confidentialityText?: string;
-}
-
-themeCssVars(theme) → {
-  "--fk-theme-canvas", "--fk-theme-panel", "--fk-theme-ink", "--fk-theme-muted-text",
-  "--fk-theme-font-sans", "--fk-theme-font-mono",
-  "--fk-theme-radius-card", "--fk-theme-radius-pill",
-  // …confirm full set
+  effects?: { glow?: string; scanlines?: string; grid?: string };
+  elevation?: { flat?: string; raised?: string; overlay?: string };
+  motion?: { fast?: string; base?: string; easing?: string };
+  colorScheme: "light" | "dark";
 }
 
 themes = { gis, grid, neon, terminal, harbor, ember, glacier, meadow, volt }
 // gis = the only public sample brand theme; the other eight are built-in example themes
-// (generic palettes, no proprietary brands). Per-theme token values beyond gis: TBD.
+// (generic palettes, no proprietary brands). Their token values live in src/core/themes.ts.
 ```
+
+`themeCssVars(theme)` validates every value and returns:
+
+| group | properties | fallback when unset |
+| --- | --- | --- |
+| shadow | `--fk-shadow-rgb`, `-k`, `-hl`, `-glow` | light `15 23 42` / `1` / `0`; dark `0 0 0` / `2.5` / `1`; glow (40% primary) only for `neon`, `terminal`, `volt`, else `transparent` |
+| colour | `--fk-theme-canvas`, `-panel`, `-ink`, `-muted-text` | — |
+| font | `--fk-theme-font-sans`, `-mono`, `-display` | display → sans |
+| radius | `--fk-theme-radius-sm`, `-md`, `-card`, `-pill` | sm `4px`, md `8px` |
+| effects | `--fk-theme-glow`, `-scanlines`, `-grid` | `none` |
+| elevation | `--fk-theme-elevation-flat`, `-raised`, `-overlay` | `none`; `0 2px 8px rgba(0,0,0,0.12)`; `0 12px 32px rgba(0,0,0,0.24)` |
+| motion | `--fk-theme-motion-fast`, `-base`, `-easing` | `120ms`, `180ms`, `cubic-bezier(0.2, 0, 0, 1)` |
+| focus | `--fk-theme-focus-ring` | `0 0 0 2px <canvas>, 0 0 0 4px <primary solid, or ink>` |
+
+Helpers: `themeNames`, `getTheme(name)` (unknown → `gis`), `lightThemeNames`, `darkThemeNames`, `isLightTheme`, `themeSkins`, `mixHex(a, b, t)` (`t` = share of `a`).
 
 ### 9.1 *(removed)*
 
@@ -405,28 +431,33 @@ Proprietary brand theme from the source scans was scrubbed. Ship only the public
 - **Fonts:**  
   - sans: `"Arial Nova", Arial, "Helvetica Neue", Helvetica, sans-serif`  
   - mono: `"SF Mono", Menlo, Consolas, monospace`
-- **Radii:** `{ card: "12px", pill: "9999px" }`
-- **Defaults:** `{ tone: "neutral" }`; no confidentiality text
-- **Tone base (`gTone`):** contrast `#FFFFFF`, subtle `#FAFAF8`, muted `#FAFAF8`, accent `#201E20`, surface `#FFFFFF`, ink `#201E20`
+- **Display font:** `"Fraunces", Georgia, serif`
+- **Radii:** `{ sm: "4px", md: "8px", card: "12px", pill: "9999px" }`
+- **Defaults:** `{ tone: "neutral" }`; light scheme; effects `none`; no confidentiality text
+- **Elevation:** flat `0 1px 2px rgba(32, 30, 32, 0.08)`, raised `0 2px 8px rgba(32, 30, 32, 0.10)`, overlay `0 12px 32px rgba(32, 30, 32, 0.18)`
+- **Motion:** `120ms` / `180ms` / `cubic-bezier(0.2, 0, 0, 1)`
+- **Tone derivation:** `contrast` = whichever of canvas, `#FFFFFF`, ink contrasts most with solid; `subtle` = 7% and `muted` = 14% solid mixed into surface; `accent` = fg; surface `#FFFFFF`; ink `#201E20`. Resulting values:
 
-| tone | solid | fg | border | overrides |
+| tone | solid / fg | border | subtle | muted |
 | --- | --- | --- | --- | --- |
-| neutral | `#201E20` | `#201E20` | `#E8E4E0` | accent `#766D66`, subtle `#F4F2F0`, muted `#E8E4E0` |
-| primary | `#A15E3D` | `#A15E3D` | `#C7754C` | |
-| success | `#4A7C59` | `#4A7C59` | `#4A7C59` | |
-| warning | `#916700` | `#916700` | `#916700` | muted `#F4F2F0` |
-| danger | `#B54242` | `#B54242` | `#B54242` | |
-| info | `#4A6FA5` | `#4A6FA5` | `#4A6FA5` | |
-| alt | `#7E63B8` | `#7E63B8` | `#7E63B8` | |
+| neutral (accent `#766D66`) | `#201E20` | `#766D66` | `#EFEFEF` | `#E0DFE0` |
+| primary | `#8E4F2E` | `#A8613A` | `#F7F3F0` | `#EFE6E2` |
+| success | `#437151` | `#437151` | `#F2F5F3` | `#E5EBE7` |
+| warning | `#7F5A00` | `#7F5A00` | `#F6F3ED` | `#EDE8DB` |
+| danger | `#B54242` | `#B54242` | `#FAF2F2` | `#F5E5E5` |
+| info | `#3F6399` | `#3F6399` | `#F2F4F8` | `#E4E9F1` |
+| alt | `#725AA8` | `#725AA8` | `#F5F3F9` | `#EBE8F3` |
+
+`contrast` is `#FFFFFF` for every `gis` tone.
 
 ### 9.2 Contrast rules (enforced by tests)
 
 WCAG 2.x relative-luminance ratio must be **≥ 4.5** for:
 
 - `ink` and `mutedText` on `canvas` and on `panel`
-- per tone: `contrast/solid`, `contrast/accent`, `fg/surface`, `fg/subtle`, `fg/muted`, `fg/canvas`, `ink/subtle`
+- per tone: `contrast/solid`, `contrast/accent`, `fg/surface`, `fg/subtle`, `fg/muted`, `fg/canvas`, `ink/subtle`, `ink/muted`, `ink/surface`
 
-**Decoration-only colours** (`#C4C4C4`, and other border-only accents) may appear **only** as `border`, never as `solid`, `fg`, `accent`, `subtle`, or `muted`.
+Also enforced: per tone `border/surface` ≥ 3, and the `success` / `warning` / `danger` / `info` solids at least 40 apart (RGB distance).
 
 ---
 
@@ -463,7 +494,7 @@ interface FramekitContextValue {
   `style = { ...frameStyles(options, ctx.tones), ...userStyle }`. Everything else spread through.
 - **Card:** Frame with defaults `variant="elevated"`, `radius="lg"`, `padding="lg"`. Explicit `undefined` keeps the preset.
 - **Chip:** defaults `as="span"`, `shape="pill"`, `variant="subtle"`, `padding="2px 10px"`. Base style under user style:  
-  `{ display: "inline-flex", alignItems: "center", gap: 6, fontSize: "0.8125rem", fontWeight: 500, lineHeight: 1.5, whiteSpace: "nowrap" }` **[confirm whiteSpace]**
+  `{ display: "inline-flex", alignItems: "center", gap: 6, fontSize: "0.8125rem", fontWeight: 500, lineHeight: 1.5, whiteSpace: "nowrap" }`
 - **Divider:** `forwardRef<HTMLDivElement>`, props `DividerOptions & HTMLAttributes & { label?: ReactNode }` (no children). Always `role="separator"` + `aria-orientation` + class `fk-divider`. Without label: single div with line styles. With label: wrapper via `dividerLabelledStyles` containing `span[aria-hidden]` line, span label, `span[aria-hidden]` line.
 - **`index.ts`:** exports components, context API, and `export * from "../core"`.
 
@@ -482,36 +513,41 @@ interface FramekitContextValue {
 }
 .fk-interactive.fk-variant-brutal:hover {
   transform: translate(-2px, -2px);
-  --fk-elevation-shadow: 2px 2px 0 0 /* … */ ; /* [confirm exact] */
+  --fk-elevation-shadow: 2px 2px 0 0 currentColor;
 }
+@keyframes fk-spin { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) {
   .fk-interactive, .fk-interactive:hover, .fk-interactive:active {
     transition: none;
     transform: none;
   }
+  [style*="fk-spin"], .fk-spinner { animation: none !important; }
 }
 ```
 
 ---
 
-## 11. Chakra adapter (`framekit/chakra`) — PARTIAL (source pages missing)
+## 11. Chakra adapter (`framekit/chakra`)
 
-> Reconstructed from package layout + acceptance tests. **Fill from missing scans or `a2bad1b`.**
+A thin bridge: the same core `frameStyles` output applied as inline styles. It does not import `@chakra-ui/react` at runtime.
 
-**Expected files:** `recipe.ts`, `theme.ts`, `components.tsx`, `index.ts` (`"use client"`).
+**Files:** `recipe.ts`, `theme.ts`, `components.tsx`, `index.ts` (`"use client"`). `index.ts` also re-exports all of core.
 
-### Known acceptance contract
+- **`fkFrameRecipe`:** plain object, `className: "fk-frame"`; `base` = the §6.4 base style; one variant `interactive.true` = `{ cursor: "pointer", _hover: { transform: "translateY(-2px)" } }`. `FK_FRAME_RECIPE_KEY = "fkFrame"`. The components do not call it.
+- **`Frame`:** `FrameOptions & { as?, className?, style?, css?, children? }`, other props spread; `forwardRef`; `style = { ...frameStyles(options), ...css, ...style }`; sets `data-recipe="fkFrame"`.
+- **`Card`, `Chip`, `PuzzlePiece`:** same presets as §10.2; `PuzzlePiece` is `Frame` with `shape="puzzle"`.
+- **`Divider`:** as React, plus a `css` prop layered before `style`.
+- **`toChakraThemeConfig(theme = gisTheme)`:** `{ tokens: { colors: { gis: { primary: { solid, fg, border } } }, radii: { card, pill } }, semanticTokens: { colors: { "gis-primary-solid" } } }`, values as `{ value }`; falls back to the neutral tone without `primary`. The `gis` key is fixed whatever theme is passed. `gisChakraConfig` is the gis result.
 
-- Frame has `fk-frame` and inline `--fk-cut`.
-- Generated CSS contains **no** raw `{colors.…` references; includes `--fk-variant-shadow`, `var(--chakra-colors-fg)`, and `mask-image`.
-- Gradient →  
-  `linear-gradient(135deg, var(--chakra-colors-color-palette-solid), var(--chakra-colors-color-palette-400))`
-- Interactive → `:hover` rule with `translateY(-2px)`; recipe registered as `fkFrame` (`useRecipe`).
-- Chakra Card / Chip presets survive `undefined` (same Emotion class as reference); Divider `css` prop is layered.
-- Theme bridge: GIS → `gisPrimary` palette;  
-  `--chakra-colors-gis-primary-solid: #A15E3D`; `--chakra-radii-card: 12px`.
+### Acceptance contract (`tests/chakra.test.tsx`)
 
-**[UNKNOWN]** Exact recipe slots, semantic token mapping, component prop APIs, dark-mode wiring.
+- Recipe `className` and key; Frame has class `fk-frame`, `data-recipe`, inline `--fk-cut`; ticket styles include `mask-image`.
+- Card is `elevated`; Chip is a `span`; Divider `css` is applied.
+- Theme bridge: primary solid `#8E4F2E`, card radius `12px`.
+
+### TBD (described by the source, not implemented)
+
+Chakra colour-palette variables (`var(--chakra-colors-…)`), recipe registration through `useRecipe`, slot recipes, semantic token mapping beyond the above, `FramekitProvider` tone/default support, dark-mode wiring.
 
 ---
 
@@ -529,15 +565,17 @@ interface FramekitContextValue {
 
 ```
 create-app.sh <dir>
-  [--template react-ts|react-js|chakra-ts]
-  [--theme default|gis]
-  [--name …] [--title …] …
-  [--framekit vendor|git|link]
-  [--remote owner/repo]
-  [--dry-run]
+  [--template react-ts|react-js|chakra-ts]   (default react-ts)
+  [--theme default|gis]                      (default default)
+  [--name NAME] [--title TITLE]
+  [--framekit link|git|vendor]               (default link)
+  [--remote owner/repo]                      private repo + push; implies --git
+  [--git]                                    git init -b main + initial commit
+  [--no-install]                             skip npm install and verify
+  [--dry-run] [-h|--help]
 ```
 
-> Full flag list truncated in photos — **confirm**.
+Flags also accept `--flag=value`. `FRAMEKIT_GIT_URL` and `FRAMEKIT_GIT_REF` override the git spec (defaults: this repository, `main`).
 
 **Exit codes:** `0` success, `1` failure (including verify gate and non-empty target), `2` usage error.
 
@@ -547,11 +585,11 @@ create-app.sh <dir>
   - **vendor** → `file:vendor/framekit-<ver>.tgz` (from `npm pack`; needs `npm ci` first)
   - **git** → `git+https://<forge>/…/framekit.git#<ref>`
   - **link** → relative `file:` path computed on real paths (macOS `/tmp` is a symlink)
-- Steps: copy `starter/common` (rename `gitignore` → `.gitignore`); copy template; write `src/theme.{ts,js}` exporting `theme` (`undefined` or `<name>Theme`); Perl token sub via env (`__APP_NAME__`, `__APP_TITLE__`, `__OWNER__`, `__FRAMEKIT_SPEC__`, `__THEME__`, `__TEMPLATE_LABEL__`, `__DATE__`); fail if any `__TOKEN__` remains; drop `vendor/` unless vendor mode; `npm install`; `npm run verify`; optionally `git init -b main` + commit; optionally `gh repo create --private --push`.
+- Steps: copy `starter/common` (rename `gitignore` → `.gitignore`); copy template; write `src/theme.{ts,js}` exporting `theme` (`undefined` or `<name>Theme`); Perl token sub via env (`__APP_NAME__`, `__APP_TITLE__`, `__OWNER__`, `__FRAMEKIT_SPEC__`, `__THEME__`, `__TEMPLATE_LABEL__`, `__DATE__`); fail if any `__TOKEN__` remains; drop `vendor/` unless vendor mode; `npm install` and `npm run verify` (unless `--no-install`); `git init -b main` + commit (`--git`); `gh repo create --private --push` (`--remote`).
 - Templates each include: `index.html`, `package.json`, Vite config, `src/App`, `src/main` importing `framekit/styles.css`, `tests/smoke/app.test.*`, `tests/unit/*`. App UI: h1 title, pill “Get started”, fade divider “What you get”, three interactive Cards with Chips. Themed → wrap in `ThemeRoot` + `ConfidentialityBanner`.
 - Common files: README, AGENTS.md, CONTRIBUTING, SECURITY, CODEOWNERS (`* @<owner>`), `docs/readme.md`, `vendor/README.md`, `scripts/verify.sh`.
-- `verify.sh`: tiered runner (lint, smoke, unit, integration, system, perf, stress, torture, security); auto-discovers `tests/<tier>/*`; writes `target/verify/{STATUS,summary.tsv,report.md,junit.xml,<stage>/{status,log,fail.txt}}`. Supports `--quick --tier --only --match --failed --list --status --report`. App verify script: `bash scripts/verify.sh --quick`.
-- `scripts/test-starter.sh [templates…]` (`FRAMEKIT_MODE` env): scaffolds every template into a temp dir, rotating themes gis/default; install + verify + `npm run build`; prints PASS/FAIL.
+- `verify.sh`: tiered runner (lint, smoke, unit, integration, system, perf, stress, torture, security); runs the tiers that have `tests/<tier>/` files (`lint` = `tsc --noEmit` when `tsconfig.json` exists); writes `target/verify/{STATUS,summary.tsv,<stage>/{status,log}}`. Flags: `--quick` (lint, smoke, unit), `--tier NAME` (repeatable), `--list`, `--status`, `--help`. App verify script: `bash scripts/verify.sh --quick`. **TBD:** `--only`, `--match`, `--failed`, `--report`, `report.md`, `junit.xml`.
+- `scripts/test-starter.sh [templates…]` (`FRAMEKIT_MODE` env): scaffolds every template into a temp dir, rotating themes gis/default; checks expected files, leftover tokens and the link spec; runs install + verify only with `FRAMEKIT_INSTALL=1`; prints PASS/FAIL.
 
 ---
 
@@ -585,7 +623,7 @@ Real jigsaw outlines, implemented in `src/core/puzzle.ts` (path generator) and `
 - square `0px`, pill `9999px`, oval/circle `50%`, circle `aspectRatio 1 / 1`
 - radius `2xl` → `24px`; `1.5rem` passes; `20` → `20px`; padding `0` → `0px`
 - chamfer: `clipPath` starts with `polygon(` and contains `var(--fk-cut, 12px)`; `cut: 20` → `--fk-cut 20px`
-- brutal+lg: `boxShadow === SHADOW_STACK`; variant shadow contains `4px 4px 0 0`; elevation contains `15px`
+- brutal+lg: `boxShadow === SHADOW_STACK`; variant shadow contains `4px 4px 0 0`; elevation contains `22px`
 - dashed + `borderWidth: 5`: `borderWidth = var(--fk-border-width, 2px)`, `--fk-border-width 5px`
 - custom tone resolves; unknown → neutral `#334155` + warn once
 - every shape × variant × elevation → only string/number; ≥16 shapes, ≥15 variants; every shape has valid kind
@@ -620,10 +658,10 @@ Real jigsaw outlines, implemented in `src/core/puzzle.ts` (path generator) and `
 
 - As in §11 acceptance bullets
 
-### Themes (`tests/themes.test.tsx`)
+### Themes (`tests/themes.test.ts`)
 
 - Every §9.2 contrast pair ≥ 4.5 for shipped themes; gis tokens match §9.1
-- ThemeRoot + gis: solid primary `#A15E3D`, parent background `#FAFAF8`
+- ThemeRoot + gis: primary solid `#8E4F2E`, `--fk-theme-canvas #FAFAF8`
 - Confidentiality banner: only when `confidentialityText` is set (gis has none by default)
 - Chakra theme config as in §11
 
@@ -660,17 +698,12 @@ Real jigsaw outlines, implemented in `src/core/puzzle.ts` (path generator) and `
 
 ---
 
-## Refinement checklist
+## Open items
 
-Use this when editing the draft:
-
-- [ ] Fill **§4 tokens** from missing page or `a2bad1b` (radii/space maps, built-in tones, `createTone` API)
-- [ ] Fill **§11 Chakra** recipe/theme/component contracts
-- [ ] Fill **§12–13.1** tsup/CI/`package.json` scripts
-- [ ] Restore **OCR GAPs**: neumorphic shadow, gradientBorder recipe, brutal hover elevation string, chamfer polygon point list, UNITLESS full set, create-app full flags
-- [ ] Confirm `private` vs publish posture in package.json
-- [ ] Decide whether §14 puzzle ships in v1 or later
-- [ ] After refinement: strip `INFERRED` / `PARTIAL` / `OCR GAP` markers or convert them into tracked issues
+- §11 and §13.2 **TBD** entries.
+- `widgets`, `headless`, `vue`, `solid`, `peers` contracts are not in this spec.
+- npm name: `framekit` on the public registry belongs to an unrelated project (OPEN-QUESTIONS Q22).
+- Release gate: `npm audit --audit-level=high` reported dev-only findings on 2026-12-24.
 
 ---
 
