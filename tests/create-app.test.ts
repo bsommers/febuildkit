@@ -88,3 +88,31 @@ describe("create-app.sh", () => {
     }
   });
 });
+
+describe("starter verify.sh flags (no install)", () => {
+  const VERIFY = resolve(__dirname, "../starter/common/scripts/verify.sh");
+
+  it("lists, narrows and reports without running tests", () => {
+    const base = tmp();
+    try {
+      mkdirSync(join(base, "scripts"));
+      mkdirSync(join(base, "tests", "smoke"), { recursive: true });
+      mkdirSync(join(base, "tests", "unit"), { recursive: true });
+      writeFileSync(join(base, "tests", "smoke", "a.test.js"), "");
+      writeFileSync(join(base, "tests", "unit", "b.test.js"), "");
+      const script = join(base, "scripts", "verify.sh");
+      writeFileSync(script, readFileSync(VERIFY, "utf8"));
+      const v = (...args: string[]) =>
+        spawnSync("bash", [script, ...args], { encoding: "utf8" });
+
+      expect(v("--list").stdout).toBe("smoke\nunit\n");
+      expect(v("--list", "--only", "unit").stdout).toBe("unit\n");
+      expect(v("--only", "nope").status).toBe(2);
+      expect(v("--failed").status).toBe(2);
+      expect(v("--report").stdout.trim()).toBe("no run");
+      expect(v("--bogus").status).toBe(2);
+    } finally {
+      rmSync(base, { recursive: true, force: true });
+    }
+  });
+});

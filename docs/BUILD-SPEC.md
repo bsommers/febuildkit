@@ -588,7 +588,7 @@ Flags also accept `--flag=value`. `FRAMEKIT_GIT_URL` and `FRAMEKIT_GIT_REF` over
 - Steps: copy `starter/common` (rename `gitignore` → `.gitignore`); copy template; write `src/theme.{ts,js}` exporting `theme` (`undefined` or `<name>Theme`); Perl token sub via env (`__APP_NAME__`, `__APP_TITLE__`, `__OWNER__`, `__FRAMEKIT_SPEC__`, `__THEME__`, `__TEMPLATE_LABEL__`, `__DATE__`); fail if any `__TOKEN__` remains; drop `vendor/` unless vendor mode; `npm install` and `npm run verify` (unless `--no-install`); `git init -b main` + commit (`--git`); `gh repo create --private --push` (`--remote`).
 - Templates each include: `index.html`, `package.json`, Vite config, `src/App`, `src/main` importing `framekit/styles.css`, `tests/smoke/app.test.*`, `tests/unit/*`. App UI: h1 title, pill “Get started”, fade divider “What you get”, three interactive Cards with Chips. Themed → wrap in `ThemeRoot` + `ConfidentialityBanner`.
 - Common files: README, AGENTS.md, CONTRIBUTING, SECURITY, CODEOWNERS (`* @<owner>`), `docs/readme.md`, `vendor/README.md`, `scripts/verify.sh`.
-- `verify.sh`: tiered runner (lint, smoke, unit, integration, system, perf, stress, torture, security); runs the tiers that have `tests/<tier>/` files (`lint` = `tsc --noEmit` when `tsconfig.json` exists); writes `target/verify/{STATUS,summary.tsv,<stage>/{status,log}}`. Flags: `--quick` (lint, smoke, unit), `--tier NAME` (repeatable), `--list`, `--status`, `--help`. App verify script: `bash scripts/verify.sh --quick`. **TBD:** `--only`, `--match`, `--failed`, `--report`, `report.md`, `junit.xml`.
+- `verify.sh`: tiered runner (lint, smoke, unit, integration, system, perf, stress, torture, security); runs the tiers that have `tests/<tier>/` files (`lint` = `tsc --noEmit` when `tsconfig.json` exists); writes `target/verify/{STATUS,summary.tsv,report.md,junit.xml,<stage>/{status,log,fail.txt}}` (`fail.txt` = last 40 log lines, failures only; JUnit has one case per stage). Flags: `--quick` (lint, smoke, unit), `--tier NAME` (repeatable), `--only NAME` (narrows the selected tiers), `--match PATTERN` (vitest test-name filter), `--failed` (rerun last failures), `--list`, `--status`, `--report`, `--help` (Q25). App verify script: `bash scripts/verify.sh --quick`.
 - `scripts/test-starter.sh [templates…]` (`FRAMEKIT_MODE` env): scaffolds every template into a temp dir, rotating themes gis/default; checks expected files, leftover tokens and the link spec; runs install + verify only with `FRAMEKIT_INSTALL=1`; prints PASS/FAIL.
 
 ---
@@ -700,10 +700,9 @@ Real jigsaw outlines, implemented in `src/core/puzzle.ts` (path generator) and `
 
 ## Open items
 
-- §11 and §13.2 **TBD** entries.
+- §11 **TBD** entries.
 - `widgets`, `headless`, `vue`, `solid`, `peers` contracts are not in this spec.
 - npm name: `framekit` on the public registry belongs to an unrelated project (OPEN-QUESTIONS Q22).
-- Release gate: `npm audit --audit-level=high` reported dev-only findings on 2026-12-24.
 
 ---
 

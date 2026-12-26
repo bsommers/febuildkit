@@ -28,6 +28,7 @@
 | Q22 | npm name | Stay `framekit`? | **TBD** — code still uses `framekit`, but that name on npm belongs to an unrelated project (checked 2026-12-25) | Publishing under this name |
 | Q23 | Puzzle §14 | Ship in v1? | **Yes** — shipped; layout reserve of `k` left to consumer | Scope |
 | Q24 | Dark mode tones | Built-in dark palette? | No — caller supplies (non-goal) | — |
+| Q25 | `verify.sh` flags | Meaning of `--only` / `--match` / `--failed` (named by the source, never defined)? | `--only` narrows selected tiers; `--match` filters test names; `--failed` reruns last failures | Starter CI usage |
 
 ## How to revise
 
