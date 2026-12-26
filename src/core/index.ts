@@ -45,6 +45,7 @@ export {
   frameStyles,
   frameClassName,
   toCssText,
+  toUnitStyle,
   type FrameOptions,
 } from "./frame.js";
 export {

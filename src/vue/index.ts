@@ -32,15 +32,11 @@ import {
   type FrameOptions,
   type TonePalette,
 } from "../core/index.js";
-import { toCssText } from "../core/frame.js";
+import { toCssText, toUnitStyle } from "../core/frame.js";
 
 /** Vue `:style` accepts camelCase objects; strip undefined for cleanliness. */
 export function toVueStyle(style: StyleObject): Record<string, string | number> {
-  const out: Record<string, string | number> = {};
-  for (const [k, v] of Object.entries(style)) {
-    if (v !== undefined) out[k] = v;
-  }
-  return out;
+  return toUnitStyle(style);
 }
 
 /** For `<style>` blocks or string bindings when an object is awkward. */

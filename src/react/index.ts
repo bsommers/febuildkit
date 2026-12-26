@@ -20,4 +20,5 @@ export {
   useControllableState,
   useDialog,
   useTabs,
+  useCombobox,
 } from "./useHeadless.js";

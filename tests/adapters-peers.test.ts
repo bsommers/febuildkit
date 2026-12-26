@@ -92,3 +92,19 @@ describe("peer bridges", () => {
     expect(ARK_UI_PEERS.solid.package).toBe("@ark-ui/solid");
   });
 });
+
+describe("adapter units and React hook exports", () => {
+  it("adds px to bare numbers for Vue and Solid bindings", async () => {
+    const { toVueStyle } = await import("../src/vue/index.js");
+    const { toSolidStyle } = await import("../src/solid/index.js");
+    const input = { width: 40, gap: 0, fontWeight: 600, "--fk-x": 3, color: "red", top: undefined };
+    const expected = { width: "40px", gap: 0, fontWeight: 600, "--fk-x": 3, color: "red" };
+    expect(toVueStyle(input)).toEqual(expected);
+    expect(toSolidStyle(input)).toEqual(expected);
+  });
+
+  it("exports useCombobox from the React entry", async () => {
+    const react = await import("../src/react/index.js");
+    expect(typeof react.useCombobox).toBe("function");
+  });
+});

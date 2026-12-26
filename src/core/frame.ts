@@ -195,6 +195,19 @@ function toKebab(prop: string): string {
     .toLowerCase();
 }
 
+/** Add `px` to bare numbers, as React does; Vue and Solid style bindings don't. */
+export function toUnitStyle(style: StyleObject): Record<string, string | number> {
+  const out: Record<string, string | number> = {};
+  for (const [prop, v] of Object.entries(style)) {
+    if (v === undefined) continue;
+    out[prop] =
+      typeof v === "number" && v !== 0 && !prop.startsWith("--") && !UNITLESS.has(prop)
+        ? `${v}px`
+        : v;
+  }
+  return out;
+}
+
 export function toCssText(style: StyleObject): string {
   const parts: string[] = [];
   for (const [prop, raw] of Object.entries(style)) {
