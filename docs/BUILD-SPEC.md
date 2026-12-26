@@ -2,7 +2,7 @@
 
 > **Status:** draft for refinement — first transcribed from scan photos in `raw/` (2026-12-16); gaps filled from `src/` and `tests/` (2026-12-25).  
 > **Reference rule:** where the scans were incomplete or stale, the values here describe the current code. The commit the scans named as authoritative (`a2bad1b`) is not in this repository.  
-> **Not yet specified here:** the `widgets`, `headless`, `vue`, `solid` and `peers` entry points (see `docs/architecture/`).  
+> **Other entry points** (`widgets`, `headless`, `vue`, `solid`, `peers`) are specified in §17.  
 > **Section 14** puzzle pieces are implemented (`puzzleMask`, `shape: "puzzle"`, React/Chakra `PuzzlePiece`). The mask and `PuzzlePiece` share one bezier outline whose body is inset `PUZZLE_INSET` (19%) on every side.
 
 This is a single rebuild contract for **framekit**: a framework-agnostic shape + surface styling engine for front-end cards, chips, badges, tickets, coupons, breadcrumbs, panels, dividers, and other framed visuals — with React and Chakra UI v3 adapters, brand themes, a live gallery, and a starter-pack scaffolder.
@@ -351,6 +351,10 @@ Unknown names replaced by defaults — caller input never reaches the class list
 - Values matching `/[;{}<>\\\n\r\f]|\/\*/` throw `TypeError`. Quotes allowed (font names).
 - Docs must tell callers to **HTML-escape** the result before putting it in a `style="…"` attribute.
 
+### 7.5 `toUnitStyle(style) → Record<string, string | number>`
+
+Drops `undefined`; appends `px` to non-zero numbers except custom and UNITLESS properties. For bindings that don't add units themselves (Vue, Solid).
+
 ---
 
 ## 8. Dividers (`src/core/divider.ts`)
@@ -698,10 +702,57 @@ Real jigsaw outlines, implemented in `src/core/puzzle.ts` (path generator) and `
 
 ---
 
+## 17. Other entry points
+
+All five build as ESM + CJS + types, with no runtime dependencies and no `"use client"` banner.
+
+### 17.1 `framekit/widgets`
+
+StyleObject factories only (`src/widgets/styles.ts`), built on `frameStyles` with defaults `rounded` / `outline` / `neutral` / `none` / padding `sm`; caller `FrameOptions` override the preset.
+
+- Framed: `buttonStyles` and `iconButtonStyles` (`size: "sm"|"md"|"lg"`), `badgeStyles`, `avatarStyles`, `progressTrackStyles`, `progressFillStyles(pct)` (clamped 0–100), `skeletonStyles`, `alertStyles` (`kind`, default `info`), `inputStyles`, `textAreaStyles`, `selectStyles`, `metricCardStyles`, `tabStyles(active)`, `dialogPanelStyles`, `drawerPanelStyles(side)`, `popoverPanelStyles`, `emptyStateStyles`, `statusDotStyles(tone)`, `productCardStyles`, `calloutStyles`, `codeBlockStyles`, `kbdStyles`, `spinnerStyles` (needs `fk-spin` from `styles.css`), `switchTrackStyles(on)`, `stepStyles("done"|"current"|"todo")`.
+- Layout and text: `formFieldStyles`, `labelStyles`, `hintStyles`, `errorStyles`, `tableStyles`, `thStyles`, `tdStyles`, `tabsListStyles`, `breadcrumbStyles`, `timelineItemStyles`, `moneyStyles`, `sparkBarStyles(pct, tone)`, `switchThumbStyles(on)`, `logLineStyles`, `stepperStyles`.
+- `widgetCatalog` lists the component names; `framekit/react` provides the components.
+
+**Known limitation:** several text, rule and track colours are fixed light-theme hex values, so they don't follow the tone or a dark theme. `sparkBarStyles` colours from `--fk-focus-ring`, not its `tone` argument.
+
+### 17.2 `framekit/headless`
+
+Framework-free prop bags (roles, ARIA, handlers); no DOM access.
+
+- `createControllableState({ value?, defaultValue?, onChange?, fallback })` → `{ get, set, isControlled }`; `set` ignores equal values (`Object.is`).
+- `getDialogProps({ open, titleId, onOpenChange?, describedById?, contentId? })` → `trigger`, `backdrop`, `content`, `title`, `closeButton`. `onOpenChange` receives `{ open, reason }`; Escape, backdrop, trigger and close button have their own reason. Content id defaults to `<titleId>-content`.
+- `getFocusTrapIndex(event, currentIndex, count)` → wrap target for Tab / Shift+Tab, else `null`. Custom overlays call it themselves; the prop bags don't trap focus.
+- `getTabsProps({ value, items, onValueChange?, idBase?, orientation?, activationMode?, onFocusTab? })` → `tablist`, `getTab(id)`, `getTabPanel(id)`. Arrow keys follow orientation and wrap, Home/End jump, disabled tabs are skipped; `automatic` (default) selects on focus.
+- `getComboboxProps({ open, inputValue, highlightedId?, items?, idBase?, onInputChange?, onOpenChange?, onHighlightChange?, onSelect? })` → `input`, `listbox`, `getOption(id, selected?)`. Escape closes; with items, ArrowUp/Down (wrapping), Home, End and Enter navigate and select, skipping disabled items.
+
+`framekit/react` wraps these as `useControllableState`, `useDialog`, `useTabs`, `useCombobox`.
+
+### 17.3 `framekit/vue` and `framekit/solid`
+
+No framework import. Both re-export `frameStyles`, `frameClassName`, `dividerLineStyles`, `toCssText`, `themes`, `themeCssVars`, related types, all of widgets and all of headless. With `Fw` = `Vue` or `Solid`:
+
+- `toFwStyle(style)` = `toUnitStyle(style)`; `toFwCssText(style)` = `toCssText(style)`.
+- `toFwFrameAttrs(options?, palette?)` → `{ class, style }`.
+- `toFwThemeAttrs(theme)` → `{ class: "fk-theme fk-theme-<name>", style }` with theme variables, canvas background, ink colour, sans font.
+- `toFwDividerAttrs(options?, palette?)` → `{ role: "separator", "aria-orientation", class: "fk-divider", style }`.
+
+### 17.4 `framekit/peers`
+
+Plain-data bridges; no peer is imported.
+
+- `framekitThemeToLumagrid(theme)` → `{ name, background, surface, text, mutedText, border, primary, success, warning, danger, fonts, tones }`; missing semantic tones fall back to primary, then neutral.
+- `framekitTableStyles(theme?)` → StyleObjects `table`, `thead`, `th`, `tbody`, `tr`, `td`, `empty`, `headerButton`, `sortIndicator`.
+- Descriptors: `LUMAGRID_PEER`, `TANSTACK_TABLE_PEER`, `ARK_UI_PEERS` (`react`, `vue`, `solid`).
+
+**Tests:** `tests/widgets.test.ts`, `tests/headless.test.ts`, `tests/adapters-peers.test.ts`.
+
+---
+
 ## Open items
 
 - §11 **TBD** entries.
-- `widgets`, `headless`, `vue`, `solid`, `peers` contracts are not in this spec.
+- §17.1 widget colours that ignore tone and theme.
 - npm name: `framekit` on the public registry belongs to an unrelated project (OPEN-QUESTIONS Q22).
 
 ---
