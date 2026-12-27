@@ -57,9 +57,9 @@ npm run check      # typecheck + tests + build
 Use in an app (after `npm run build`, or install from git / npm when published):
 
 ```ts
-import { frameStyles, toCssText } from "framekit";
-import { Button, Card, ThemeRoot, themes } from "framekit/react";
-import "framekit/styles.css";
+import { frameStyles, toCssText } from "@bsommers/framekit";
+import { Button, Card, ThemeRoot, themes } from "@bsommers/framekit/react";
+import "@bsommers/framekit/styles.css";
 
 const css = toCssText(frameStyles({ shape: "pill", variant: "solid", tone: "primary" }));
 ```
@@ -78,9 +78,9 @@ Local playground: `cd examples/playground && npm install && npm run dev` → htt
 
 - **Surfaces** — 17 shapes, 15 variants, 9 elevations, built-in tones, CSS-safe `StyleObject` / `toCssText`
 - **Widgets** — 39 catalogued components (forms, overlays, dashboard, commerce, ops, …) as StyleObject factories + React bindings
-- **Headless** — Zag/Ark-shaped dialog, tabs, combobox prop bags (`framekit/headless`)
-- **Adapters** — `framekit/react`, `framekit/vue`, `framekit/solid`, `framekit/chakra`
-- **Peers** — theme bridge to [lumagrid](https://github.com/bsommers/lumagrid) via `framekit/peers`
+- **Headless** — Zag/Ark-shaped dialog, tabs, combobox prop bags (`@bsommers/framekit/headless`)
+- **Adapters** — `@bsommers/framekit/react`, `@bsommers/framekit/vue`, `@bsommers/framekit/solid`, `@bsommers/framekit/chakra`
+- **Peers** — theme bridge to [lumagrid](https://github.com/bsommers/lumagrid) via `@bsommers/framekit/peers`
 - **Starter** — `create-app.sh` for react-ts / react-js / chakra-ts
 
 ---

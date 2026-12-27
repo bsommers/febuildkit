@@ -78,7 +78,7 @@ describe("create-app.sh", () => {
       expect(existsSync(join(dir, "vendor"))).toBe(false);
       const pkg = JSON.parse(readFileSync(join(dir, "package.json"), "utf8"));
       expect(pkg.name).toBe("my_app");
-      expect(pkg.dependencies.framekit).toMatch(/^file:/);
+      expect(pkg.dependencies["@bsommers/framekit"]).toMatch(/^file:/);
       expect(readFileSync(join(dir, "src/theme.ts"), "utf8")).toContain("gisTheme");
       for (const f of walk(dir)) {
         expect(readFileSync(f, "utf8"), f).not.toMatch(/__[A-Z][A-Z_]*__/);

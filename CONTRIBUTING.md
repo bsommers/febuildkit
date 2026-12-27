@@ -18,7 +18,7 @@ Thanks for helping. framekit is specified by [docs/BUILD-SPEC.md](docs/BUILD-SPE
 - Every caller value interpolated into CSS must pass `assertSafeCssValue` / `toLength`; every name lookup uses `hasOwn`.
 - Core stays framework-free with no runtime dependencies.
 - Only public sample themes (`gis`) and built-in tones belong in this repo. Do not add proprietary brand names, fonts or colours.
-- Prefer published `framekit/*` subpaths in examples; never teach deep `src/` imports for apps.
+- Prefer published `@bsommers/framekit/*` subpaths in examples; never teach deep `src/` imports for apps.
 
 ## Docs map
 

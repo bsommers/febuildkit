@@ -17,7 +17,7 @@ import {
   type VariantName,
   PuzzlePiece,
   type PuzzleEdges,
-} from "framekit/react";
+} from "@bsommers/framekit/react";
 import { PuzzleBoard } from "../../puzzle/puzzle-board";
 import {
   SITE_SKINS,

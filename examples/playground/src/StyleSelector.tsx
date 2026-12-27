@@ -1,4 +1,4 @@
-import { isLightTheme, themeNames, themeSkins, type ThemeName } from "framekit/react";
+import { isLightTheme, themeNames, themeSkins, type ThemeName } from "@bsommers/framekit/react";
 
 type Option<T extends string> = {
   id: T;

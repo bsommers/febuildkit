@@ -4,7 +4,7 @@
 | --- | --- |
 | [`playground/`](./playground/) | Vite gallery (live + static → `docs/gallery/`) |
 | [`vanilla/`](./vanilla/) | Framework-free `frameStyles` demo |
-| [`puzzle/`](./puzzle/) | Interlocking puzzle board (`framekit/react`); see [docs](../docs/examples/puzzle.md) |
+| [`puzzle/`](./puzzle/) | Interlocking puzzle board (`@bsommers/framekit/react`); see [docs](../docs/examples/puzzle.md) |
 | Starter templates | Prefer `bash scripts/create-app.sh` (`starter/react-ts`, `react-js`, `chakra-ts`) |
 
 ## Style selector

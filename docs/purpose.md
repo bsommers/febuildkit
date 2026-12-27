@@ -47,7 +47,7 @@ Other repos and product apps build **on top** of published subpaths; they do not
 | App frontend engineers | `npm` / git dependency | Drop-in surfaces & widgets in new or existing apps |
 | Design-system owners | Tokens + themes | One look API across frameworks |
 | Kit maintainers / contributors | This repo | Extend core/widgets without breaking adapters |
-| Peer libraries (e.g. lumagrid) | `framekit/peers` theme bridge | Shared tokens without coupling renderers |
+| Peer libraries (e.g. lumagrid) | `@bsommers/framekit/peers` theme bridge | Shared tokens without coupling renderers |
 | Agents / automation | Docs + BUILD-SPEC | Deterministic extension rules |
 
 ## Success criteria
@@ -57,7 +57,7 @@ Other repos and product apps build **on top** of published subpaths; they do not
 - [x] Starter `create-app.sh` scaffolds react-ts / react-js / chakra-ts  
 - [x] Lumagrid theme bridge without importing lumagrid  
 - [ ] Browser-verified MWG checks for dialog / reduced-motion (ongoing)  
-- [ ] `framekit/testing` conformance kit (planned)  
+- [ ] `@bsommers/framekit/testing` conformance kit (planned)  
 - [ ] Published npm consumers beyond git/link  
 
 ## Threat model (CSS injection)

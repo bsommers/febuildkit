@@ -10,7 +10,7 @@
     "verify": "bash scripts/verify.sh --quick"
   },
   "dependencies": {
-    "framekit": "__FRAMEKIT_SPEC__",
+    "@bsommers/framekit": "__FRAMEKIT_SPEC__",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
   },

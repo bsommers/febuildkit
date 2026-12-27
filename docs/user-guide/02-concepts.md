@@ -7,7 +7,7 @@
 A flat map of camelCase CSS properties plus `--fk-*` custom properties. Produced by `frameStyles` and every `*Styles()` widget helper. Compatible with React `style`, Vue `:style`, Solid `style`, and Emotion.
 
 ```ts
-import type { StyleObject } from "framekit";
+import type { StyleObject } from "@bsommers/framekit";
 ```
 
 `toCssText(style)` serializes for plain CSS / SSR attributes (HTML-escape first).
@@ -44,7 +44,7 @@ A `FramekitTheme` carries canvas/panel colors, fonts, tone palette, optional def
 
 ## Widget catalog
 
-`widgetCatalog` lists public widget names (39). React components under `framekit/react` share those names. StyleObject factories live under `framekit/widgets` (e.g. `buttonStyles`).
+`widgetCatalog` lists public widget names (39). React components under `@bsommers/framekit/react` share those names. StyleObject factories live under `@bsommers/framekit/widgets` (e.g. `buttonStyles`).
 
 ## Headless vs components
 
@@ -54,4 +54,4 @@ A `FramekitTheme` carries canvas/panel colors, fonts, tone palette, optional def
 
 ## Peers
 
-Charts and heavy grids are **not** framekit. Share look via `framekit/peers` → lumagrid, and style TanStack cells with widget StyleObjects.
+Charts and heavy grids are **not** framekit. Share look via `@bsommers/framekit/peers` → lumagrid, and style TanStack cells with widget StyleObjects.

@@ -12,7 +12,7 @@ This guide is for engineers who **build and extend** framekit itself, or who own
 | A reusable control’s chrome | `src/widgets/styles.ts` | Duplicate CSS in every app |
 | ARIA / open state / Escape | `src/headless` (or Ark in the app) | Reimplement focus traps ad hoc per screen |
 | JSX / hooks | `src/react` | Import React from core |
-| Charts | lumagrid + `framekit/peers` | Add D3 to this package |
+| Charts | lumagrid + `@bsommers/framekit/peers` | Add D3 to this package |
 | Data grid behavior | TanStack Table + framekit styles | Rebuild Syncfusion |
 
 ```
@@ -73,7 +73,7 @@ Prefer `create-app.sh` so ThemeRoot, styles.css, and verify scripts land consist
 ### Brownfield
 
 1. Add dependency (`file:` / git / npm).  
-2. Import `framekit/styles.css` once.  
+2. Import `@bsommers/framekit/styles.css` once.  
 3. Introduce `ThemeRoot` at the shell (optional).  
 4. Replace leaf components first (Button, Badge, Card)—not page layouts.  
 5. Keep existing CSS modules/Tailwind for layout; framekit owns **surfaces**.  
@@ -84,8 +84,8 @@ See [user-guide/04-existing-applications.md](user-guide/04-existing-applications
 ### Design-system hosts
 
 - Export tokens via `themeCssVars` / `FramekitTheme`.  
-- Prefer `framekit/widgets` in non-React hosts.  
-- Publish **your** domain pack as a separate package that depends on `framekit`, rather than forking this repo.
+- Prefer `@bsommers/framekit/widgets` in non-React hosts.  
+- Publish **your** domain pack as a separate package that depends on `@bsommers/framekit`, rather than forking this repo.
 
 ## Quality bars
 
@@ -113,12 +113,12 @@ When you touch overlays or motion:
 Anything in `package.json` `exports`. Prefer:
 
 ```ts
-import { … } from "framekit";
-import { … } from "framekit/react";
-import { … } from "framekit/widgets";
+import { … } from "@bsommers/framekit";
+import { … } from "@bsommers/framekit/react";
+import { … } from "@bsommers/framekit/widgets";
 ```
 
-Deep imports into `framekit/dist/...` or repo `src/` from apps are unsupported.
+Deep imports into `@bsommers/framekit/dist/...` or repo `src/` from apps are unsupported.
 
 ## Related chapters
 

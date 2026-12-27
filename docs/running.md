@@ -8,7 +8,7 @@ How to install, which entry points exist, peers, engines, and scripts. For task 
 
 | Field | Value |
 | --- | --- |
-| npm name | `framekit` |
+| npm name | `@bsommers/framekit` |
 | GitHub | `bsommers/febuildkit` |
 | `type` | `module` |
 | License | MIT |
@@ -25,7 +25,7 @@ How to install, which entry points exist, peers, engines, and scripts. For task 
 npm run build
 
 # In your app package.json
-"framekit": "file:../febuildkit"
+"@bsommers/framekit": "file:../febuildkit"
 # or use create-app --framekit link
 ```
 
@@ -53,28 +53,28 @@ Each JS entry exposes ESM (`.js` + `.d.ts`) and CJS (`.cjs` + `.d.cts`).
 
 | Subpath | Source | Use when |
 | --- | --- | --- |
-| `framekit` | `src/core` | Core engine only (any framework / Node) |
-| `framekit/widgets` | `src/widgets` | StyleObject factories without React |
-| `framekit/headless` | `src/headless` | Dialog/tabs/combobox prop bags |
-| `framekit/react` | `src/react` | React components + hooks (re-exports core) |
-| `framekit/vue` | `src/vue` | `toVueStyle` + widgets + headless |
-| `framekit/solid` | `src/solid` | `toSolidStyle` + widgets + headless |
-| `framekit/chakra` | `src/chakra` | Chakra v3 recipe / theme bridge |
-| `framekit/peers` | `src/peers` | `framekitThemeToLumagrid` |
-| `framekit/studio` | `src/studio` | Optional music studio widgets (React): player, waveform, meters, lyrics |
-| `framekit/studio-visualizers` | `src/studio/visualizers.ts` | Canvas visualizers; load with `import()` |
-| `framekit/studio.css` | `src/studio/studio.css` | Styles for the studio widgets |
-| `framekit/styles.css` | `src/styles.css` | Hover / focus / spinner keyframes |
-| `framekit/package.json` | — | Conditional exports resolution |
+| `@bsommers/framekit` | `src/core` | Core engine only (any framework / Node) |
+| `@bsommers/framekit/widgets` | `src/widgets` | StyleObject factories without React |
+| `@bsommers/framekit/headless` | `src/headless` | Dialog/tabs/combobox prop bags |
+| `@bsommers/framekit/react` | `src/react` | React components + hooks (re-exports core) |
+| `@bsommers/framekit/vue` | `src/vue` | `toVueStyle` + widgets + headless |
+| `@bsommers/framekit/solid` | `src/solid` | `toSolidStyle` + widgets + headless |
+| `@bsommers/framekit/chakra` | `src/chakra` | Chakra v3 recipe / theme bridge |
+| `@bsommers/framekit/peers` | `src/peers` | `framekitThemeToLumagrid` |
+| `@bsommers/framekit/studio` | `src/studio` | Optional music studio widgets (React): player, waveform, meters, lyrics |
+| `@bsommers/framekit/studio-visualizers` | `src/studio/visualizers.ts` | Canvas visualizers; load with `import()` |
+| `@bsommers/framekit/studio.css` | `src/studio/studio.css` | Styles for the studio widgets |
+| `@bsommers/framekit/styles.css` | `src/styles.css` | Hover / focus / spinner keyframes |
+| `@bsommers/framekit/package.json` | — | Conditional exports resolution |
 
 ```ts
-import { frameStyles, themes } from "framekit";
-import { buttonStyles } from "framekit/widgets";
-import { getDialogProps } from "framekit/headless";
-import { Button, useDialog } from "framekit/react";
-import { toVueStyle } from "framekit/vue";
-import { framekitThemeToLumagrid } from "framekit/peers";
-import "framekit/styles.css";
+import { frameStyles, themes } from "@bsommers/framekit";
+import { buttonStyles } from "@bsommers/framekit/widgets";
+import { getDialogProps } from "@bsommers/framekit/headless";
+import { Button, useDialog } from "@bsommers/framekit/react";
+import { toVueStyle } from "@bsommers/framekit/vue";
+import { framekitThemeToLumagrid } from "@bsommers/framekit/peers";
+import "@bsommers/framekit/styles.css";
 ```
 
 ## Node & scripts

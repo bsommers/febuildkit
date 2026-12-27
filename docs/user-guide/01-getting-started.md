@@ -20,8 +20,8 @@ npm install github:bsommers/febuildkit#main
 ```
 
 ```ts
-import { Card, Button } from "framekit/react";
-import "framekit/styles.css";
+import { Card, Button } from "@bsommers/framekit/react";
+import "@bsommers/framekit/styles.css";
 ```
 
 ## Verify the kit itself

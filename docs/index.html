@@ -174,7 +174,7 @@
             <strong>Core StyleObject</strong>
             <button class="btn btn-ghost" type="button" data-copy="#ex-core">Copy</button>
           </div>
-          <pre id="ex-core">import { frameStyles, toCssText } from "framekit";
+          <pre id="ex-core">import { frameStyles, toCssText } from "@bsommers/framekit";
 const css = toCssText(frameStyles({ shape: "pill", variant: "solid", tone: "primary" }));</pre>
         </div>
 
@@ -183,8 +183,8 @@ const css = toCssText(frameStyles({ shape: "pill", variant: "solid", tone: "prim
             <strong>React widgets</strong>
             <button class="btn btn-ghost" type="button" data-copy="#ex-react">Copy</button>
           </div>
-          <pre id="ex-react">import { ThemeRoot, themes, Button, MetricCard } from "framekit/react";
-import "framekit/styles.css";
+          <pre id="ex-react">import { ThemeRoot, themes, Button, MetricCard } from "@bsommers/framekit/react";
+import "@bsommers/framekit/styles.css";
 
 &lt;ThemeRoot theme={themes.gis}&gt;
   &lt;Button tone="primary"&gt;Save&lt;/Button&gt;
@@ -206,7 +206,7 @@ import "framekit/styles.css";
             <strong>Vue StyleObject binding</strong>
             <button class="btn btn-ghost" type="button" data-copy="#ex-vue">Copy</button>
           </div>
-          <pre id="ex-vue">import { buttonStyles, toVueStyle, getDialogProps } from "framekit/vue";
+          <pre id="ex-vue">import { buttonStyles, toVueStyle, getDialogProps } from "@bsommers/framekit/vue";
 const style = toVueStyle(buttonStyles({ tone: "primary" }));</pre>
         </div>
 
@@ -215,8 +215,8 @@ const style = toVueStyle(buttonStyles({ tone: "primary" }));</pre>
             <strong>Lumagrid theme bridge</strong>
             <button class="btn btn-ghost" type="button" data-copy="#ex-peers">Copy</button>
           </div>
-          <pre id="ex-peers">import { themes } from "framekit";
-import { framekitThemeToLumagrid } from "framekit/peers";
+          <pre id="ex-peers">import { themes } from "@bsommers/framekit";
+import { framekitThemeToLumagrid } from "@bsommers/framekit/peers";
 const lg = framekitThemeToLumagrid(themes.gis);</pre>
         </div>
       </section>

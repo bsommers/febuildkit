@@ -13,8 +13,8 @@ import {
   Divider,
   Button,
   themes,
-} from "framekit/react";
-import "framekit/styles.css";
+} from "@bsommers/framekit/react";
+import "@bsommers/framekit/styles.css";
 
 export function App() {
   return (
@@ -40,7 +40,7 @@ Notes from the spec:
 
 - `Frame` is polymorphic (`as="a"` keeps `href`), forwards refs, and merges `className`/`style` (user style wins).
 - Provider `defaults` and `tones` merge with parents; props win over provider defaults.
-- `framekit/react` re-exports all of core.
+- `@bsommers/framekit/react` re-exports all of core.
 - `ConfidentialityBanner` renders only if the theme sets `confidentialityText` (`gis` does not).
 
 Back: [walkthroughs](README.md).

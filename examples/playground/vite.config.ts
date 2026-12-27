@@ -11,15 +11,15 @@ export default defineConfig({
   resolve: {
     alias: [
       {
-        find: "framekit/styles.css",
+        find: "@bsommers/framekit/styles.css",
         replacement: resolve(root, "src/styles.css"),
       },
       {
-        find: "framekit/react",
+        find: "@bsommers/framekit/react",
         replacement: resolve(root, "src/react/index.ts"),
       },
       {
-        find: /^framekit$/,
+        find: /^@bsommers\/framekit$/,
         replacement: resolve(root, "src/core/index.ts"),
       },
     ],

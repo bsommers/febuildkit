@@ -26,7 +26,7 @@ bash scripts/create-app.sh ../my-app \
 
 ## What you get
 
-- App shell importing `framekit/styles.css`
+- App shell importing `@bsommers/framekit/styles.css`
 - Sample cards / chips / divider
 - Optional `ThemeRoot` + `ConfidentialityBanner` when `--theme gis`
 - Smoke + unit tests and `scripts/verify.sh` (tiered)
@@ -56,7 +56,7 @@ Keep **layout** (grids, stacks) in the app. Keep **surfaces** (cards, chips, dia
 
 ## Adding product widgets
 
-Prefer composing `framekit/react` in `src/components/` first. Promote to the kit only when two+ apps need the same control — then follow [05-building-widgets.md](05-building-widgets.md).
+Prefer composing `@bsommers/framekit/react` in `src/components/` first. Promote to the kit only when two+ apps need the same control — then follow [05-building-widgets.md](05-building-widgets.md).
 
 ## Next
 

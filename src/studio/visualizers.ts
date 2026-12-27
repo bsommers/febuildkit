@@ -1,6 +1,6 @@
 /**
- * Canvas visualizers, published as `framekit/studio-visualizers` so apps can load them on demand:
- * `const { visualizers } = await import("framekit/studio-visualizers")`.
+ * Canvas visualizers, published as `@bsommers/framekit/studio-visualizers` so apps can load them on demand:
+ * `const { visualizers } = await import("@bsommers/framekit/studio-visualizers")`.
  */
 import { bandLevels } from "./engine.js";
 

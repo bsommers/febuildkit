@@ -25,7 +25,7 @@
 | Q19 | License contact | SECURITY email? | GitHub private vulnerability reporting only (no email) | Ops |
 | Q20 | CI badge | Workflow missing | Add minimal `ci.yml` (node 24, npm ci, npm run check) | README badge |
 | Q21 | Local folder name | `frontend_buildkit` vs `febuildkit`? | Leave local path; GitHub is `febuildkit` | Cosmetic |
-| Q22 | npm name | Stay `framekit`? | **TBD** — code still uses `framekit`, but that name on npm belongs to an unrelated project (checked 2026-12-25) | Publishing under this name |
+| Q22 | npm name | Stay `framekit`? | **Decided 2026-12-27:** `@bsommers/framekit` (the unscoped name on npm belongs to an unrelated project). Product name, `[framekit]` log prefix and `--framekit` flag unchanged | Imports |
 | Q23 | Puzzle §14 | Ship in v1? | **Yes** — shipped; layout reserve of `k` left to consumer | Scope |
 | Q24 | Dark mode tones | Built-in dark palette? | No — caller supplies (non-goal) | — |
 | Q25 | `verify.sh` flags | Meaning of `--only` / `--match` / `--failed` (named by the source, never defined)? | `--only` narrows selected tiers; `--match` filters test names; `--failed` reruns last failures | Starter CI usage |
@@ -41,4 +41,4 @@
 - 2026-12-16: Autonomous continue — all rows above assumed; implementation proceeds.
 - 2026-12-16: **Frameworks besides React** → Vue 3 + Solid next (Ark path); vanilla already; Svelte/WC later. See `docs/architecture/STACK.md`.
 - 2026-12-16: **Besides Chakra** → tokens/StyleObject primary; headless+CSS vars default; Park/Panda optional; Chakra remains optional bridge only.
-- 2026-12-16: **lumagrid** → viz peer, not inlined; `framekit/peers` theme bridge + conformance lessons (plugin seams, downward imports, optional peers).
+- 2026-12-16: **lumagrid** → viz peer, not inlined; `@bsommers/framekit/peers` theme bridge + conformance lessons (plugin seams, downward imports, optional peers).

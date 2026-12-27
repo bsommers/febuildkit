@@ -10,11 +10,11 @@ No. It is a **surface + widget** kit with swappable adapters. You can use it alo
 
 ### Can I use it without React?
 
-Yes. `framekit` and `framekit/widgets` + `framekit/headless` need no React. Vue/Solid helpers are available; or use `toCssText`.
+Yes. `@bsommers/framekit` and `@bsommers/framekit/widgets` + `@bsommers/framekit/headless` need no React. Vue/Solid helpers are available; or use `toCssText`.
 
 ### Where do charts go?
 
-In [lumagrid](https://github.com/bsommers/lumagrid) or your existing chart library. Share tokens with `framekit/peers`.
+In [lumagrid](https://github.com/bsommers/lumagrid) or your existing chart library. Share tokens with `@bsommers/framekit/peers`.
 
 ### Why is dialog focus wrong?
 
@@ -24,16 +24,16 @@ Headless stubs handle Escape/ARIA but not focus trap. Use native `<dialog showMo
 
 ## Common errors
 
-### Vite: `ENOTDIR` resolving `framekit/styles.css`
+### Vite: `ENOTDIR` resolving `@bsommers/framekit/styles.css`
 
 Alias the CSS **file** before any package root alias:
 
 ```ts
-{ find: "framekit/styles.css", replacement: pathToStylesCss },
-{ find: "framekit", replacement: pathToDistOrSrc },
+{ find: "@bsommers/framekit/styles.css", replacement: pathToStylesCss },
+{ find: "@bsommers/framekit", replacement: pathToDistOrSrc },
 ```
 
-### Module not found `framekit/react`
+### Module not found `@bsommers/framekit/react`
 
 Build the kit (`npm run build`) or install a package that includes `dist/`. Check `package.json` `exports`.
 
@@ -55,7 +55,7 @@ Don’t set `type="button"` and also spread a headless bag that includes `type`.
 
 ### Spinner ignores reduced motion
 
-Ensure `framekit/styles.css` is loaded — it disables `fk-spin` under `prefers-reduced-motion: reduce`.
+Ensure `@bsommers/framekit/styles.css` is loaded — it disables `fk-spin` under `prefers-reduced-motion: reduce`.
 
 ### Starter tests fail on leftover `__TOKEN__`
 

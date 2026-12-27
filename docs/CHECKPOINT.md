@@ -1,21 +1,18 @@
-# Checkpoint — febuildkit / framekit
+# Checkpoint — febuildkit
 
-**Updated:** 2026-12-26 (open items finished except two user decisions)
-
-## Goal (user, verbatim)
-"Keep going on all the work, the mergers and such. Only slap if you need to ask me something. and need my decision."
+**Updated:** 2026-12-27 (renamed to `@bsommers/framekit`; no open decisions)
 
 ## State
-- `main` pushed to `origin/main` (see `git log -6`). No open PRs, issues or other branches.
+- `main` pushed to `origin/main` (see `git log -5`). No open PRs or other branches.
+- `d2b4eec` (music studio widgets, `framekit/studio`) came from another session.
 - Untracked `graphify-out/` (not created by this task; leave it).
-- Done: jsdom 31 + starter vitest 5 (audit clean); starter `verify.sh` flags; fixed missing `useCombobox` export and missing px units in `toVueStyle`/`toSolidStyle`; BUILD-SPEC §17 for widgets/headless/vue/solid/peers.
-- Verified: `npm run check` exit 0 (175 tests); starter templates scaffold, verify and build.
+- Verified after rename: `npm run check` 193/193; site and playground build; all three starter templates scaffold, verify, build.
 
-## Needs the user
-1. npm name: `framekit` on npm is unrelated (OPEN-QUESTIONS Q22). Suggested `@bsommers/framekit`.
-2. Chakra real integration (palette vars, `useRecipe`): makes the adapter depend on Chakra at runtime.
+## User decisions (verbatim)
+- "IF OK: rename it to @bsommers/framekit, leave Chakra as is" (2026-12-27).
 
-## Possible follow-up
+## Open (nothing blocking)
+- Package is not published to npm.
 - Widget colours that ignore tone/theme (BUILD-SPEC §17.1).
 
 ## Resume

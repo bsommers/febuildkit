@@ -1,6 +1,6 @@
 /**
  * Framework-agnostic widget StyleObject factories.
- * Pair with React wrappers in `framekit/react` (`./widgets` re-exports)
+ * Pair with React wrappers in `@bsommers/framekit/react` (`./widgets` re-exports)
  * or apply via `toCssText` in Vue/Svelte/vanilla.
  */
 export * from "./types.js";

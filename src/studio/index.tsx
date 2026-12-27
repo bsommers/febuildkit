@@ -1,4 +1,4 @@
-/** Optional music studio widgets. Needs React; styles are in `framekit/studio.css`. */
+/** Optional music studio widgets. Needs React; styles are in `@bsommers/framekit/studio.css`. */
 import {
   useEffect,
   useRef,
@@ -256,7 +256,7 @@ export function LevelMeter({ tap, active }: { tap?: AudioTap; active: boolean })
   );
 }
 
-/** Canvas host for a visualizer from `framekit/studio-visualizers`. */
+/** Canvas host for a visualizer from `@bsommers/framekit/studio-visualizers`. */
 export function Visualizer({
   tap,
   active,

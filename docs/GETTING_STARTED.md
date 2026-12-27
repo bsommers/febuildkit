@@ -13,8 +13,8 @@ Optional peers (install only what you use):
 
 | Peer | When |
 | --- | --- |
-| `react` / `react-dom` ≥ 18 | `framekit/react` |
-| `@chakra-ui/react` ≥ 3, `@emotion/react` ≥ 11 | `framekit/chakra` |
+| `react` / `react-dom` ≥ 18 | `@bsommers/framekit/react` |
+| `@chakra-ui/react` ≥ 3, `@emotion/react` ≥ 11 | `@bsommers/framekit/chakra` |
 
 Vue / Solid adapters import **no** Vue/Solid runtime — only StyleObject + headless helpers. Use them from your app’s bundler.
 
@@ -42,7 +42,7 @@ npm run test:starter
 ## First run (core, no framework)
 
 ```ts
-import { frameStyles, toCssText, shapeNames } from "framekit";
+import { frameStyles, toCssText, shapeNames } from "@bsommers/framekit";
 
 console.log(shapeNames.length); // 17
 console.log(toCssText(frameStyles({ shape: "pill", variant: "solid", tone: "primary" })));

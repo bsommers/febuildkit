@@ -7,7 +7,7 @@ Real jigsaw pieces. Each edge (`[top, right, bottom, left]`) is `"flat"`, a `"ta
 Source: [`examples/puzzle/puzzle-board.tsx`](../../examples/puzzle/puzzle-board.tsx) · Tests: `tests/puzzle-path.test.ts`, `tests/puzzle-example.test.ts` · Playground: the "Puzzle board" section.
 
 ```tsx
-import { PuzzleBoard, PuzzlePiece, puzzleBoardEdges, puzzlePiecePath } from "framekit/react";
+import { PuzzleBoard, PuzzlePiece, puzzleBoardEdges, puzzlePiecePath } from "@bsommers/framekit/react";
 
 // One piece: children are clipped to the jigsaw outline.
 <PuzzlePiece edges={["flat", "tab", "blank", "flat"]} tone="primary" size={120}>Ship</PuzzlePiece>

@@ -10,8 +10,8 @@
     "types": ["vite/client"],
     "baseUrl": ".",
     "paths": {
-      "framekit": ["../../src/core/index.ts"],
-      "framekit/react": ["../../src/react/index.ts"]
+      "@bsommers/framekit": ["../../src/core/index.ts"],
+      "@bsommers/framekit/react": ["../../src/react/index.ts"]
     }
   },
   "include": ["./**/*.ts", "./**/*.tsx"]

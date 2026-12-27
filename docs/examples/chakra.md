@@ -2,7 +2,7 @@
 
 [← Walkthroughs](README.md)
 
-Requires `@chakra-ui/react >= 3` and `@emotion/react >= 11`. Chakra is an optional **bridge** — tokens still live in framekit (`framekit/chakra`).
+Requires `@chakra-ui/react >= 3` and `@emotion/react >= 11`. Chakra is an optional **bridge** — tokens still live in framekit (`@bsommers/framekit/chakra`).
 
 Current behaviour (spec §11):
 
@@ -12,7 +12,7 @@ Current behaviour (spec §11):
 - Chakra colour-palette variables and `useRecipe` registration are **TBD**.
 
 ```tsx
-import { Card, Chip } from "framekit/chakra";
+import { Card, Chip } from "@bsommers/framekit/chakra";
 
 <Card><Chip tone="primary">New</Chip></Card>;
 ```

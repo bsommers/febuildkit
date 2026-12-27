@@ -7,10 +7,10 @@ Snippets follow the shipped APIs and [STACK.md](../architecture/STACK.md).
 | Guide | Host |
 | --- | --- |
 | [Vanilla StyleObject](vanilla.md) | No framework |
-| [React](react.md) | `framekit/react` |
-| [Vue](vue.md) | `framekit/vue` |
-| [Solid](solid.md) | `framekit/solid` |
-| [Chakra UI v3](chakra.md) | `framekit/chakra` |
+| [React](react.md) | `@bsommers/framekit/react` |
+| [Vue](vue.md) | `@bsommers/framekit/vue` |
+| [Solid](solid.md) | `@bsommers/framekit/solid` |
+| [Chakra UI v3](chakra.md) | `@bsommers/framekit/chakra` |
 | [Widgets](widgets.md) | Catalog + kitchen sink |
 | [Puzzle](puzzle.md) | Composable interlocking pieces |
 

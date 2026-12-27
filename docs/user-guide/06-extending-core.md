@@ -24,7 +24,7 @@ Clip/mask shapes cut borders and outer shadows — pair with fill variants (`sol
 ## Add a tone
 
 ```ts
-import { createTone } from "framekit";
+import { createTone } from "@bsommers/framekit";
 
 const tones = { brand: createTone("#0F766E") };
 ```
@@ -34,7 +34,7 @@ Built-in tones live in `src/core/tokens.ts`. Prefer app/theme-level tones for br
 ## Add / extend a theme
 
 ```ts
-import { themes, createTone, type FramekitTheme } from "framekit";
+import { themes, createTone, type FramekitTheme } from "@bsommers/framekit";
 
 export const acmeTheme: FramekitTheme = {
   ...themes.gis,

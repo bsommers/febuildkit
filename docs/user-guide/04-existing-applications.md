@@ -19,15 +19,15 @@ Ensure the kit is built (`npm run build` in febuildkit) when using `file:`.
 In the app entry (`main.tsx` / `_app.tsx`):
 
 ```ts
-import "framekit/styles.css";
+import "@bsommers/framekit/styles.css";
 ```
 
-If Vite aliases `framekit` to a folder, alias `framekit/styles.css` to the **file** first.
+If Vite aliases `@bsommers/framekit` to a folder, alias `@bsommers/framekit/styles.css` to the **file** first.
 
 ## 3. Optional theme shell
 
 ```tsx
-import { ThemeRoot, themes } from "framekit/react";
+import { ThemeRoot, themes } from "@bsommers/framekit/react";
 
 export function AppProviders({ children }: { children: React.ReactNode }) {
   return <ThemeRoot theme={themes.gis}>{children}</ThemeRoot>;
@@ -50,7 +50,7 @@ Or map your existing design tokens into `createTone` / a custom `FramekitTheme`.
 <button className="btn-primary">Save</button>
 
 // after
-import { Button } from "framekit/react";
+import { Button } from "@bsommers/framekit/react";
 <Button tone="primary">Save</Button>
 ```
 
@@ -59,14 +59,14 @@ import { Button } from "framekit/react";
 | Already using… | Strategy |
 | --- | --- |
 | Tailwind / CSS modules | Keep for layout/spacing; framekit for framed surfaces |
-| Chakra | Use `framekit/chakra` or ThemeRoot + Chakra side by side carefully |
-| Radix / Headless UI | Keep behavior; apply `*Styles()` from `framekit/widgets` on parts |
-| Recharts / Nivo | Keep; or adopt lumagrid + `framekit/peers` theme bridge |
+| Chakra | Use `@bsommers/framekit/chakra` or ThemeRoot + Chakra side by side carefully |
+| Radix / Headless UI | Keep behavior; apply `*Styles()` from `@bsommers/framekit/widgets` on parts |
+| Recharts / Nivo | Keep; or adopt lumagrid + `@bsommers/framekit/peers` theme bridge |
 | MUI | Optional later bridge; do not force a rewrite |
 
 ## 6. Next.js / SSR notes
 
-- `framekit/react` ships a `"use client"` banner — import interactive widgets from Client Components.  
+- `@bsommers/framekit/react` ships a `"use client"` banner — import interactive widgets from Client Components.  
 - Core / widgets StyleObjects are safe on the server (`toCssText`).  
 - Prefer passing StyleObjects into server-rendered HTML only after escaping.
 
@@ -75,7 +75,7 @@ import { Button } from "framekit/react";
 - [ ] CSS imported once  
 - [ ] Theme or tones decided  
 - [ ] At least one production screen uses framekit surfaces  
-- [ ] No deep imports into `framekit/src`  
+- [ ] No deep imports into `@bsommers/framekit/src`  
 - [ ] Charts/grids still on their peers  
 
 ## Next

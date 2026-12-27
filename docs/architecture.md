@@ -52,7 +52,7 @@ flowchart TB
 
 ## Component map
 
-### Core — `src/core/` → `framekit`
+### Core — `src/core/` → `@bsommers/framekit`
 
 **Responsibility:** Pure StyleObject construction, tokens, themes, CSS safety.  
 **Interfaces:** `frameStyles`, `toCssText`, `frameClassName`, `shapes` / `variants` / `elevations` / `tones`, `themes`, `puzzleMask`, divider helpers.  
@@ -71,18 +71,18 @@ flowchart TB
 | `puzzle.ts` | `puzzlePiecePath`, `puzzleMask`, `puzzleContentInsets`, `puzzleBoardEdges` |
 | `index.ts` | public exports |
 
-### Widgets — `src/widgets/` → `framekit/widgets`
+### Widgets — `src/widgets/` → `@bsommers/framekit/widgets`
 
 **Responsibility:** Domain StyleObject factories (`buttonStyles`, `dialogPanelStyles`, …) and `widgetCatalog` (39 names).  
 **Dependencies:** `../core` only.
 
-### Headless — `src/headless/` → `framekit/headless`
+### Headless — `src/headless/` → `@bsommers/framekit/headless`
 
 **Responsibility:** Framework-agnostic prop bags (`getDialogProps`, `getTabsProps`, `getComboboxProps`, `createControllableState`).  
 **Dependencies:** none (no React).  
 **Upgrade path:** [@ark-ui](https://ark-ui.com) in the consuming app — see [HEADLESS.md](architecture/HEADLESS.md).
 
-### React — `src/react/` → `framekit/react`
+### React — `src/react/` → `@bsommers/framekit/react`
 
 **Responsibility:** `FramekitProvider`, `Frame` / `Card` / `Chip` / `Divider` / `PuzzlePiece`, widget components, `useDialog` / `useTabs`. Re-exports core.  
 **Dependencies:** `react`, core, widgets, headless. Banner: `"use client"`.
@@ -91,11 +91,11 @@ flowchart TB
 
 **Responsibility:** Re-export widgets + headless + `toVueStyle` / `toSolidStyle`. No Vue/Solid imports in the package (keeps peers optional).
 
-### Chakra — `src/chakra/` → `framekit/chakra`
+### Chakra — `src/chakra/` → `@bsommers/framekit/chakra`
 
 **Responsibility:** `fkFrame` recipe, theme bridge, thin components. Optional peers `@chakra-ui/react`, `@emotion/react`.
 
-### Peers — `src/peers/` → `framekit/peers`
+### Peers — `src/peers/` → `@bsommers/framekit/peers`
 
 **Responsibility:** `framekitThemeToLumagrid(theme)` — map tokens into a lumagrid-shaped bag without depending on lumagrid. See [PEERS.md](architecture/PEERS.md).
 
@@ -187,7 +187,7 @@ Variants write only `--fk-variant-shadow`; elevations only `--fk-elevation-shado
 | Core CSS values | Must pass `assertSafeCssValue` / `toLength` |
 | Name maps | `hasOwn` only; never `obj[name]` on prototypes |
 | `toCssText` in HTML attributes | Caller HTML-escapes |
-| Published surface | Prefer `framekit/*` subpaths; no deep `src/` imports from consumers |
+| Published surface | Prefer `@bsommers/framekit/*` subpaths; no deep `src/` imports from consumers |
 
 ---
 

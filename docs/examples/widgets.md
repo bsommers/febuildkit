@@ -2,11 +2,11 @@
 
 [← Walkthroughs](README.md)
 
-Framework-agnostic StyleObject factories live in `framekit/widgets`. React components are re-exported from `framekit/react`.
+Framework-agnostic StyleObject factories live in `@bsommers/framekit/widgets`. React components are re-exported from `@bsommers/framekit/react`.
 
 ```ts
-import { buttonStyles, widgetCatalog, toCssText } from "framekit/widgets";
-import { Button, MetricCard, Dialog, Drawer, WidgetKitchenSink } from "framekit/react";
+import { buttonStyles, widgetCatalog, toCssText } from "@bsommers/framekit/widgets";
+import { Button, MetricCard, Dialog, Drawer, WidgetKitchenSink } from "@bsommers/framekit/react";
 ```
 
 ## Catalog (39)
@@ -20,7 +20,7 @@ Primitives · forms · feedback · navigation · data/dashboard · overlays · c
 ## Kitchen sink
 
 ```tsx
-import { WidgetKitchenSink } from "framekit/react";
+import { WidgetKitchenSink } from "@bsommers/framekit/react";
 <WidgetKitchenSink />
 ```
 

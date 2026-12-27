@@ -29,7 +29,7 @@ No runtime CSS-in-JS engine; no layout primitives; no animation library; no dark
 ## Key Decisions
 | Decision | Rationale | Status |
 | --- | --- | --- |
-| Package name `framekit` | spec §1 | Fixed |
+| Package name `@bsommers/framekit` | spec §1 | Fixed |
 | `private: true` initially | spec marks publish posture "refine" | [ASSUMPTION] keep private until release gate |
 | Puzzle pieces (§14) optional/later | not in current repo | Deferred (Phase 8) |
 | Test runner vitest (jsdom), bundler tsup | spec §1, §12 | Fixed |

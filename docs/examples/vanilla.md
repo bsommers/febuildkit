@@ -5,7 +5,7 @@
 Core-only usage — no React.
 
 ```ts
-import { frameStyles, frameClassName, toCssText, dividerLineStyles } from "framekit";
+import { frameStyles, frameClassName, toCssText, dividerLineStyles } from "@bsommers/framekit";
 
 const el = document.createElement("div");
 Object.assign(el.style, frameStyles({ shape: "rounded", variant: "brutal", elevation: "lg" }));

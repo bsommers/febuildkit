@@ -2,7 +2,7 @@ import {
   PuzzleBoard as KitPuzzleBoard,
   puzzleBoardEdges,
   type PuzzleEdges,
-} from "framekit/react";
+} from "@bsommers/framekit/react";
 
 /**
  * Edges for the piece at (row, col) of a rows x cols board, order

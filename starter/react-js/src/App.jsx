@@ -1,4 +1,4 @@
-import { Card, Chip, Divider, ThemeRoot, ConfidentialityBanner } from "framekit/react";
+import { Card, Chip, Divider, ThemeRoot, ConfidentialityBanner } from "@bsommers/framekit/react";
 import { theme } from "./theme";
 
 const features = [

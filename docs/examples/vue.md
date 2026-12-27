@@ -2,7 +2,7 @@
 
 ```vue
 <script setup lang="ts">
-import { buttonStyles, toVueStyle, getDialogProps } from "framekit/vue";
+import { buttonStyles, toVueStyle, getDialogProps } from "@bsommers/framekit/vue";
 import { ref, computed } from "vue";
 
 const open = ref(false);

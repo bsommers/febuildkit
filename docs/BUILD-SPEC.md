@@ -35,20 +35,20 @@ Each section is the contract (names, types, values, behaviour) plus the acceptan
 
 **package.json**
 
-- `name`: `"framekit"`
+- `name`: `"@bsommers/framekit"`
 - `type`: `"module"`
 - `private`: omitted (`publishConfig.access = "public"`)
 - `sideEffects`: `["**/*.css"]`
 
 ```
-src/core/          framework-free engine          → "framekit"
+src/core/          framework-free engine          → "@bsommers/framekit"
   types.ts tokens.ts shapes.ts variants.ts
   frame.ts divider.ts puzzle.ts themes.ts css.ts index.ts
-src/react/         React bindings ("use client")  → "framekit/react"
+src/react/         React bindings ("use client")  → "@bsommers/framekit/react"
   components.tsx context.tsx index.ts
-src/chakra/        Chakra v3 bindings ("use client") → "framekit/chakra"
+src/chakra/        Chakra v3 bindings ("use client") → "@bsommers/framekit/chakra"
   recipe.ts theme.ts components.tsx index.ts
-src/styles.css     optional hover/focus CSS       → "framekit/styles.css"
+src/styles.css     optional hover/focus CSS       → "@bsommers/framekit/styles.css"
 tests/             vitest (jsdom)
 examples/          react-ts, react-js, chakra, vanilla, playground (Vite gallery)
 starter/           starter-pack templates + common repo files
@@ -465,7 +465,7 @@ Also enforced: per tone `border/surface` ≥ 3, and the `success` / `warning` / 
 
 ---
 
-## 10. React adapter (`framekit/react`)
+## 10. React adapter (`@bsommers/framekit/react`)
 
 ### 10.1 Context (`context.tsx`)
 
@@ -531,7 +531,7 @@ interface FramekitContextValue {
 
 ---
 
-## 11. Chakra adapter (`framekit/chakra`)
+## 11. Chakra adapter (`@bsommers/framekit/chakra`)
 
 A thin bridge: the same core `frameStyles` output applied as inline styles. It does not import `@chakra-ui/react` at runtime.
 
@@ -586,11 +586,11 @@ Flags also accept `--flag=value`. `FRAMEKIT_GIT_URL` and `FRAMEKIT_GIT_REF` over
 - Validation: allow-listed enums; `--remote` must match `^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$`; package name from dir basename (lowercased, illegal chars → `-`) must match `^[a-z0-9][a-z0-9._-]*$`. Title derived from name. Owner from `gh api user`, fallback `$USER`.
 - Never overwrites: refuses if target exists and is non-empty.
 - Dependency specs:
-  - **vendor** → `file:vendor/framekit-<ver>.tgz` (from `npm pack`; needs `npm ci` first)
+  - **vendor** → `file:vendor/bsommers-framekit-<ver>.tgz` (from `npm pack`; needs `npm ci` first)
   - **git** → `git+https://<forge>/…/framekit.git#<ref>`
   - **link** → relative `file:` path computed on real paths (macOS `/tmp` is a symlink)
 - Steps: copy `starter/common` (rename `gitignore` → `.gitignore`); copy template; write `src/theme.{ts,js}` exporting `theme` (`undefined` or `<name>Theme`); Perl token sub via env (`__APP_NAME__`, `__APP_TITLE__`, `__OWNER__`, `__FRAMEKIT_SPEC__`, `__THEME__`, `__TEMPLATE_LABEL__`, `__DATE__`); fail if any `__TOKEN__` remains; drop `vendor/` unless vendor mode; `npm install` and `npm run verify` (unless `--no-install`); `git init -b main` + commit (`--git`); `gh repo create --private --push` (`--remote`).
-- Templates each include: `index.html`, `package.json`, Vite config, `src/App`, `src/main` importing `framekit/styles.css`, `tests/smoke/app.test.*`, `tests/unit/*`. App UI: h1 title, pill “Get started”, fade divider “What you get”, three interactive Cards with Chips. Themed → wrap in `ThemeRoot` + `ConfidentialityBanner`.
+- Templates each include: `index.html`, `package.json`, Vite config, `src/App`, `src/main` importing `@bsommers/framekit/styles.css`, `tests/smoke/app.test.*`, `tests/unit/*`. App UI: h1 title, pill “Get started”, fade divider “What you get”, three interactive Cards with Chips. Themed → wrap in `ThemeRoot` + `ConfidentialityBanner`.
 - Common files: README, AGENTS.md, CONTRIBUTING, SECURITY, CODEOWNERS (`* @<owner>`), `docs/readme.md`, `vendor/README.md`, `scripts/verify.sh`.
 - `verify.sh`: tiered runner (lint, smoke, unit, integration, system, perf, stress, torture, security); runs the tiers that have `tests/<tier>/` files (`lint` = `tsc --noEmit` when `tsconfig.json` exists); writes `target/verify/{STATUS,summary.tsv,report.md,junit.xml,<stage>/{status,log,fail.txt}}` (`fail.txt` = last 40 log lines, failures only; JUnit has one case per stage). Flags: `--quick` (lint, smoke, unit), `--tier NAME` (repeatable), `--only NAME` (narrows the selected tiers), `--match PATTERN` (vitest test-name filter), `--failed` (rerun last failures), `--list`, `--status`, `--report`, `--help` (Q25). App verify script: `bash scripts/verify.sh --quick`.
 - `scripts/test-starter.sh [templates…]` (`FRAMEKIT_MODE` env): scaffolds every template into a temp dir, rotating themes gis/default; checks expected files, leftover tokens and the link spec; runs install + verify only with `FRAMEKIT_INSTALL=1`; prints PASS/FAIL.
@@ -706,17 +706,17 @@ Real jigsaw outlines, implemented in `src/core/puzzle.ts` (path generator) and `
 
 All five build as ESM + CJS + types, with no runtime dependencies and no `"use client"` banner.
 
-### 17.1 `framekit/widgets`
+### 17.1 `@bsommers/framekit/widgets`
 
 StyleObject factories only (`src/widgets/styles.ts`), built on `frameStyles` with defaults `rounded` / `outline` / `neutral` / `none` / padding `sm`; caller `FrameOptions` override the preset.
 
 - Framed: `buttonStyles` and `iconButtonStyles` (`size: "sm"|"md"|"lg"`), `badgeStyles`, `avatarStyles`, `progressTrackStyles`, `progressFillStyles(pct)` (clamped 0–100), `skeletonStyles`, `alertStyles` (`kind`, default `info`), `inputStyles`, `textAreaStyles`, `selectStyles`, `metricCardStyles`, `tabStyles(active)`, `dialogPanelStyles`, `drawerPanelStyles(side)`, `popoverPanelStyles`, `emptyStateStyles`, `statusDotStyles(tone)`, `productCardStyles`, `calloutStyles`, `codeBlockStyles`, `kbdStyles`, `spinnerStyles` (needs `fk-spin` from `styles.css`), `switchTrackStyles(on)`, `stepStyles("done"|"current"|"todo")`.
 - Layout and text: `formFieldStyles`, `labelStyles`, `hintStyles`, `errorStyles`, `tableStyles`, `thStyles`, `tdStyles`, `tabsListStyles`, `breadcrumbStyles`, `timelineItemStyles`, `moneyStyles`, `sparkBarStyles(pct, tone)`, `switchThumbStyles(on)`, `logLineStyles`, `stepperStyles`.
-- `widgetCatalog` lists the component names; `framekit/react` provides the components.
+- `widgetCatalog` lists the component names; `@bsommers/framekit/react` provides the components.
 
 **Known limitation:** several text, rule and track colours are fixed light-theme hex values, so they don't follow the tone or a dark theme. `sparkBarStyles` colours from `--fk-focus-ring`, not its `tone` argument.
 
-### 17.2 `framekit/headless`
+### 17.2 `@bsommers/framekit/headless`
 
 Framework-free prop bags (roles, ARIA, handlers); no DOM access.
 
@@ -726,9 +726,9 @@ Framework-free prop bags (roles, ARIA, handlers); no DOM access.
 - `getTabsProps({ value, items, onValueChange?, idBase?, orientation?, activationMode?, onFocusTab? })` → `tablist`, `getTab(id)`, `getTabPanel(id)`. Arrow keys follow orientation and wrap, Home/End jump, disabled tabs are skipped; `automatic` (default) selects on focus.
 - `getComboboxProps({ open, inputValue, highlightedId?, items?, idBase?, onInputChange?, onOpenChange?, onHighlightChange?, onSelect? })` → `input`, `listbox`, `getOption(id, selected?)`. Escape closes; with items, ArrowUp/Down (wrapping), Home, End and Enter navigate and select, skipping disabled items.
 
-`framekit/react` wraps these as `useControllableState`, `useDialog`, `useTabs`, `useCombobox`.
+`@bsommers/framekit/react` wraps these as `useControllableState`, `useDialog`, `useTabs`, `useCombobox`.
 
-### 17.3 `framekit/vue` and `framekit/solid`
+### 17.3 `@bsommers/framekit/vue` and `@bsommers/framekit/solid`
 
 No framework import. Both re-export `frameStyles`, `frameClassName`, `dividerLineStyles`, `toCssText`, `themes`, `themeCssVars`, related types, all of widgets and all of headless. With `Fw` = `Vue` or `Solid`:
 
@@ -737,7 +737,7 @@ No framework import. Both re-export `frameStyles`, `frameClassName`, `dividerLin
 - `toFwThemeAttrs(theme)` → `{ class: "fk-theme fk-theme-<name>", style }` with theme variables, canvas background, ink colour, sans font.
 - `toFwDividerAttrs(options?, palette?)` → `{ role: "separator", "aria-orientation", class: "fk-divider", style }`.
 
-### 17.4 `framekit/peers`
+### 17.4 `@bsommers/framekit/peers`
 
 Plain-data bridges; no peer is imported.
 
@@ -745,14 +745,14 @@ Plain-data bridges; no peer is imported.
 - `framekitTableStyles(theme?)` → StyleObjects `table`, `thead`, `th`, `tbody`, `tr`, `td`, `empty`, `headerButton`, `sortIndicator`.
 - Descriptors: `LUMAGRID_PEER`, `TANSTACK_TABLE_PEER`, `ARK_UI_PEERS` (`react`, `vue`, `solid`).
 
-### 17.5 `framekit/studio` (optional)
+### 17.5 `@bsommers/framekit/studio` (optional)
 
 Music studio widgets. No other entry imports it, so apps that do not use it pay nothing.
 
-- `framekit/studio` (React): `useAudioPlayer`, `StudioPanel`, `AlbumArt`, `Transport`, `WaveformSeek`, `VolumeFader`, `LevelMeter`, `Visualizer`, `LyricScroller`, `TrackList`.
+- `@bsommers/framekit/studio` (React): `useAudioPlayer`, `StudioPanel`, `AlbumArt`, `Transport`, `WaveformSeek`, `VolumeFader`, `LevelMeter`, `Visualizer`, `LyricScroller`, `TrackList`.
 - Framework-free helpers from the same entry: `formatClock`, `parseLrc`, `spreadLyrics`, `activeLine`, `bandLevels`, `studioCssVars(theme)`, `paletteTheme(name, colors)`.
-- `framekit/studio-visualizers`: `visualizers` (`spectrum`, `terrain`, `scope`, `tide`) and `registerVisualizer(id, def)`. Canvas 2D, no dependencies, meant for `import()`.
-- `framekit/studio.css`: reads `--fk-theme-*` and `--fks-*`; apply `studioCssVars` on the themed element.
+- `@bsommers/framekit/studio-visualizers`: `visualizers` (`spectrum`, `terrain`, `scope`, `tide`) and `registerVisualizer(id, def)`. Canvas 2D, no dependencies, meant for `import()`.
+- `@bsommers/framekit/studio.css`: reads `--fk-theme-*` and `--fks-*`; apply `studioCssVars` on the themed element.
 
 **Tests:** `tests/widgets.test.ts`, `tests/headless.test.ts`, `tests/adapters-peers.test.ts`, `tests/studio.test.tsx`.
 
@@ -762,7 +762,6 @@ Music studio widgets. No other entry imports it, so apps that do not use it pay 
 
 - §11 **TBD** entries.
 - §17.1 widget colours that ignore tone and theme.
-- npm name: `framekit` on the public registry belongs to an unrelated project (OPEN-QUESTIONS Q22).
 
 ---
 

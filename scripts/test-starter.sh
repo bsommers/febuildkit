@@ -22,7 +22,7 @@ for t in "${TEMPLATES[@]}"; do
     [ -e "$d/$f" ] || { echo "  missing $f"; ok=0; }
   done
   grep -rIqE '__[A-Z][A-Z_]*__' "$d" 2>/dev/null && { echo "  leftover tokens"; ok=0; }
-  [ "$MODE" = link ] && ! grep -q '"framekit": "file:' "$d/package.json" 2>/dev/null && { echo "  bad framekit spec"; ok=0; }
+  [ "$MODE" = link ] && ! grep -q '"@bsommers/framekit": "file:' "$d/package.json" 2>/dev/null && { echo "  bad framekit spec"; ok=0; }
   if [ $ok -eq 1 ]; then echo "PASS $t ($theme, $MODE)"; else echo "FAIL $t"; cat "$WORK/$t.log"; fail=1; fi
 done
 exit $fail

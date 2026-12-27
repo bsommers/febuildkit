@@ -12,7 +12,7 @@
   "dependencies": {
     "@chakra-ui/react": "^3.8.0",
     "@emotion/react": "^11.14.0",
-    "framekit": "__FRAMEKIT_SPEC__",
+    "@bsommers/framekit": "__FRAMEKIT_SPEC__",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
   },

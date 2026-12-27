@@ -2,7 +2,7 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 
-vi.mock("framekit/react", async () => await import("../src/react/index.js"));
+vi.mock("@bsommers/framekit/react", async () => await import("../src/react/index.js"));
 
 const { PuzzleBoard, pieceEdges } = await import("../examples/puzzle/puzzle-board.js");
 

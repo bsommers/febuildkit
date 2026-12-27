@@ -35,7 +35,7 @@ nvm use && npm ci && npm run check
 ## Style any element with frameStyles
 
 ```ts
-import { frameStyles, toCssText, frameClassName } from "framekit";
+import { frameStyles, toCssText, frameClassName } from "@bsommers/framekit";
 
 const style = frameStyles({
   shape: "ticket",
@@ -64,8 +64,8 @@ import {
   MetricCard,
   Dialog,
   widgetCatalog,
-} from "framekit/react";
-import "framekit/styles.css";
+} from "@bsommers/framekit/react";
+import "@bsommers/framekit/styles.css";
 
 export function App() {
   return (
@@ -84,7 +84,7 @@ export function App() {
 StyleObject-only (no React):
 
 ```ts
-import { buttonStyles, metricCardStyles } from "framekit/widgets";
+import { buttonStyles, metricCardStyles } from "@bsommers/framekit/widgets";
 ```
 
 ---
@@ -122,7 +122,7 @@ Full flags: [running.md](running.md#create-app-cli). Narrative: [user-guide/03-n
 
 ```json
 "dependencies": {
-  "framekit": "file:../febuildkit"
+  "@bsommers/framekit": "file:../febuildkit"
 }
 ```
 
@@ -131,13 +131,13 @@ or `npm install github:bsommers/febuildkit#main`.
 2. **Import CSS once** (app root):
 
 ```ts
-import "framekit/styles.css";
+import "@bsommers/framekit/styles.css";
 ```
 
 3. **Wrap (optional theme)**:
 
 ```tsx
-import { ThemeRoot, themes, Card } from "framekit/react";
+import { ThemeRoot, themes, Card } from "@bsommers/framekit/react";
 
 export function Shell({ children }) {
   return <ThemeRoot theme={themes.gis}>{children}</ThemeRoot>;
@@ -153,8 +153,8 @@ Details: [user-guide/04-existing-applications.md](user-guide/04-existing-applica
 ## Use Vue or Solid
 
 ```ts
-import { buttonStyles, toVueStyle, getDialogProps } from "framekit/vue";
-// Solid: toSolidStyle from "framekit/solid"
+import { buttonStyles, toVueStyle, getDialogProps } from "@bsommers/framekit/vue";
+// Solid: toSolidStyle from "@bsommers/framekit/solid"
 ```
 
 See [examples/vue.md](examples/vue.md) and [examples/solid.md](examples/solid.md). For production dialogs, prefer `@ark-ui/vue` / `@ark-ui/solid` + the same StyleObjects.
@@ -164,7 +164,7 @@ See [examples/vue.md](examples/vue.md) and [examples/solid.md](examples/solid.md
 ## Use Chakra
 
 ```tsx
-import { Frame, Chip } from "framekit/chakra";
+import { Frame, Chip } from "@bsommers/framekit/chakra";
 // Theme bridge lives in framekit/chakra; ThemeRoot remains on framekit/react when needed
 ```
 
@@ -175,7 +175,7 @@ Install peers: `@chakra-ui/react`, `@emotion/react`. Walkthrough: [examples/chak
 ## Theme an app (gis / custom)
 
 ```tsx
-import { ThemeRoot, themes, createTone, FramekitProvider } from "framekit/react";
+import { ThemeRoot, themes, createTone, FramekitProvider } from "@bsommers/framekit/react";
 
 const brand = {
   ...themes.gis,
@@ -196,8 +196,8 @@ const brand = {
 ## Wire a dialog / tabs (headless)
 
 ```tsx
-import { useDialog, useTabs } from "framekit/react";
-// or getDialogProps / getTabsProps from "framekit/headless"
+import { useDialog, useTabs } from "@bsommers/framekit/react";
+// or getDialogProps / getTabsProps from "@bsommers/framekit/headless"
 
 const d = useDialog({ defaultOpen: false });
 <button {...d.trigger}>Open</button>
@@ -210,8 +210,8 @@ Or use the packaged `<Dialog>` / `<Tabs>` / `<Drawer>` widgets. Ark upgrade: [ar
 ## Bridge tokens to lumagrid
 
 ```ts
-import { themes } from "framekit";
-import { framekitThemeToLumagrid } from "framekit/peers";
+import { themes } from "@bsommers/framekit";
+import { framekitThemeToLumagrid } from "@bsommers/framekit/peers";
 import { ThemeProvider } from "lumagrid"; // in the app
 
 const lgTheme = framekitThemeToLumagrid(themes.gis);
@@ -256,12 +256,12 @@ See [user-guide/06-extending-core.md](user-guide/06-extending-core.md) and [BUIL
 
 ## Debug common problems
 
-### `ENOTDIR` / bad Vite alias for `framekit/styles.css`
+### `ENOTDIR` / bad Vite alias for `@bsommers/framekit/styles.css`
 
 **Cause:** Alias points at a directory instead of the CSS file.  
-**Fix:** Alias `framekit/styles.css` → `…/dist/styles.css` (or `src/styles.css` in the kit repo) **before** a catch-all `framekit` alias.
+**Fix:** Alias `@bsommers/framekit/styles.css` → `…/dist/styles.css` (or `src/styles.css` in the kit repo) **before** a catch-all `@bsommers/framekit` alias.
 
-### Type errors importing `framekit/react` from an app
+### Type errors importing `@bsommers/framekit/react` from an app
 
 **Cause:** Package not built, or Node resolution missing `exports`.  
 **Fix:** In the kit repo run `npm run build`. Prefer `file:` / published package over deep `src/` paths.

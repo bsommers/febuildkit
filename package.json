@@ -1,5 +1,5 @@
 {
-  "name": "framekit",
+  "name": "@bsommers/framekit",
   "version": "0.1.0",
   "description": "Framework-agnostic UI surfaces and widgets — StyleObject core, headless contracts, React/Vue/Solid/Chakra adapters",
   "type": "module",

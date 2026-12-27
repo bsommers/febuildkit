@@ -1,7 +1,7 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { ChakraProvider, defaultSystem } from "@chakra-ui/react";
-import "framekit/styles.css";
+import "@bsommers/framekit/styles.css";
 import App from "./App";
 
 createRoot(document.getElementById("root")!).render(

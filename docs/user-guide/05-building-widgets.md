@@ -10,7 +10,7 @@ Two places widgets live:
 ## Product composite (preferred first step)
 
 ```tsx
-import { Card, Button, TagList } from "framekit/react";
+import { Card, Button, TagList } from "@bsommers/framekit/react";
 
 export function InvoiceHeader({ id, tags }: { id: string; tags: string[] }) {
   return (

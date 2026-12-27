@@ -2,7 +2,7 @@
 
 ```tsx
 import { createSignal } from "solid-js";
-import { buttonStyles, toSolidStyle, getDialogProps } from "framekit/solid";
+import { buttonStyles, toSolidStyle, getDialogProps } from "@bsommers/framekit/solid";
 
 export function Example() {
   const [open, setOpen] = createSignal(false);

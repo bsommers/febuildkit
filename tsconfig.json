@@ -20,7 +20,7 @@
     "isolatedModules": true,
     "resolveJsonModule": true,
     "paths": {
-      "framekit/react": ["./src/react/index.ts"]
+      "@bsommers/framekit/react": ["./src/react/index.ts"]
     },
     "types": [
       "vitest/globals",

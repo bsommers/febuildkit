@@ -1,5 +1,5 @@
-import { Card, Chip, Divider } from "framekit/chakra";
-import { ThemeRoot, ConfidentialityBanner } from "framekit/react";
+import { Card, Chip, Divider } from "@bsommers/framekit/chakra";
+import { ThemeRoot, ConfidentialityBanner } from "@bsommers/framekit/react";
 import { theme } from "./theme";
 
 const features = [

@@ -96,7 +96,7 @@ case "$FKMODE" in
     REL="$(realpath -m --relative-to="$TARGET" "$(readlink -f "$ROOT")")"
     SPEC="file:$REL" ;;
   git) SPEC="git+${FRAMEKIT_GIT_URL:-https://github.com/bsommers/febuildkit.git}#${FRAMEKIT_GIT_REF:-main}" ;;
-  vendor) SPEC="file:vendor/framekit-$FK_VERSION.tgz" ;;
+  vendor) SPEC="file:vendor/bsommers-framekit-$FK_VERSION.tgz" ;;
 esac
 
 echo "create-app plan:"
@@ -124,12 +124,12 @@ cp -a "$ROOT/starter/$TEMPLATE/." "$TARGET/" || die "copy template failed"
 # src/theme.{ts,js}
 if [ "$THEME" = default ]; then
   if [ "$EXT" = ts ]; then
-    printf 'import type { FramekitTheme } from "framekit";\n\nexport const theme: FramekitTheme | undefined = undefined;\n' > "$TARGET/src/theme.ts"
+    printf 'import type { FramekitTheme } from "@bsommers/framekit";\n\nexport const theme: FramekitTheme | undefined = undefined;\n' > "$TARGET/src/theme.ts"
   else
     printf 'export const theme = undefined;\n' > "$TARGET/src/theme.js"
   fi
 else
-  printf 'import { %sTheme } from "framekit";\n\nexport const theme = %sTheme;\n' "$THEME" "$THEME" > "$TARGET/src/theme.$EXT"
+  printf 'import { %sTheme } from "@bsommers/framekit";\n\nexport const theme = %sTheme;\n' "$THEME" "$THEME" > "$TARGET/src/theme.$EXT"
 fi
 
 # Token substitution
