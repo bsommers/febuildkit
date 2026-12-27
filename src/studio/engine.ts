@@ -1,0 +1,131 @@
+/** Framework-free studio helpers: time, lyrics, spectrum bands and theme mapping. */
+import { mixHex, themes, type FramekitTheme } from "../core/themes.js";
+import type { StyleObject } from "../core/types.js";
+
+export interface LyricLine {
+  text: string;
+  /** Start in seconds. */
+  at: number;
+}
+
+export function formatClock(seconds: number): string {
+  if (!Number.isFinite(seconds) || seconds < 0) return "0:00";
+  const s = Math.floor(seconds);
+  return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+}
+
+/** Parse LRC text. Lines without a timestamp are ignored. */
+export function parseLrc(text: string): LyricLine[] {
+  const out: LyricLine[] = [];
+  for (const row of text.split(/\r?\n/)) {
+    const stamps = [...row.matchAll(/\[(\d{1,3}):(\d{1,2}(?:\.\d{1,3})?)\]/g)];
+    const words = row.replace(/\[[^\]]*\]/g, "").trim();
+    for (const s of stamps) out.push({ text: words, at: Number(s[1]) * 60 + Number(s[2]) });
+  }
+  return out.sort((a, b) => a.at - b.at);
+}
+
+/** Estimate timings for untimed words, weighting longer lines. Section tags take no time. */
+export function spreadLyrics(text: string, duration: number): LyricLine[] {
+  const rows = text.split(/\r?\n/).map((r) => r.trim()).filter(Boolean);
+  const weight = (r: string) => (/^\[.*\]$/.test(r) ? 0 : Math.max(8, r.length));
+  const total = rows.reduce((n, r) => n + weight(r), 0) || 1;
+  // Songs rarely start or end on the voice: keep 8% clear at each end.
+  let at = duration * 0.08;
+  return rows.map((r) => {
+    const line = { text: r, at };
+    at += (weight(r) / total) * duration * 0.84;
+    return line;
+  });
+}
+
+/** Index of the last line that has started, or -1. */
+export function activeLine(lines: readonly { at: number }[], time: number): number {
+  let found = -1;
+  for (let i = 0; i < lines.length && lines[i]!.at <= time; i++) found = i;
+  return found;
+}
+
+/** Collapse FFT bins into `count` log-spaced bands, each 0..1. */
+export function bandLevels(
+  bins: Uint8Array,
+  count: number,
+  sampleRate = 48000,
+  low = 40,
+  high = 14000,
+): number[] {
+  const hz = sampleRate / 2 / bins.length;
+  return Array.from({ length: count }, (_, i) => {
+    const from = Math.floor((low * (high / low) ** (i / count)) / hz);
+    const to = Math.max(from + 1, Math.ceil((low * (high / low) ** ((i + 1) / count)) / hz));
+    let peak = 0;
+    for (let b = from; b < to && b < bins.length; b++) peak = Math.max(peak, bins[b]!);
+    return peak / 255;
+  });
+}
+
+/** CSS variables the studio widgets read. Spread onto the same element as the theme. */
+export function studioCssVars(theme: FramekitTheme): StyleObject {
+  const tone = (name: string) => theme.tones[name] ?? theme.tones.neutral!;
+  const accent = tone("primary").solid;
+  return {
+    "--fks-accent": accent,
+    "--fks-accent-ink": tone("primary").contrast,
+    "--fks-accent-2": tone("alt").solid,
+    "--fks-good": tone("success").solid,
+    "--fks-warn": tone("warning").solid,
+    "--fks-bad": tone("danger").solid,
+    "--fks-line": mixHex(accent, theme.panel, 0.32),
+    "--fks-well": mixHex(theme.canvas, theme.panel, 0.6),
+  };
+}
+
+function channels(hex: string): [number, number, number] {
+  const h = hex.replace("#", "");
+  return [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16)) as [number, number, number];
+}
+
+/** Make a dark theme from a handful of `#rrggbb` colours, such as an album's artwork palette. */
+export function paletteTheme(name: string, colors: readonly string[]): FramekitTheme {
+  const valid = colors.filter((c) => /^#[0-9a-f]{6}$/i.test(c));
+  if (valid.length === 0) throw new TypeError("[framekit] paletteTheme needs #rrggbb colours");
+  const light = (c: string) => channels(c).reduce((a, b) => a + b, 0);
+  const chroma = (c: string) => Math.max(...channels(c)) - Math.min(...channels(c));
+  const byLight = [...valid].sort((a, b) => light(a) - light(b));
+  const accent = [...valid].sort((a, b) => chroma(b) - chroma(a))[0]!;
+  const dark = byLight[0]!;
+  const bright = mixHex(accent, "#FFFFFF", light(accent) < 330 ? 0.55 : 1);
+  const second = mixHex(byLight[Math.floor(valid.length / 2)]!, "#FFFFFF", 0.65);
+  const base = themes.harbor;
+  // Cap the panel's brightness so text stays readable when no colour is dark.
+  const share = Math.min(0.42, 80 / Math.max(1, light(dark)));
+  const canvas = mixHex(dark, "#020406", share / 2);
+  const panel = mixHex(dark, "#04080A", share);
+  const top = byLight.at(-1)!;
+  const ink = mixHex(top, "#FFFFFF", (0.4 * light(top)) / 765);
+  const tint = (solid: string) => ({
+    ...base.tones.primary!,
+    solid,
+    contrast: canvas,
+    fg: solid,
+    accent: solid,
+    border: mixHex(solid, panel, 0.6),
+    subtle: mixHex(solid, panel, 0.08),
+    muted: mixHex(solid, panel, 0.16),
+    surface: panel,
+    ink,
+  });
+  return {
+    ...base,
+    name,
+    label: `// ${name.toUpperCase()}`,
+    hint: "colours from the artwork",
+    source: "generated by paletteTheme",
+    canvas,
+    panel,
+    ink,
+    mutedText: mixHex(ink, panel, 0.72),
+    fonts: { ...base.fonts, display: '"Fraunces", Georgia, serif' },
+    tones: { ...base.tones, primary: tint(bright), alt: tint(second) },
+  };
+}

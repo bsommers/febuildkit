@@ -8,3 +8,6 @@ const dest = join(root, "dist", "styles.css");
 mkdirSync(dirname(dest), { recursive: true });
 copyFileSync(src, dest);
 console.log("copied styles.css → dist/styles.css");
+
+copyFileSync(join(root, "src", "studio", "studio.css"), join(root, "dist", "studio.css"));
+console.log("copied studio.css → dist/studio.css");

@@ -60,7 +60,18 @@
       "import": "./dist/peers.js",
       "require": "./dist/peers.cjs"
     },
+    "./studio": {
+      "types": "./dist/studio.d.ts",
+      "import": "./dist/studio.js",
+      "require": "./dist/studio.cjs"
+    },
+    "./studio-visualizers": {
+      "types": "./dist/studio-visualizers.d.ts",
+      "import": "./dist/studio-visualizers.js",
+      "require": "./dist/studio-visualizers.cjs"
+    },
     "./styles.css": "./dist/styles.css",
+    "./studio.css": "./dist/studio.css",
     "./package.json": "./package.json"
   },
   "main": "./dist/index.cjs",

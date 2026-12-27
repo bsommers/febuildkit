@@ -61,6 +61,9 @@ Each JS entry exposes ESM (`.js` + `.d.ts`) and CJS (`.cjs` + `.d.cts`).
 | `framekit/solid` | `src/solid` | `toSolidStyle` + widgets + headless |
 | `framekit/chakra` | `src/chakra` | Chakra v3 recipe / theme bridge |
 | `framekit/peers` | `src/peers` | `framekitThemeToLumagrid` |
+| `framekit/studio` | `src/studio` | Optional music studio widgets (React): player, waveform, meters, lyrics |
+| `framekit/studio-visualizers` | `src/studio/visualizers.ts` | Canvas visualizers; load with `import()` |
+| `framekit/studio.css` | `src/studio/studio.css` | Styles for the studio widgets |
 | `framekit/styles.css` | `src/styles.css` | Hover / focus / spinner keyframes |
 | `framekit/package.json` | — | Conditional exports resolution |
 

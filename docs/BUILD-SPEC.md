@@ -745,7 +745,16 @@ Plain-data bridges; no peer is imported.
 - `framekitTableStyles(theme?)` → StyleObjects `table`, `thead`, `th`, `tbody`, `tr`, `td`, `empty`, `headerButton`, `sortIndicator`.
 - Descriptors: `LUMAGRID_PEER`, `TANSTACK_TABLE_PEER`, `ARK_UI_PEERS` (`react`, `vue`, `solid`).
 
-**Tests:** `tests/widgets.test.ts`, `tests/headless.test.ts`, `tests/adapters-peers.test.ts`.
+### 17.5 `framekit/studio` (optional)
+
+Music studio widgets. No other entry imports it, so apps that do not use it pay nothing.
+
+- `framekit/studio` (React): `useAudioPlayer`, `StudioPanel`, `AlbumArt`, `Transport`, `WaveformSeek`, `VolumeFader`, `LevelMeter`, `Visualizer`, `LyricScroller`, `TrackList`.
+- Framework-free helpers from the same entry: `formatClock`, `parseLrc`, `spreadLyrics`, `activeLine`, `bandLevels`, `studioCssVars(theme)`, `paletteTheme(name, colors)`.
+- `framekit/studio-visualizers`: `visualizers` (`spectrum`, `terrain`, `scope`, `tide`) and `registerVisualizer(id, def)`. Canvas 2D, no dependencies, meant for `import()`.
+- `framekit/studio.css`: reads `--fk-theme-*` and `--fks-*`; apply `studioCssVars` on the themed element.
+
+**Tests:** `tests/widgets.test.ts`, `tests/headless.test.ts`, `tests/adapters-peers.test.ts`, `tests/studio.test.tsx`.
 
 ---
 

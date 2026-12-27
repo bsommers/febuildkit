@@ -85,4 +85,24 @@ export default defineConfig([
       return { js: format === "cjs" ? ".cjs" : ".js" };
     },
   },
+  {
+    entry: { studio: "src/studio/index.tsx" },
+    format: ["esm", "cjs"],
+    dts: true,
+    sourcemap: true,
+    external: ["react", "react-dom", "react/jsx-runtime"],
+    banner: { js: '"use client";' },
+    outExtension({ format }) {
+      return { js: format === "cjs" ? ".cjs" : ".js" };
+    },
+  },
+  {
+    entry: { "studio-visualizers": "src/studio/visualizers.ts" },
+    format: ["esm", "cjs"],
+    dts: true,
+    sourcemap: true,
+    outExtension({ format }) {
+      return { js: format === "cjs" ? ".cjs" : ".js" };
+    },
+  },
 ]);
