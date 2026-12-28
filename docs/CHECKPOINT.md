@@ -1,6 +1,6 @@
 # Checkpoint — febuildkit
 
-**Updated:** 2026-12-27 (renamed to `@bsommers/framekit`; no open decisions)
+**Updated:** 2026-12-27 (consumer PRs merged; nothing blocking)
 
 ## State
 - `main` pushed to `origin/main` (see `git log -5`). No open PRs or other branches.
@@ -12,6 +12,7 @@
 - "IF OK: rename it to @bsommers/framekit, leave Chakra as is" (2026-12-27).
 
 ## Open (nothing blocking)
+- Consumer rename PRs merged 2026-12-27 (music-factory #1, repograph-mcp #1); `npm install` and build pass in both checkouts.
 - Package is not published to npm.
 - Widget colours that ignore tone/theme (BUILD-SPEC §17.1).
 
