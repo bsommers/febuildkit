@@ -70,8 +70,19 @@
       "import": "./dist/studio-visualizers.js",
       "require": "./dist/studio-visualizers.cjs"
     },
+    "./dag-core": {
+      "types": "./dist/dag-core.d.ts",
+      "import": "./dist/dag-core.js",
+      "require": "./dist/dag-core.cjs"
+    },
+    "./dag": {
+      "types": "./dist/dag.d.ts",
+      "import": "./dist/dag.js",
+      "require": "./dist/dag.cjs"
+    },
     "./styles.css": "./dist/styles.css",
     "./studio.css": "./dist/studio.css",
+    "./dag.css": "./dist/dag.css",
     "./package.json": "./package.json"
   },
   "main": "./dist/index.cjs",
