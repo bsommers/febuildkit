@@ -4,20 +4,20 @@
 
 ## State
 - `main` pushed to `origin/main` (see `git log -5`).
-- Active feature PR: `feat/dag-pack` (`ac1fdf069449df7972c47602bccd8792ab2b5fc3`) → https://github.com/bsommers/febuildkit/pull/1
+- Active feature PR: `feat/dag-pack` (`32275d98948c847869a58e58a47f7384703873fb`) → https://github.com/bsommers/febuildkit/pull/1
 - `d2b4eec` (music studio widgets, `framekit/studio`) came from another session.
 - Untracked `graphify-out/` (not created by this task; leave it).
-- Verified on `feat/dag-pack`: `npm run check` **218/218 tests (20/20 files)**, 0 type errors, full ESM/CJS/DTS/CSS build green.
+- Verified on `feat/dag-pack`: `npm run check` **221/221 tests (20/20 files)**, 0 type errors, full ESM/CJS/DTS/CSS build green.
 
 ## Pickup: `feat/dag-pack` (Interactive Merge-DAG Feature Pack)
-- **Branch / SHA:** `feat/dag-pack` @ `ac1fdf069449df7972c47602bccd8792ab2b5fc3`
+- **Branch / SHA:** `feat/dag-pack` @ `32275d98948c847869a58e58a47f7384703873fb`
 - **PR:** https://github.com/bsommers/febuildkit/pull/1
 - **Exports added:**
-  - `@bsommers/framekit/dag-core` (framework-free, zero React): open-branch-first filter, 5 deterministic layouts (`layered-lr`, `layered-tb`, `force`, `radial`, `lanes`), `pinnedPositions` & `computeEdgePath`, `computeDependencyPath`, `deriveMergeReadiness`, `createDagCamera`, `createLivePoller`, `summarizeWaves`, `dagCssVars`, `Object.hasOwn` + CSS/URL safety helpers.
-  - `@bsommers/framekit/dag` (React `"use client"`): `<DagCanvas>` (zoom/pan/pinch/keys, layout selector, draggable nodes + `Reset layout`, dependency path highlight, merge-readiness pills), `<DagFilterBar>`, `<DagNodeInspector>` (merge readiness, safe `http(s):` PR links, clickable upstream/downstream jumps), `<WaveProgressGrid>`, `<MergeDagBoard>`.
+  - `@bsommers/framekit/dag-core` (framework-free, zero React): open-branch-first filter, 5 deterministic layouts (`layered-lr`, `layered-tb`, `force`, `radial`, `lanes`), `pinnedPositions` + locked `pinnedAnchors` + `computeEdgePath`, `focusNodeCamera`, `computeDependencyPath`, `deriveMergeReadiness`, `createDagCamera` (with `focusNode`), `createLivePoller`, `summarizeWaves`, `dagCssVars`, `Object.hasOwn` + CSS/URL safety helpers.
+  - `@bsommers/framekit/dag` (React `"use client"`): `<DagCanvas>` (zoom/pan/pinch/keys incl. `p` pin shortcut, layout selector, draggable nodes + `Reset layout`, board-pinned node lock + Pinned Bookmarks bar with home-in & `Unpin all`, dependency path highlight, merge-readiness pills), `<DagFilterBar>`, `<DagNodeInspector>` (merge readiness, `Pin node` / `Home in` buttons, safe `http(s):` PR links, clickable upstream/downstream jumps), `<WaveProgressGrid>`, `<MergeDagBoard>`.
   - `@bsommers/framekit/dag.css`: theme-compatible `--fkd-*` styles (light & dark).
 - **Docs:** `docs/dag-pack.md` (linked from `docs/README.md`).
-- **Tests:** `tests/dag-core.test.ts` (18 tests) + `tests/dag-components.test.tsx` (7 tests); total `npm run check` 218/218 pass.
+- **Tests:** `tests/dag-core.test.ts` (20 tests) + `tests/dag-components.test.tsx` (8 tests); total `npm run check` 221/221 pass.
 - **Review / merge / pickup commands:**
   ```bash
   git fetch origin && git checkout feat/dag-pack && npm run check
@@ -29,6 +29,7 @@
 - "IF OK: rename it to @bsommers/framekit, leave Chakra as is" (2026-12-27).
 - "clicking on branch nodes in the UI should highlight the dependency path. should indicate if ready to merge, merged, still to merge, etc status" (2027-01-01).
 - "nodes should be draggable and also support multiple standard layouts for graphs" (2027-01-01).
+- "also add a 'pin' feature to pin a node to the board so it won't move and so we can home in on it as we navigate and come back to it" (2027-01-01).
 
 ## Open (nothing blocking)
 - Review and merge PR #1 (`feat/dag-pack`).
