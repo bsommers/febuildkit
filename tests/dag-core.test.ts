@@ -10,6 +10,7 @@ import {
   dagEdgeKey,
   deriveMergeReadiness,
   filterDagNodes,
+  focusNodeCamera,
   layoutMergeDag,
   lookupAgentMeta,
   lookupStatusMeta,
@@ -237,6 +238,38 @@ describe("layoutMergeDag", () => {
     );
     expect(autoVert.y1).toBe(50);
     expect(autoVert.y2).toBe(200);
+  });
+
+  it("locks pinnedAnchors across all layout kinds and force iterations", () => {
+    const anchors = { "feat-pr": { x: 420, y: 260 } };
+    for (const kind of DAG_LAYOUT_OPTIONS.map((o) => o.id)) {
+      const laidOut = layoutMergeDag(SAMPLE_NODES, SAMPLE_EDGES, {
+        layout: kind,
+        pinnedPositions: { "feat-pr": { x: 999, y: 999 } },
+        pinnedAnchors: anchors,
+      });
+      const pos = laidOut.positions.get("feat-pr")!;
+      expect(pos.x).toBe(420);
+      expect(pos.y).toBe(260);
+      expect(pos.pinned).toBe(true);
+    }
+  });
+});
+
+describe("focusNodeCamera", () => {
+  it("centers a target node inside the viewport and updates DagCamera via focusNode", () => {
+    const nodeBounds = { x: 600, y: 300, width: 256, height: 88 };
+    const focused = focusNodeCamera(nodeBounds, { width: 1000, height: 600 }, { targetScale: 1.25 });
+    expect(focused.scale).toBe(1.25);
+    const nodeCenterX = nodeBounds.x + nodeBounds.width / 2;
+    const nodeCenterY = nodeBounds.y + nodeBounds.height / 2;
+    expect(focused.tx + nodeCenterX * focused.scale).toBeCloseTo(500, 5);
+    expect(focused.ty + nodeCenterY * focused.scale).toBeCloseTo(300, 5);
+
+    const cam = createDagCamera();
+    cam.focusNode(nodeBounds, 1000, 600, { targetScale: 1.5 });
+    expect(cam.getState().scale).toBe(1.5);
+    expect(cam.getState().tx + nodeCenterX * 1.5).toBeCloseTo(500, 5);
   });
 });
 

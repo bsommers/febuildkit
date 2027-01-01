@@ -115,6 +115,8 @@ export interface DagNodePosition {
   height: number;
   column: number;
   row: number;
+  /** True when the node is locked by `pinnedAnchors`. */
+  pinned?: boolean;
 }
 
 export interface DagPositionedEdge {
@@ -137,8 +139,10 @@ export interface DagLayoutOptions {
   privateLabel?: string;
   zoneLabels?: Record<string, string>;
   zonePadding?: number;
-  /** Optional pinned node coordinates overriding automatic layout (for dragged nodes). */
+  /** Optional transient dragged node coordinates (cleared on layout switch/reset). */
   pinnedPositions?: Readonly<Record<string, DagPoint>>;
+  /** Locked board-pinned anchors that stay fixed across layout switches, force iterations, and live refreshes. */
+  pinnedAnchors?: Readonly<Record<string, DagPoint>>;
   /** Iterations for deterministic force-directed layout (default 80). */
   forceIterations?: number;
 }
@@ -221,6 +225,14 @@ export interface DagPinchSnapshot {
   scale: number;
 }
 
+export interface FocusNodeCameraOptions {
+  minScale?: number;
+  maxScale?: number;
+  targetScale?: number;
+  currentScale?: number;
+  padding?: number;
+}
+
 export interface DagCamera {
   readonly minScale: number;
   readonly maxScale: number;
@@ -239,6 +251,12 @@ export interface DagCamera {
     viewportWidth: number,
     viewportHeight: number,
     maxFitScale?: number,
+  ): DagCameraState;
+  focusNode(
+    nodeBounds: Pick<DagNodePosition, "x" | "y" | "width" | "height">,
+    viewportWidth: number,
+    viewportHeight: number,
+    options?: Omit<FocusNodeCameraOptions, "minScale" | "maxScale" | "currentScale">,
   ): DagCameraState;
   reset(bounds: DagBounds, viewportWidth: number, viewportHeight: number): DagCameraState;
   resizePreservingCenter(
@@ -852,6 +870,7 @@ export function layoutMergeDag(
   const privateLabel = options.privateLabel ?? "PRIVATE TRACK";
   const zoneLabels = options.zoneLabels;
   const pinnedPositions = options.pinnedPositions;
+  const pinnedAnchors = options.pinnedAnchors;
 
   const nodeMap = new Map<string, DagNode>(nodes.map((n) => [n.id, n]));
   const incoming = new Map<string, string[]>(nodes.map((n) => [n.id, []]));
@@ -1040,12 +1059,17 @@ export function layoutMergeDag(
     const goldenAngle = 2.399963229728653;
     const pts = ordered.map((n, i) => {
       const ci = colIndex.get(col.get(n.id) ?? 0) ?? 0;
+      const anchor = pinnedAnchors && hasOwn(pinnedAnchors, n.id) ? pinnedAnchors[n.id] : undefined;
+      if (anchor && Number.isFinite(anchor.x) && Number.isFinite(anchor.y)) {
+        return { id: n.id, col: ci, x: anchor.x, y: anchor.y, locked: true };
+      }
       const r = 120 + Math.sqrt(i + 1) * 95;
       return {
         id: n.id,
         col: ci,
         x: ci * (nodeWidth + 64) + Math.cos(i * goldenAngle) * r * 0.45,
         y: Math.sin(i * goldenAngle) * r,
+        locked: false,
       };
     });
 
@@ -1101,8 +1125,9 @@ export function layoutMergeDag(
         dispY[ti] = dispY[ti]! - fy;
       }
 
-      // Gentle directional & vertical centering anchor
+      // Gentle directional & vertical centering anchor (locked anchors never move)
       for (let i = 0; i < pts.length; i++) {
+        if (pts[i]!.locked) continue;
         const targetX = pts[i]!.col * (nodeWidth + 78);
         dispX[i] = dispX[i]! + (targetX - pts[i]!.x) * 0.04;
         dispY[i] = dispY[i]! - pts[i]!.y * 0.015;
@@ -1116,23 +1141,25 @@ export function layoutMergeDag(
       }
     }
 
+    const hasLockedForce = pts.some((p) => p.locked);
     let fMinX = Infinity;
     let fMinY = Infinity;
     for (const p of pts) {
       fMinX = Math.min(fMinX, p.x);
       fMinY = Math.min(fMinY, p.y);
     }
-    const shiftX = Number.isFinite(fMinX) ? padX - fMinX : 0;
-    const shiftY = Number.isFinite(fMinY) ? padY - fMinY : 0;
+    const shiftX = !hasLockedForce && Number.isFinite(fMinX) ? padX - fMinX : 0;
+    const shiftY = !hasLockedForce && Number.isFinite(fMinY) ? padY - fMinY : 0;
     pts.forEach((p, idx) => {
       positions.set(p.id, {
         id: p.id,
-        x: Math.round((p.x + shiftX) * 10) / 10,
-        y: Math.round((p.y + shiftY) * 10) / 10,
+        x: p.locked ? p.x : Math.round((p.x + shiftX) * 10) / 10,
+        y: p.locked ? p.y : Math.round((p.y + shiftY) * 10) / 10,
         width: nodeWidth,
         height: nodeHeight,
         column: p.col,
         row: idx,
+        pinned: p.locked || undefined,
       });
     });
   } else {
@@ -1189,13 +1216,23 @@ export function layoutMergeDag(
     });
   }
 
-  // Apply pinned position overrides for dragged nodes.
+  // Apply transient dragged overrides first, then locked pinned anchors (which always win).
   if (pinnedPositions) {
     for (const [id, pos] of positions) {
       if (hasOwn(pinnedPositions, id)) {
-        const pinned = pinnedPositions[id];
-        if (pinned && Number.isFinite(pinned.x) && Number.isFinite(pinned.y)) {
-          positions.set(id, { ...pos, x: pinned.x, y: pinned.y });
+        const dragged = pinnedPositions[id];
+        if (dragged && Number.isFinite(dragged.x) && Number.isFinite(dragged.y)) {
+          positions.set(id, { ...pos, x: dragged.x, y: dragged.y });
+        }
+      }
+    }
+  }
+  if (pinnedAnchors) {
+    for (const [id, pos] of positions) {
+      if (hasOwn(pinnedAnchors, id)) {
+        const anchor = pinnedAnchors[id];
+        if (anchor && Number.isFinite(anchor.x) && Number.isFinite(anchor.y)) {
+          positions.set(id, { ...pos, x: anchor.x, y: anchor.y, pinned: true });
         }
       }
     }
@@ -1303,14 +1340,21 @@ export function layoutMergeDag(
   }
 
   // Curved cubic Bézier SVG edge paths dynamically routed between final node rectangles.
-  const hasPins = Boolean(pinnedPositions && Object.keys(pinnedPositions).length > 0);
+  const hasPins = Boolean(
+    (pinnedPositions && Object.keys(pinnedPositions).length > 0) ||
+      (pinnedAnchors && Object.keys(pinnedAnchors).length > 0),
+  );
   const positionedEdges: DagPositionedEdge[] = [];
   for (const e of validEdges) {
     const p1 = positions.get(e.from);
     const p2 = positions.get(e.to);
     if (!p1 || !p2) continue;
     const isEndpointPinned =
-      hasPins && Boolean(pinnedPositions && (hasOwn(pinnedPositions, e.from) || hasOwn(pinnedPositions, e.to)));
+      hasPins &&
+      Boolean(
+        (pinnedPositions && (hasOwn(pinnedPositions, e.from) || hasOwn(pinnedPositions, e.to))) ||
+          (pinnedAnchors && (hasOwn(pinnedAnchors, e.from) || hasOwn(pinnedAnchors, e.to))),
+      );
     const orientation: "horizontal" | "vertical" | "auto" = isEndpointPinned
       ? "auto"
       : layoutKind === "layered-lr"
@@ -1329,6 +1373,42 @@ export function layoutMergeDag(
     : { minX: 0, minY: 0, maxX: width, maxY: height };
 
   return { positions, edges: positionedEdges, zones, bounds, width, height };
+}
+
+/**
+ * Compute the exact `{ tx, ty, scale }` camera transform to center and home in on a specific node.
+ */
+export function focusNodeCamera(
+  nodeBounds: Pick<DagNodePosition, "x" | "y" | "width" | "height">,
+  viewport: { width: number; height: number },
+  options: FocusNodeCameraOptions = {},
+): DagCameraState {
+  const minScale = options.minScale ?? 0.15;
+  const maxScale = options.maxScale ?? 4.0;
+  const pad = Math.max(0, options.padding ?? 48);
+  const vw = Math.max(1, viewport.width);
+  const vh = Math.max(1, viewport.height);
+  const nw = Math.max(1, nodeBounds.width);
+  const nh = Math.max(1, nodeBounds.height);
+
+  const availW = Math.max(40, vw - pad * 2);
+  const availH = Math.max(40, vh - pad * 2);
+  const maxFitScale = Math.min(availW / nw, availH / nh);
+  const desiredScale =
+    options.targetScale !== undefined && Number.isFinite(options.targetScale)
+      ? options.targetScale
+      : Math.max(options.currentScale ?? 1, 1.05);
+  const boundedDesired =
+    options.targetScale !== undefined ? desiredScale : Math.min(desiredScale, Math.max(minScale, maxFitScale));
+  const scale = clamp(boundedDesired, minScale, maxScale);
+
+  const cx = nodeBounds.x + nw / 2;
+  const cy = nodeBounds.y + nh / 2;
+  return {
+    scale,
+    tx: vw / 2 - cx * scale,
+    ty: vh / 2 - cy * scale,
+  };
 }
 
 /**
@@ -1420,6 +1500,21 @@ export function createDagCamera(options: DagCameraOptions = {}): DagCamera {
     return emit();
   }
 
+  function focusNode(
+    nodeBounds: Pick<DagNodePosition, "x" | "y" | "width" | "height">,
+    viewportWidth: number,
+    viewportHeight: number,
+    focusOpts: Omit<FocusNodeCameraOptions, "minScale" | "maxScale" | "currentScale"> = {},
+  ): DagCameraState {
+    if (viewportWidth < 10 || viewportHeight < 10) return { ...state };
+    state = focusNodeCamera(
+      nodeBounds,
+      { width: viewportWidth, height: viewportHeight },
+      { ...focusOpts, minScale, maxScale, currentScale: state.scale },
+    );
+    return emit();
+  }
+
   function reset(bounds: DagBounds, viewportWidth: number, viewportHeight: number): DagCameraState {
     const cx = (bounds.minX + bounds.maxX) / 2;
     const cy = (bounds.minY + bounds.maxY) / 2;
@@ -1506,6 +1601,7 @@ export function createDagCamera(options: DagCameraOptions = {}): DagCamera {
     zoomOut,
     panBy,
     fitToBounds,
+    focusNode,
     reset,
     resizePreservingCenter,
     exceedsDragThreshold,

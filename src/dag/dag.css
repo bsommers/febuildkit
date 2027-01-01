@@ -403,6 +403,88 @@ svg.fkd-svg {
   filter: drop-shadow(0 0 10px color-mix(in srgb, var(--fkd-accent) 60%, transparent));
 }
 
+.fkd-node.is-pinned {
+  cursor: pointer;
+}
+
+.fkd-node.is-pinned rect.fkd-node-box {
+  stroke: var(--fkd-amber);
+  stroke-width: 2.2;
+}
+
+.fkd-node-pin-btn {
+  cursor: pointer;
+}
+
+.fkd-pinned-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  background: var(--fkd-bg);
+  border-bottom: 1px solid var(--fkd-border);
+}
+
+.fkd-pinned-bar-title {
+  font-size: 11.5px;
+  font-weight: 700;
+  font-family: var(--fkd-mono);
+  color: var(--fkd-amber);
+  text-transform: uppercase;
+}
+
+.fkd-pinned-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  flex: 1 1 auto;
+}
+
+.fkd-pinned-chip {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--fkd-amber) 45%, transparent);
+  background: color-mix(in srgb, var(--fkd-amber) 12%, transparent);
+  overflow: hidden;
+}
+
+.fkd-pinned-chip.is-selected {
+  border-color: var(--fkd-accent);
+  background: color-mix(in srgb, var(--fkd-accent) 16%, transparent);
+}
+
+.fkd-pinned-chip-go,
+.fkd-pinned-chip-remove {
+  border: 0;
+  background: transparent;
+  color: var(--fkd-text);
+  font-family: var(--fkd-mono);
+  font-size: 11.5px;
+  cursor: pointer;
+  padding: 3px 7px;
+}
+
+.fkd-pinned-chip-remove {
+  color: var(--fkd-text-muted);
+  border-left: 1px solid color-mix(in srgb, var(--fkd-border) 70%, transparent);
+  padding: 3px 6px;
+}
+
+.fkd-pinned-chip-go:hover,
+.fkd-pinned-chip-remove:hover {
+  background: color-mix(in srgb, var(--fkd-accent) 15%, transparent);
+}
+
+.fkd-inspector-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
 .fkd-node rect.fkd-node-box {
   fill: var(--fkd-bg-elev);
   stroke: var(--fkd-border-strong);

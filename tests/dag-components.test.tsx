@@ -205,6 +205,48 @@ describe("DagCanvas", () => {
       beforeDragTransform,
     );
   });
+
+  it("pins nodes to lock them across drags/layout switches and homes in via pinned bookmarks bar", () => {
+    const onSelect = vi.fn();
+    const { container } = render(
+      <DagCanvas nodes={NODES} edges={EDGES} selectedNodeId="feat-a" onSelectNode={onSelect} />,
+    );
+
+    // Pin feat-a via card pin toggle
+    fireEvent.click(container.querySelector('[data-pin-toggle="feat-a"]')!);
+    const pinnedNode = container.querySelector('[data-node-id="feat-a"]')!;
+    expect(pinnedNode.getAttribute("data-pinned")).toBe("true");
+    expect(pinnedNode.classList.contains("is-pinned")).toBe(true);
+    expect(screen.getByTestId("fkd-pinned-bar").textContent).toContain("feat/alpha");
+
+    const lockedTransform = pinnedNode.getAttribute("transform");
+
+    // Dragging a pinned node does NOT move it
+    const canvas = screen.getByRole("region", { name: "Interactive Merge DAG canvas" });
+    fireEvent.pointerDown(pinnedNode, { pointerId: 2, pointerType: "mouse", button: 0, clientX: 50, clientY: 50 });
+    fireEvent.pointerMove(canvas, { pointerId: 2, clientX: 250, clientY: 250 });
+    fireEvent.pointerUp(canvas, { pointerId: 2, clientX: 250, clientY: 250 });
+    expect(container.querySelector('[data-node-id="feat-a"]')!.getAttribute("transform")).toBe(
+      lockedTransform,
+    );
+
+    // Switching layout preserves the locked anchor coordinate
+    fireEvent.change(screen.getByLabelText("Graph layout"), { target: { value: "force" } });
+    expect(container.querySelector('[data-node-id="feat-a"]')!.getAttribute("transform")).toBe(
+      lockedTransform,
+    );
+
+    // Clicking pinned bookmark chip selects and homes camera onto the node
+    onSelect.mockClear();
+    const beforeCam = screen.getByTestId("fkd-viewport").getAttribute("transform");
+    fireEvent.click(screen.getByTitle("Home in on feat/alpha"));
+    expect(onSelect).toHaveBeenCalledWith("feat-a");
+    expect(screen.getByTestId("fkd-viewport").getAttribute("transform")).not.toBe(beforeCam);
+
+    // Unpin all clears pinned bar
+    fireEvent.click(screen.getByRole("button", { name: "Unpin all" }));
+    expect(screen.queryByTestId("fkd-pinned-bar")).toBeNull();
+  });
 });
 
 describe("DagFilterBar", () => {

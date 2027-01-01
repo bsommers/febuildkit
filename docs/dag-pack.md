@@ -58,6 +58,7 @@ camera.fitToBounds(layout.bounds, 960, 540);
 
 - **Open-branch-first filtering**: `"open"` hides merged branches by default while keeping base, tag, integration, and open PR nodes; switch to `"prs"` or `"all"` in one click.
 - **Multiple graph layouts & draggable nodes**: switch between `Layered LR`, `Layered TB`, `Force` (deterministic seeded), `Radial`, and `Swimlanes` via the toolbar selector, drag any node smoothly to reposition it with live edge rerouting, and click `Reset layout` to restore automatic placement.
+- **Pin & home-in bookmarks**: pin any node (`PIN` badge on card, inspector `Pin node` button, or `p` shortcut when selected) to lock its position across layout switches, force iterations, and live refreshes; click any chip in the Pinned Bookmarks bar (or `Home in` in the inspector) to center the camera directly on that node and highlight its dependency path.
 - **Dependency path highlighting**: clicking any node highlights all upstream ancestors and downstream descendants (nodes and curved Bézier edges) while dimming unrelated branches; click empty canvas or press `Esc` to clear.
 - **Merge-readiness badges**: every node card and the inspector surface explicit merge status (`Baseline`, `Merged`, `Ready to merge`, `Still to merge`, `Verifying`, `Dirty / WIP`, `Needs rebase / Conflict`, `Blocked / Failed`).
 - **Camera persistence**: pan, wheel zoom, 2-pointer touch pinch, double-click fit, and keyboard shortcuts (`+`/`-`/`0`/`f`/arrows/`Esc`) preserve transform across live polling refreshes unless `Auto-fit` is enabled.

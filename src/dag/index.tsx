@@ -16,6 +16,7 @@ import {
   type ReactNode,
 } from "react";
 import type { FramekitTheme } from "../core/themes.js";
+import { hasOwn } from "../core/css.js";
 import {
   DAG_LAYOUT_OPTIONS,
   computeDependencyPath,
@@ -91,6 +92,12 @@ export interface DagCanvasProps extends Styled {
   onLayoutKindChange?: (kind: DagLayoutKind) => void;
   /** Allow dragging individual nodes to reposition them (default `true`). */
   draggableNodes?: boolean;
+  /** Controlled locked board-pinned node anchors. */
+  pinnedAnchors?: Readonly<Record<string, DagPoint>>;
+  /** Called whenever nodes are pinned, unpinned, or cleared. */
+  onPinnedAnchorsChange?: (next: Record<string, DagPoint>) => void;
+  /** Imperative request to home camera onto a node (increment `seq` to re-trigger). */
+  focusNodeRequest?: { nodeId: string; seq: number } | null;
   cameraOptions?: DagCameraOptions;
   title?: ReactNode;
   emptyMessage?: string;
@@ -144,6 +151,9 @@ export function DagCanvas({
   defaultLayoutKind = "layered-lr",
   onLayoutKindChange,
   draggableNodes = true,
+  pinnedAnchors: controlledPinnedAnchors,
+  onPinnedAnchorsChange,
+  focusNodeRequest = null,
   cameraOptions,
   title = "Interactive Merge DAG",
   emptyMessage = "No streams match current filters.",
@@ -176,10 +186,13 @@ export function DagCanvas({
   const [internalLayoutKind, setInternalLayoutKind] = useState<DagLayoutKind>(
     layoutOptions?.layout ?? defaultLayoutKind,
   );
-  const [pinnedPositions, setPinnedPositions] = useState<Record<string, DagPoint>>({});
+  const [draggedPositions, setDraggedPositions] = useState<Record<string, DagPoint>>({});
+  const [internalPinnedAnchors, setInternalPinnedAnchors] = useState<Record<string, DagPoint>>({});
   const pendingRefitRef = useRef(false);
 
   const activeLayoutKind = controlledLayoutKind ?? internalLayoutKind;
+  const activePinnedAnchors: Readonly<Record<string, DagPoint>> =
+    controlledPinnedAnchors ?? internalPinnedAnchors;
 
   const hasInitialFitRef = useRef(false);
   const autoFitRef = useRef(autoFit);
@@ -191,12 +204,20 @@ export function DagCanvas({
   const nodeDragRef = useRef<NodeDragState | null>(null);
   const pinchStartRef = useRef<DagPinchSnapshot | null>(null);
 
-  const mergedPinned = useMemo<Record<string, DagPoint>>(
+  const mergedDragged = useMemo<Record<string, DagPoint>>(
     () => ({
       ...(layoutOptions?.pinnedPositions ?? {}),
-      ...pinnedPositions,
+      ...draggedPositions,
     }),
-    [layoutOptions?.pinnedPositions, pinnedPositions],
+    [layoutOptions?.pinnedPositions, draggedPositions],
+  );
+
+  const mergedAnchors = useMemo<Record<string, DagPoint>>(
+    () => ({
+      ...(layoutOptions?.pinnedAnchors ?? {}),
+      ...activePinnedAnchors,
+    }),
+    [layoutOptions?.pinnedAnchors, activePinnedAnchors],
   );
 
   const layout = useMemo(
@@ -204,9 +225,10 @@ export function DagCanvas({
       layoutMergeDag(nodes, edges, {
         ...layoutOptions,
         layout: activeLayoutKind,
-        pinnedPositions: mergedPinned,
+        pinnedPositions: mergedDragged,
+        pinnedAnchors: mergedAnchors,
       }),
-    [nodes, edges, layoutOptions, activeLayoutKind, mergedPinned],
+    [nodes, edges, layoutOptions, activeLayoutKind, mergedDragged, mergedAnchors],
   );
 
   const depPath = useMemo(
@@ -257,12 +279,69 @@ export function DagCanvas({
     }
   }, [layout, nodes.length, autoFit, fitToView]);
 
+  const updatePinnedAnchors = useCallback(
+    (updater: (prev: Record<string, DagPoint>) => Record<string, DagPoint>) => {
+      const next = updater({ ...activePinnedAnchors });
+      if (controlledPinnedAnchors === undefined) {
+        setInternalPinnedAnchors(next);
+      }
+      onPinnedAnchorsChange?.(next);
+    },
+    [activePinnedAnchors, controlledPinnedAnchors, onPinnedAnchorsChange],
+  );
+
+  const togglePinNode = useCallback(
+    (nodeId: string) => {
+      const pos = layout.positions.get(nodeId);
+      updatePinnedAnchors((prev) => {
+        if (hasOwn(prev, nodeId)) {
+          delete prev[nodeId];
+          return prev;
+        }
+        if (pos) {
+          prev[nodeId] = { x: pos.x, y: pos.y };
+        }
+        return prev;
+      });
+      setDraggedPositions((prev) => {
+        if (!hasOwn(prev, nodeId)) return prev;
+        const copy = { ...prev };
+        delete copy[nodeId];
+        return copy;
+      });
+    },
+    [layout.positions, updatePinnedAnchors],
+  );
+
+  const unpinAllNodes = useCallback(() => {
+    updatePinnedAnchors(() => ({}));
+  }, [updatePinnedAnchors]);
+
+  const focusNodeById = useCallback(
+    (nodeId: string) => {
+      const pos = layout.positions.get(nodeId);
+      if (!pos) return;
+      const wrap = wrapRef.current;
+      const vw = wrap && wrap.clientWidth >= 10 ? wrap.clientWidth : 800;
+      const vh = wrap && wrap.clientHeight >= 10 ? wrap.clientHeight : 500;
+      hasInitialFitRef.current = true;
+      camera.focusNode(pos, vw, vh);
+    },
+    [camera, layout.positions],
+  );
+
+  useEffect(() => {
+    if (!focusNodeRequest) return;
+    focusNodeById(focusNodeRequest.nodeId);
+  }, [focusNodeRequest?.nodeId, focusNodeRequest?.seq, focusNodeById]);
+
   const handleLayoutChange = useCallback(
     (nextKind: DagLayoutKind) => {
       if (controlledLayoutKind === undefined) {
         setInternalLayoutKind(nextKind);
       }
-      setPinnedPositions({});
+      // Clear transient dragged positions; locked pinnedAnchors stay fixed.
+      setDraggedPositions({});
       pendingRefitRef.current = true;
       onLayoutKindChange?.(nextKind);
     },
@@ -270,7 +349,7 @@ export function DagCanvas({
   );
 
   const handleResetLayout = useCallback(() => {
-    setPinnedPositions({});
+    setDraggedPositions({});
     pendingRefitRef.current = true;
     fitToView();
   }, [fitToView]);
@@ -375,11 +454,12 @@ export function DagCanvas({
     nodeId: string,
     origX: number,
     origY: number,
+    isPinned: boolean,
   ) => {
-    if (!draggableNodes) return;
     if (ev.pointerType === "mouse" && ev.button !== 0) return;
     ev.stopPropagation();
     wrapRef.current?.focus({ preventScroll: true });
+    if (!draggableNodes || isPinned) return;
     nodeDragRef.current = {
       nodeId,
       pointerId: ev.pointerId,
@@ -411,7 +491,7 @@ export function DagCanvas({
       const scale = camera.getState().scale || 1;
       const nextX = Math.round((nodeDrag.origX + dxScreen / scale) * 10) / 10;
       const nextY = Math.round((nodeDrag.origY + dyScreen / scale) * 10) / 10;
-      setPinnedPositions((prev) => ({
+      setDraggedPositions((prev) => ({
         ...prev,
         [nodeDrag.nodeId]: { x: nextX, y: nextY },
       }));
@@ -536,6 +616,9 @@ export function DagCanvas({
       ev.preventDefault();
       hasInitialFitRef.current = true;
       fitToView();
+    } else if ((ev.key === "p" || ev.key === "P") && selectedNodeId) {
+      ev.preventDefault();
+      togglePinNode(selectedNodeId);
     } else if (ev.key === "ArrowLeft") {
       ev.preventDefault();
       camera.panBy(step, 0);
@@ -600,8 +683,8 @@ export function DagCanvas({
             </select>
             <button
               type="button"
-              className={cx("fkd-tool-btn", Object.keys(pinnedPositions).length > 0 && "is-active")}
-              title="Reset dragged nodes and refit layout"
+              className={cx("fkd-tool-btn", Object.keys(draggedPositions).length > 0 && "is-active")}
+              title="Reset dragged nodes and refit layout (keeps pinned anchors)"
               onClick={handleResetLayout}
             >
               Reset layout
@@ -679,6 +762,55 @@ export function DagCanvas({
           </div>
         )}
       </header>
+
+      {Object.keys(mergedAnchors).length > 0 && (
+        <div
+          className="fkd-pinned-bar"
+          role="toolbar"
+          aria-label="Pinned node bookmarks"
+          data-testid="fkd-pinned-bar"
+        >
+          <span className="fkd-pinned-bar-title">
+            Pinned ({Object.keys(mergedAnchors).length})
+          </span>
+          <div className="fkd-pinned-chips">
+            {Object.keys(mergedAnchors).map((pid) => {
+              const target = nodes.find((n) => n.id === pid);
+              const chipLabel = target?.label ?? pid;
+              return (
+                <span
+                  key={pid}
+                  className={cx("fkd-pinned-chip", pid === selectedNodeId && "is-selected")}
+                >
+                  <button
+                    type="button"
+                    className="fkd-pinned-chip-go"
+                    title={`Home in on ${chipLabel}`}
+                    onClick={() => {
+                      focusNodeById(pid);
+                      onSelectNode?.(pid);
+                    }}
+                  >
+                    &#128204; {chipLabel}
+                  </button>
+                  <button
+                    type="button"
+                    className="fkd-pinned-chip-remove"
+                    aria-label={`Unpin ${chipLabel}`}
+                    title={`Unpin ${chipLabel}`}
+                    onClick={() => togglePinNode(pid)}
+                  >
+                    &times;
+                  </button>
+                </span>
+              );
+            })}
+          </div>
+          <button type="button" className="fkd-tool-btn" onClick={unpinAllNodes}>
+            Unpin all
+          </button>
+        </div>
+      )}
 
       <div
         ref={wrapRef}
@@ -772,6 +904,7 @@ export function DagCanvas({
               const hasPr = hasNodePr(n);
               const prText = prBadgeText(n);
               const readiness = deriveMergeReadiness(n);
+              const isPinned = hasOwn(mergedAnchors, n.id);
               const isSelected = n.id === selectedNodeId;
               const isOnPath = Boolean(depPath?.nodeIds.has(n.id));
               const isUpstream = Boolean(depPath?.upstreamIds.has(n.id));
@@ -779,7 +912,8 @@ export function DagCanvas({
               const isFailed = n.status === "failed" || n.verify?.status === "FAIL";
               const nodeCls = cx(
                 "fkd-node",
-                draggableNodes && "is-draggable",
+                draggableNodes && !isPinned && "is-draggable",
+                isPinned && "is-pinned",
                 draggingNodeId === n.id && "is-dragging",
                 isSelected && "is-selected",
                 hasPathHighlight && (isOnPath ? "is-on-path" : "is-dimmed"),
@@ -806,7 +940,7 @@ export function DagCanvas({
                           ? "var(--fkd-text-muted)"
                           : "var(--fkd-accent)";
 
-              const maxLabelLen = prText ? 16 : 25;
+              const maxLabelLen = prText ? 14 : 21;
               const label =
                 n.label.length > maxLabelLen ? `${n.label.slice(0, maxLabelLen - 1)}…` : n.label;
               const abText =
@@ -828,8 +962,10 @@ export function DagCanvas({
               const agBadge = n.agent?.badge ?? n.agent?.label ?? "";
               const agColor = safeCssColor(n.agent?.color, "var(--fkd-border-strong)");
 
-              const prPillW = prText ? Math.min(82, Math.max(48, prText.length * 6.6 + 12)) : 0;
-              const prPillX = p.width - prPillW - 8;
+              const pinBtnW = isPinned ? 34 : 22;
+              const pinBtnX = p.width - pinBtnW - 6;
+              const prPillW = prText ? Math.min(78, Math.max(46, prText.length * 6.4 + 10)) : 0;
+              const prPillX = pinBtnX - prPillW - 5;
               const prPillColor = n.pr_conflict
                 ? "var(--fkd-red)"
                 : n.pr_draft
@@ -862,8 +998,9 @@ export function DagCanvas({
                   className={nodeCls}
                   data-node-id={n.id}
                   data-readiness={readiness.key}
+                  data-pinned={isPinned ? "true" : "false"}
                   transform={`translate(${p.x},${p.y})`}
-                  onPointerDown={(ev) => handleNodePointerDown(ev, n.id, p.x, p.y)}
+                  onPointerDown={(ev) => handleNodePointerDown(ev, n.id, p.x, p.y, isPinned)}
                   onClick={(ev) => {
                     ev.stopPropagation();
                     if (Date.now() < suppressClickUntilRef.current) return;
@@ -921,6 +1058,40 @@ export function DagCanvas({
                       </text>
                     </>
                   )}
+                  <g
+                    className={cx("fkd-node-pin-btn", isPinned && "is-pinned")}
+                    role="button"
+                    aria-label={isPinned ? `Unpin ${n.label}` : `Pin ${n.label}`}
+                    data-pin-toggle={n.id}
+                    onPointerDown={(ev) => ev.stopPropagation()}
+                    onClick={(ev) => {
+                      ev.stopPropagation();
+                      togglePinNode(n.id);
+                    }}
+                  >
+                    <rect
+                      x={pinBtnX}
+                      y={9}
+                      width={pinBtnW}
+                      height={18}
+                      rx={5}
+                      fill={isPinned ? "var(--fkd-amber)" : "var(--fkd-bg)"}
+                      fillOpacity={isPinned ? 0.24 : 0.75}
+                      stroke={isPinned ? "var(--fkd-amber)" : "var(--fkd-border-strong)"}
+                      strokeWidth={1}
+                    />
+                    <text
+                      x={pinBtnX + pinBtnW / 2}
+                      y={21}
+                      textAnchor="middle"
+                      fill={isPinned ? "var(--fkd-amber)" : "var(--fkd-text-muted)"}
+                      fontSize="9"
+                      fontWeight="700"
+                      className="fkd-svg-mono"
+                    >
+                      {isPinned ? "PIN" : "○"}
+                    </text>
+                  </g>
                   <text x={16} y={44} fill="var(--fkd-text-muted)" fontSize="11" className="fkd-svg-mono">
                     {`${n.sha || "pending"}  ${abText}${n.dirty_count ? `  *${n.dirty_count}` : ""}`}
                   </text>
@@ -1022,7 +1193,7 @@ export function DagCanvas({
         {nodes.length === 0 && <div className="fkd-empty">{emptyMessage}</div>}
         {showHint && (
           <div className="fkd-hint" aria-hidden="true">
-            Drag canvas pan · Drag nodes move · Wheel zoom · Dbl-click fit · Keys: +/-/0/f/arrows/Esc
+            Drag canvas pan · Drag nodes move · Keys: +/-/0/f/p/arrows/Esc
           </div>
         )}
       </div>
@@ -1194,16 +1365,25 @@ export interface DagNodeInspectorProps extends Styled {
   edges?: readonly DagEdge[];
   /** Called when clicking an upstream or downstream node link in the inspector. */
   onSelectNode?: (id: string) => void;
+  /** Whether the inspected node is currently pinned to the board. */
+  isPinned?: boolean;
+  /** Toggle pin/unpin on the inspected node. */
+  onTogglePin?: (id: string) => void;
+  /** Center/home the DAG camera onto the inspected node. */
+  onFocusNode?: (id: string) => void;
   title?: ReactNode;
   emptyMessage?: string;
 }
 
-/** Node detail drawer/panel showing merge readiness, dependency links, SHA, delta, safe PR link, agent, worktree, dirty count, verify badge, and note. */
+/** Node detail drawer/panel showing merge readiness, pin/home-in actions, dependency links, SHA, delta, safe PR link, agent, worktree, dirty count, verify badge, and note. */
 export function DagNodeInspector({
   node,
   nodes = [],
   edges = [],
   onSelectNode,
+  isPinned = false,
+  onTogglePin,
+  onFocusNode,
   title = "Node Inspector",
   emptyMessage = "Click any node in the DAG to inspect commit, worktree, agent, and verification details.",
   className,
@@ -1252,6 +1432,29 @@ export function DagNodeInspector({
               <div className="fkd-inspector-readiness" data-testid="fkd-inspector-readiness">
                 <span className="fkd-muted fkd-meta">Merge status:</span>
                 <span className={readiness.className}>{readiness.label}</span>
+              </div>
+            )}
+            {(onTogglePin || onFocusNode) && (
+              <div className="fkd-inspector-actions">
+                {onTogglePin && (
+                  <button
+                    type="button"
+                    className={cx("fkd-tool-btn", isPinned && "is-active")}
+                    aria-pressed={isPinned}
+                    onClick={() => onTogglePin(node.id)}
+                  >
+                    {isPinned ? "Unpin node" : "Pin node"}
+                  </button>
+                )}
+                {onFocusNode && (
+                  <button
+                    type="button"
+                    className="fkd-tool-btn"
+                    onClick={() => onFocusNode(node.id)}
+                  >
+                    Home in
+                  </button>
+                )}
               </div>
             )}
             <dl className="fkd-kv-list">
@@ -1523,6 +1726,8 @@ export function MergeDagBoard({
 }: MergeDagBoardProps) {
   const [filter, setFilter] = useState<DagFilterState>(() => defaultDagFilter(initialFilter));
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [pinnedAnchors, setPinnedAnchors] = useState<Record<string, DagPoint>>({});
+  const [focusRequest, setFocusRequest] = useState<{ nodeId: string; seq: number } | null>(null);
   const [pollSnap, setPollSnap] = useState<LivePollerSnapshot<MergeDagBoardData> | null>(null);
 
   const fetcherRef = useRef(fetcher);
@@ -1595,6 +1800,31 @@ export function MergeDagBoard({
     },
     [allNodes, onSelectNode],
   );
+
+  const handleBoardTogglePin = useCallback(
+    (id: string) => {
+      setPinnedAnchors((prev) => {
+        const copy = { ...prev };
+        if (hasOwn(copy, id)) {
+          delete copy[id];
+          return copy;
+        }
+        const computed = layoutMergeDag(canvasNodes, allEdges, {
+          ...layoutOptions,
+          layout: layoutKind ?? defaultLayoutKind ?? layoutOptions?.layout,
+          pinnedAnchors: prev,
+        });
+        const pos = computed.positions.get(id);
+        if (pos) copy[id] = { x: pos.x, y: pos.y };
+        return copy;
+      });
+    },
+    [canvasNodes, allEdges, layoutOptions, layoutKind, defaultLayoutKind],
+  );
+
+  const handleFocusNode = useCallback((id: string) => {
+    setFocusRequest((prev) => ({ nodeId: id, seq: (prev?.seq ?? 0) + 1 }));
+  }, []);
 
   const mergedStyle = useMemo<CSSProperties | undefined>(() => {
     if (!theme) return style;
@@ -1689,6 +1919,9 @@ export function MergeDagBoard({
           defaultLayoutKind={defaultLayoutKind}
           onLayoutKindChange={onLayoutKindChange}
           draggableNodes={draggableNodes}
+          pinnedAnchors={pinnedAnchors}
+          onPinnedAnchorsChange={setPinnedAnchors}
+          focusNodeRequest={focusRequest}
           layoutOptions={layoutOptions}
           cameraOptions={cameraOptions}
           title={resolvedTitle}
@@ -1703,6 +1936,9 @@ export function MergeDagBoard({
           nodes={allNodes}
           edges={allEdges}
           onSelectNode={handleSelectNode}
+          isPinned={Boolean(selectedNode && hasOwn(pinnedAnchors, selectedNode.id))}
+          onTogglePin={handleBoardTogglePin}
+          onFocusNode={handleFocusNode}
         />
       </div>
 
