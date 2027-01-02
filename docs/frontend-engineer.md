@@ -46,6 +46,14 @@ npm run test:watch          # while editing
 npm run check               # before PR
 ```
 
+For a quick source check before installing dependencies, run this command from the repository root with Node 24 or 26.
+
+```bash
+node --permission --allow-fs-read="$PWD" scripts/check-css.mjs
+```
+
+The script checks that `toLength(12)` returns `"12px"` and that `isSafeCssValue("url(example)")` returns `false`. It prints one JSON line, `["12px",false]`, on success and exits nonzero on a mismatch. It reads the source file directly and needs no build. Run the full suite before opening a PR.
+
 PR expectations ([CONTRIBUTING.md](../CONTRIBUTING.md)):
 
 1. Cite the BUILD-SPEC section you touch.  
