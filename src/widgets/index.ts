@@ -5,6 +5,7 @@
  */
 export * from "./types.js";
 export * from "./styles.js";
+export * from "./semantic-studio-surfaces.js";
 
 export const widgetCatalog = [
   "Button",
