@@ -90,3 +90,10 @@ export {
   type FramekitTheme,
   type ThemeName,
 } from "./themes.js";
+export {
+  marmaladeDarkTheme,
+  marmaladeLightTheme,
+  marmaladeThemes,
+  marmaladeSkinId,
+  marmaladeDualSchemeCss,
+} from "./marmalade.js";
